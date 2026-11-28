@@ -11,7 +11,7 @@ $prop = Join-Path $racine '5_PROPOSITION robot kart compact (a part)'
 $visd = Join-Path $prop 'visserie'
 New-Item -ItemType Directory -Force $prop, $visd | Out-Null
 $src = '\\wsl.localhost\Ubuntu-22.04\home\amaury\kart_out2\'
-$noms = @('platine kart', 'tour du bras', 'nez 5 capteurs et roulette', 'berceau batteries kart', 'roulette a bille (encombrement)', 'support ESP32')
+$noms = @('platine kart', 'tour du bras', 'nez 5 capteurs et roulette', 'berceau batteries kart', 'roulette a bille (encombrement)', 'support ESP32', 'entretoises L298N')
 foreach ($n in $noms) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $prop ($n + '.step')) -Force; Copy-Item -LiteralPath ($src + $n + '.stl') (Join-Path $prop ($n + '.stl')) -Force }
 $types = @('kart vis M3x8', 'kart vis M3x10', 'kart vis M3x12', 'kart vis M3x16', 'kart vis M3x30', 'kart vis M2x8', 'kart ecrou M3')   # noms propres : 'Vis M3x12' existe deja dans 1_VERSION_FINALE\Visserie
 foreach ($n in $types) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $visd ($n + '.step')) -Force }

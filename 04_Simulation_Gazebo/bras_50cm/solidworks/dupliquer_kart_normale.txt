@@ -1,0 +1,9 @@
+﻿C:\Users\amaur\Desktop\Bras robotisé\01_SolidWorks\5_PROPOSITION robot kart compact (a part)\Robot kart compact.SLDASM
+  -> C:\Users\amaur\Desktop\Bras robotisé\01_SolidWorks\KART (version a utiliser)
+  79 fichiers, 79 copies sans erreur, dossier unique True
+  controle de la copie : 52 pieces referencees, 3 en dehors du dossier : C:\Users\amaur\Downloads\LineSensorAssy.step | C:\Users\amaur\Downloads\esp32_dev_kit_v1_asm.stp | C:\SOLIDWORKS Data\browser\ISO\bolts and screws\hexagon socket head screws\socket head cap screw_iso.sldprt
+C:\Users\amaur\Desktop\Bras robotisé\01_SolidWorks\1_VERSION_FINALE (a ouvrir)\Assemblage1v2.SLDASM
+  -> C:\Users\amaur\Desktop\Bras robotisé\01_SolidWorks\VERSION NORMALE (roue directrice)
+  75 fichiers, 75 copies sans erreur, dossier unique True
+  controle de la copie : 54 pieces referencees, 5 en dehors du dossier : C:\SOLIDWORKS Data\browser\ISO\bolts and screws\hexagon socket head screws\socket head cap screw_iso.sldprt | C:\SOLIDWORKS Data\browser\ISO\nuts\hex nuts\hex nut style 1 gradeab_iso.sldprt | C:\Users\amaur\Downloads\esp32_dev_kit_v1_asm.stp | C:\SOLIDWORKS Data\browser\ISO\washers\plain washers\plain washer large grade ac_iso.sldprt | C:\Users\amaur\Downloads\LineSensorAssy.step
+

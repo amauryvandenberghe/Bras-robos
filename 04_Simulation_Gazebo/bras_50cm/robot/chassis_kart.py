@@ -142,7 +142,7 @@ def platine():
     # plots du L298N (3 mm) sur le dessus ; bossages sous la platine pour les ecrous captifs (L298N, abaisseur, tour)
     for x, w, r in trous_platine():
         if r == 'L298N':
-            p = p.union(cyl_y(x, ZM + w, YP1 - 0.1, YP1 + H_PLOT, 3.5))
+            pass                     # 29/11 : plots du L298N = piece a part (platine imprimee retournee, dessus sur le plateau)
         if r in ('L298N', 'abaisseur', 'tour'):
             p = p.union(cyl_y(x, ZM + w, YP0 - 3.0, YP0 + 0.1, 5.0))
     for x, w, r in trous_platine():
@@ -237,6 +237,16 @@ def nez():
         s = s.cut(cyl_y(X_ROUL, z, Y_ROUL - 1, Y_ROUL + 12, M3 / 2))
         s = s.cut(fente(X_ROUL, z, Y_ROUL + 5.7, -20.0, 3.2, -3.2, 3.2))
     return s.val().clean()
+
+
+def entretoises_l298n():
+    """4 entretoises de H_PLOT sous le L298N (une piece a 4 solides ; imprimer debout)."""
+    e = None
+    for x, w, r in trous_platine():
+        if r == 'L298N':
+            c = cyl_y(x, ZM + w, YP1, YP1 + H_PLOT, 3.5).cut(cyl_y(x, ZM + w, YP1 - 1, YP1 + H_PLOT + 1, M3 / 2))
+            e = c if e is None else e.union(c)
+    return e.val()
 
 
 def support_esp32():
@@ -364,7 +374,7 @@ def visserie():
 
 def pieces():
     return [('platine kart', platine()), ('tour du bras', tour()), ('nez 5 capteurs et roulette', nez()),
-            ('berceau batteries kart', berceau()), ('roulette a bille (encombrement)', roulette()), ('support ESP32', support_esp32())]
+            ('berceau batteries kart', berceau()), ('roulette a bille (encombrement)', roulette()), ('support ESP32', support_esp32()), ('entretoises L298N', entretoises_l298n())]
 
 
 def positions():
