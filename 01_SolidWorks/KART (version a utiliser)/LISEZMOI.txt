@@ -1,9 +1,8 @@
 ROBOT "KART" COMPACT - VERSION 3 (29/11/2026, soir) : LA VERSION A UTILISER
 ===========================================================================
 Ouvrir : "Robot kart compact.SLDASM". Vues calculees a jour : "Robot kart v3 (dessus et cote, calcul).png".
-ATTENTION : l'assemblage SolidWorks et ses images "Robot kart (vue ...).png" montrent encore la v3 du debut de soiree (pas encore
-allongee ni renforcee) : SolidWorks etait ouvert, le script n'a pas pu le refaire. A relancer, SolidWorks ferme :
-  04_Simulation_Gazebo/bras_50cm/solidworks/chassis_kart_sw.ps1   (les STL a imprimer, eux, SONT a jour).
+Assemblage et images SolidWorks regeneres le 29/11 au soir (version finale : allongee et renforcee) : 64 vis,
+  interferences seulement attendues (vis qui traversent cartes et L298N, arbre moteur dans la roue, contacts < 4 mm3).
 
 CE QUI A CHANGE LE 29/11 (vos demandes)
 - Batteries : 2 petits supports EN M (un a chaque bout) qui les prennent par dessous et des 2 cotes, avec une levre au bout pour
