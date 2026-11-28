@@ -1,7 +1,7 @@
 PROPOSITION 2 (28/11/2026) : ROBOT "KART" COMPACT, VERSION 2 - assemblage A PART (Assemblage1v2 n'est pas touche)
 =====================================================================================================================
 Ouvrir : "Robot kart compact.SLDASM" (images : Robot kart (vue ...).png). Toutes les vis et tous les ecrous y sont.
-Il reprend de 1_VERSION_FINALE : mcc, roue arriere motrice, batterie, capteur, L298N, ESP32, Bras 50cm et les 4 vis du socle du bras.
+Il reprend de la version normale (ex 1_VERSION_FINALE) : mcc, roue arriere motrice, batterie, capteur, L298N, ESP32, Bras 50cm et les 4 vis du socle du bras.
 L'ancienne proposition (differentiel large du 27/11) est rangee dans "ancienne proposition 27-11 (differentiel large)".
 
 CE QUI A CHANGE PAR RAPPORT A LA VERSION 1 (demandes du 28/11)

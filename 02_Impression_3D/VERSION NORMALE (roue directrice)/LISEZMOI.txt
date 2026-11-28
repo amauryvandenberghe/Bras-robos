@@ -22,7 +22,7 @@ MISE A JOUR DU 13/11/2026 : 10 STL refaits (28 STL au total)
 PIECES A IMPRIMER (mis a jour le 08/11/2026)
 ============================================
 Tout est dans ce dossier : 27 STL, ouvrir tout d'un coup dans le slicer. Controle le 08/11 : chaque STL compare a la version finale SolidWorks, tous etanches.
-Rien n'a encore ete imprime ni monte. Notice : 01_SolidWorks/1_VERSION_FINALE (a ouvrir)/Documents/MONTAGE.txt.
+Rien n'a encore ete imprime ni monte. Notice : 01_SolidWorks/VERSION NORMALE (roue directrice)/Documents/MONTAGE.txt.
 
 ATTENTION AVANT DE LANCER
   - Quantites : 1 de chaque, sauf "roue avant libre x2" et "roue arriere motrice x2" (2 de chaque).
@@ -58,4 +58,4 @@ Conseils : PLA, 4 perimetres, 20 % de remplissage.
 Jeux : 0,15 mm dans les empreintes et autour des SG90, 0,3 mm autour des MG996R, logement du 608 a 22,1 mm, trous M3 a 3,5 mm.
 Avant-trous des vis de 2 mm : 1,7 mm dans le plateau (traversants), 2,6 mm de passage dans le bras, l'avant-bras et le corps de pince.
 La gorge du plateau a un plafond de 1,5 mm en porte-a-faux : faire un petit essai d'impression de cette zone avant la piece entiere.
-Ancien fichier avant_bras...bgcode (ancien avant-bras) : deplace dans 01_SolidWorks/3_Anciennes versions/3k.../Impression.
+Ancien fichier avant_bras...bgcode (ancien avant-bras) : supprime le 29/11 (historique git).

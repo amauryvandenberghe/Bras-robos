@@ -6,9 +6,9 @@
 for ($i = 0; $i -lt 12 -and (Get-Process SLDWORKS -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 10 }
 if (Get-Process SLDWORKS -ErrorAction SilentlyContinue) { 'SolidWorks ouvert : abandon'; exit 1 }
 $racine = (Resolve-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '*\01_SolidWorks')).Path
-$fin = Join-Path $racine '1_VERSION_FINALE (a ouvrir)'
-$prop = Join-Path $racine '5_PROPOSITION robot kart compact (a part)'
-$visd = Join-Path $prop 'visserie'
+$fin = Join-Path $racine 'VERSION NORMALE (roue directrice)'   # 29/11 : rangement, les dossiers de travail 1_ et 5_ sont supprimes (historique git)
+$prop = Join-Path $racine 'KART (version a utiliser)'
+$visd = $prop   # dossier KART a plat (Pack and Go) : la visserie est a la racine
 New-Item -ItemType Directory -Force $prop, $visd | Out-Null
 $src = '\\wsl.localhost\Ubuntu-22.04\home\amaury\kart_out2\'
 $noms = @('platine kart', 'tour du bras', 'nez 5 capteurs et roulette', 'berceau batteries kart', 'roulette a bille (encombrement)', 'support ESP32', 'entretoises L298N')
