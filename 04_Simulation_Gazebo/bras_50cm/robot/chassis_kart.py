@@ -1,14 +1,13 @@
-"""PROPOSITION 2 (28/11/2026, a part) : ROBOT "KART" COMPACT, version 2 (demandes de l'utilisateur le 28/11 apres-midi) :
-- plus de billes avant ni de patins arriere : UNE roulette a bille au centre, a l'avant ;
-- 5 CAPTEURS EN FLECHE (etude_kart5.py, etude_kart5.log) : milieu en pointe a L_CAPT devant l'essieu, paire 1 a +-15,2 mm en
-  retrait de 4 mm, paire 2 a +-33,2 mm en retrait de 8 mm ;
-- PCB pas modelise pour le moment (place libre devant la tour) ;
-- un petit trou par capteur pour les fils (au-dessus du connecteur de la carte) au lieu des grandes fenetres ;
-- TOUTE la visserie dans l'assemblage, montage facile (ecrous captifs ou glisses par le cote, ordre de montage dans le LISEZMOI).
-Roulette : PAS de modele dans le projet ni de reference dans la liste du materiel -> roulette a bille standard dessinee ici
-(cotes R_* et H_ROUL a remplacer par celles de la vraie roulette ; le bloc du nez s'adapte).
-Equilibre (stabilite_kart.py) : la roulette est DEVANT les capteurs (triangle d'appui long) ; derriere eux, le robot basculerait
-dans 29 % des positions du bras.
+"""ROBOT "KART" COMPACT, version 3 (29/11/2026, demandes de l'utilisateur) :
+- batteries tenues par 2 simples supports EN M (par dessous, des 2 cotes, une petite levre a chaque bout), visses sous la platine :
+  plus de grand berceau (41 cm3 -> ~2 x 6 cm3) ;
+- capteurs PLUS EN V et TOUT DEVANT : la roulette passe DERRIERE les capteurs (juste devant les batteries) ;
+- platine plus petite (plus etroite, avant effile) et ajouree (alveoles hexagonales) pour etre plus legere.
+(v2 du 28/11 : roulette devant les capteurs, 5 capteurs 15/27 0/4, grand berceau : historique git.)
+5 capteurs : milieu en pointe a L_CAPT devant l'essieu (carte le long du robot), paire 1 a +-B1 recul R1, paire 2 a +-B2 recul R2
+(cartes en travers ; paire 1 en travers si TRAVERS1). L_CAPT n'est pas choisi : c'est la place qu'il faut derriere (batteries,
+roulette, queue des cartes) qui le donne.
+Roulette : PAS de modele ni de reference -> roulette standard dessinee (cotes R_* et H_ROUL a remplacer par la vraie).
 Repere : celui d'Assemblage1v2 (mm ; x vers l'avant, y vers le haut, z en travers ; sol y 449,6 ; axe du bras x 164,25 z 512,72).
 Usage : ~/venv_cao/bin/python chassis_kart.py <dossier>
 """
@@ -33,49 +32,63 @@ M3, M3_ECROU, H_ECROU = 3.4, 6.4, 2.6        # trou, logement d'ecrou (5,5 sur p
 EP = 4.0
 YP0 = YE + B_MOT + 0.25                      # dessous (pose sur les moteurs) : 41,4 mm du sol
 YP1 = YP0 + EP
-W_PL = 59.0
+W_PL = 52.0                                  # demi-largeur a l'arriere (59 en v2)
 # ---------------------------------------------------------------- tour du bras
 T_MUR, T_EXT, T_HAUT, EP_HAUT = 3.0, 38.0, 48.0, 4.0
 PATTES_TOUR = ((-43.0, -43.0), (-43.0, 43.0), (43.0, -22.0), (43.0, 22.0))
 X_L298N, H_PLOT = XA - 12.0, 3.0             # L298N (43 x 43, trous a +-18,75) sur 4 plots de 3 mm ; abaisseur devant lui
 X_ABAISSEUR = XA + 22.5
-# ---------------------------------------------------------------- capteurs (5 en fleche)
-L_CAPT = 110.0                               # essieu -> element du milieu
-B1, R1, B2, R2 = 15.2, 0.0, 27.2, 4.0        # 28/11 soir : etude_complete + etude_pessimiste (avant : 15,2/4 et 33,2/8)
+# ---------------------------------------------------------------- batteries : 2 supports en M (par dessous)
+L_BAT, R_BATT, W_BAT = 113.0, 10.4, 11.0     # longueur, rayon du siege (batterie <= 20,8 mm), demi-ecart des 2 batteries
+X_BAT_AR = XE - 35.9                         # bout arriere des batteries
+X_BAT_AV = X_BAT_AR + L_BAT
+XC_BAT = (X_BAT_AR + X_BAT_AV) / 2
+Y_BAT = YP0 - 3.5 - R_BATT                   # 3,5 mm sous la platine (bossages des ecrous du L298N et de l'abaisseur)
+EP_M, EP_JAMBE, LEVRE = 2.5, 2.4, 1.5        # fond, jambes, levre de bout (empeche la batterie de glisser)
+Z_BAT_EXT = W_BAT + R_BATT                   # 21,4 : cote exterieur des batteries
+Z_TROU_M = 28.7                              # vis M3 x 8 depuis le dessus de la platine
+L_M = 11.0                                   # largeur d'un support (le long du robot)
+SUPPORTS_M = ((X_BAT_AR - LEVRE, X_BAT_AR + L_M - LEVRE, 'ar'), (X_BAT_AV - L_M + LEVRE, X_BAT_AV + LEVRE, 'av'))
+# ---------------------------------------------------------------- roulette a bille (cotes a remplacer par la vraie), DERRIERE les capteurs
+R_BILLE, R_BOITIER, H_ROUL = 7.5, 11.0, 20.0                # bille 15 mm, boitier 22 mm, sol -> dessus de la platine de la roulette
+R_PLAT, R_PLAT_EP, R_ENTRAXE = (20.0, 38.0), 2.5, 30.0      # platine de la roulette (x, z), epaisseur, entraxe des 2 trous (en z)
+X_ROUL = X_BAT_AV + LEVRE + 0.5 + R_BOITIER + 0.6            # juste devant les batteries
+Y_ROUL = YS + H_ROUL                          # dessus de la platine de la roulette = dessous des 2 poteaux du nez
+# ---------------------------------------------------------------- capteurs (5 en V)
+B1, R1, B2, R2 = 15.2, 5.0, 30.4, 12.0       # 29/11 : etude_kart_V.log (cas pessimiste, 1 m/s : 18/18, 9,4 s, 1,7 perte de ligne) ;
+                                             # V plus marque (8/18, 12/26) ou paire 1 en travers (4/20) : plus de pertes de ligne
+TRAVERS1 = False                             # paire 1 le long du robot, collee a la carte du milieu ; paire 2 en travers
 H_ELEM = 8.0                                 # face des elements a 8 mm du sol
 Y_PL = (YS + H_ELEM + 10.0 - 4.0, YS + H_ELEM + 10.0)        # plaque des cartes (la carte repose dessus)
 CARTE_L, CARTE_AV, CARTE_AR, TROU_CARTE, PIQUES = 14.1, 3.8, 27.4, 20.3, (23.4, 26.2)
 JEU = 1.0
-X_C = XE + L_CAPT
+EP_MUR, Z_MUR = 3.0, 19.0                    # mur arriere du nez (de la plaque jusqu'a la platine) et sa demi-largeur
+X_AR_PLAQUE = X_ROUL + R_BOITIER + 1.0 + EP_MUR    # face avant du mur = arriere des cartes qui sont au-dessus de la roulette
+X_C = X_AR_PLAQUE + CARTE_AR + JEU + (0.0 if TRAVERS1 else R1)
+L_CAPT = X_C - XE
 ELEMENTS = [(X_C - R2, B2), (X_C - R1, B1), (X_C, 0.0), (X_C - R1, -B1), (X_C - R2, -B2)]     # (x, w)
-# ---------------------------------------------------------------- roulette a bille (cotes a remplacer par la vraie)
-R_BILLE, R_BOITIER, H_ROUL = 7.5, 11.0, 20.0                # bille 15 mm, boitier 22 mm, sol -> dessus de la platine de la roulette
-R_PLAT, R_PLAT_EP, R_ENTRAXE = (20.0, 38.0), 2.5, 30.0      # platine de la roulette (x, z), epaisseur, entraxe des 2 trous (en z)
-X_ROUL = X_C + CARTE_AV + JEU + R_BOITIER + 3.0
-Y_ROUL = YS + H_ROUL                          # dessus de la platine de la roulette = dessous du bloc du nez
-# ---------------------------------------------------------------- batteries
-L_BAT, D_SIEGE, W_BAT = 113.0, 20.8, 11.0
-X_AR_PLAQUE = X_C - R1 - CARTE_AR - JEU      # arriere de la plaque des capteurs
-XC_BAT = X_AR_PLAQUE - 1.0 - L_BAT / 2 - 1.5
-Y_FOND, EP_FOND = YS + 9.0, 2.5
-Y_BAT = Y_FOND + EP_FOND + 9.0
-COL_BERCEAU = ((XE - 22.0, 28.5), (XC_BAT + 50.0, 28.5))     # arriere : sous la tour, a cote des plots du L298N
-XP0, XP1 = XE - 40.0, X_ROUL + 14.0
-# ---------------------------------------------------------------- fixations du nez
-NEZ_AV = (X_ROUL, 0.0)                       # 1 vis dans le bloc de la roulette
-X_POTEAU = X_C - R2 - CARTE_L / 2 - JEU - 4.0                # 2 poteaux derriere les cartes de la paire 2
-NEZ_AR = (X_POTEAU, 40.0)                    # 40 : les tetes ne touchent pas le support de l ESP32
-Y_ECROU_NEZ = YP0 - 7.2                      # bas de l'ecrou des vis du nez (fentes laterales)
+# ---------------------------------------------------------------- fixations du nez (3 vis M3 x 8 depuis le dessus de la platine)
+NEZ_VIS = ((X_ROUL + 5.0, 0.0), (X_AR_PLAQUE - EP_MUR - 3.5, 13.0), (X_AR_PLAQUE - EP_MUR - 3.5, -13.0))
+X_SEMELLE_NEZ = X_ROUL - 6.0                  # semelle du nez sous la platine : de la roulette au mur
 # ---------------------------------------------------------------- ESP32 DevKit V1 30 broches (sans PCB), RETOURNE : broches en haut
 # carte 51,8 x 28,2 (mesures publiees, a verifier), 4 trous ~2,8 dans les coins : 43,9 x 23,4 (a verifier) -> vis M2 x 8
-X_ESP = XE + 109.0                           # centre ; la longueur de la carte est en travers, port USB vers -z (cote droit)
+X_ESP = XE + 76.0                            # juste devant le plateau de la tour (qui deborde jusqu'a l'essieu + 58)
 ESP_TROUS = (11.7, 21.95)                    # demi-entraxes (x, z)
 H_SUP, H_PLOT_ESP = 2.5, 5.0                 # semelle du support, plots (les composants de la carte pendent entre les plots)
-W_VIS_ESP = 30.0                             # 2 vis M3 x 8 du support dans la platine (ecrous captifs sous la platine)
+DX_VIS_ESP, W_VIS_ESP = 12.0, 30.0           # 2 vis M3 x 8 du support (ecrous captifs sous la platine)
+# ---------------------------------------------------------------- contour de la platine (x depuis l'essieu, demi-largeur)
+X_AV_PLATINE = X_AR_PLAQUE + 2.0 - XE
+CONTOUR = [(-40.0, W_PL), (57.0, W_PL), (95.0, 36.0), (X_AV_PLATINE, Z_MUR + 5.0)]
+XP0, XP1 = XE - 40.0, XE + X_AV_PLATINE
+H_ALV, PAS_ALV = 7.0, 10.5                   # alveoles hexagonales de la platine : 7 mm sur plats, parois de 3,5 mm
 
 
 def wz(sg, a):
     return ZM + sg * a
+
+
+def travers(w):
+    return abs(w) > 1.0 and (TRAVERS1 or abs(w) > B1 + 1.0)
 
 
 def ecrou_y(x, z, y_face, sens):
@@ -98,33 +111,82 @@ def trous_platine():
         t.append((X_ABAISSEUR, dw, 'abaisseur'))
     for dx, dw in PATTES_TOUR:
         t.append((XA + dx, dw, 'tour'))
+    for x0, x1, _ in SUPPORTS_M:
+        for sg in (-1, 1):
+            t.append(((x0 + x1) / 2, sg * Z_TROU_M, 'batteries'))
+    for x, w in NEZ_VIS:
+        t.append((x, w, 'nez'))
     for sg in (-1, 1):
-        for x, w in COL_BERCEAU:
-            t.append((x, sg * w, 'berceau'))
-        t.append((NEZ_AR[0], sg * NEZ_AR[1], 'nez'))
-    t.append((NEZ_AV[0], NEZ_AV[1], 'nez'))
-    for sg in (-1, 1):
-        t.append((X_ESP, sg * W_VIS_ESP, 'ESP32'))
+        t.append((X_ESP + DX_VIS_ESP, sg * W_VIS_ESP, 'ESP32'))
     return t
 
 
+def trous_fils():
+    """(x, w, rayon) : fils des 2 moteurs, fils des batteries (les capteurs sont devant la platine : fils libres)."""
+    return [(XE - 18.0, 46.0, 4.0), (XE - 18.0, -46.0, 4.0), (XA, -28.0, 5.0)]
+
+
 def connecteurs():
-    """(x, w, orientation) du connecteur de chaque carte : 'x' = carte le long du robot, 'z' = carte en travers."""
-    c = []
-    for x, w in ELEMENTS:
-        if abs(w) > B1 + 1:
-            c.append((x, math.copysign(abs(w) + (PIQUES[0] + PIQUES[1]) / 2, w), 'z'))
-        else:
-            c.append((x - (PIQUES[0] + PIQUES[1]) / 2, w, 'x'))
-    return c
+    """(x, w) du connecteur de chaque carte."""
+    m = (PIQUES[0] + PIQUES[1]) / 2
+    return [((x, math.copysign(abs(w) + m, w)) if travers(w) else (x - m, w)) for x, w in ELEMENTS]
+
+
+def contour_points():
+    pts = [(XE + x, ZM + w) for x, w in CONTOUR] + [(XE + x, ZM - w) for x, w in reversed(CONTOUR)]
+    return pts
 
 
 # ------------------------------------------------------------------------------------------------ platine (+ flasques moteur)
+def dist_segment(p, a, b):
+    ax, az = a; bx, bz = b; px, pz = p
+    dx, dz = bx - ax, bz - az
+    t = max(0.0, min(1.0, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz)))
+    return math.hypot(px - ax - t * dx, pz - az - t * dz)
+
+
+def dedans(p, poly):
+    x, z = p; c = False
+    for i in range(len(poly)):
+        (x1, z1), (x2, z2) = poly[i], poly[(i + 1) % len(poly)]
+        if (z1 > z) != (z2 > z) and x < x1 + (z - z1) * (x2 - x1) / (z2 - z1):
+            c = not c
+    return c
+
+
+def alveoles():
+    """Centres des alveoles hexagonales (H_ALV sur plats, pas PAS_ALV) qui ne touchent a rien d'utile."""
+    rc = H_ALV / math.sqrt(3.0)
+    poly = contour_points()
+    gardes = [(x, ZM + w, 5.0 + 2.5) for x, w, _ in trous_platine()] + [(x, ZM + w, r + 2.5) for x, w, r in trous_fils()]
+    res = []
+    pas = PAS_ALV
+    for i in range(-2, 60):
+        for k in range(-16, 17):
+            x = XP0 + i * pas * math.sqrt(3.0) / 2
+            z = ZM + k * pas + (pas / 2 if i % 2 else 0.0)
+            if not dedans((x, z), poly) or min(dist_segment((x, z), poly[j], poly[(j + 1) % len(poly)]) for j in range(len(poly))) < rc + 3.0:
+                continue
+            if any(math.hypot(x - gx, z - gz) < r + rc for gx, gz, r in gardes):
+                continue
+            w = abs(z - ZM)
+            if XE - 13.0 < x < XE + A_MOT[1] + 4.0 and 26.5 - rc < w < 42.5 + rc:         # flasques et goussets des moteurs
+                continue
+            if abs(abs(x - XA) - (T_EXT - T_MUR / 2)) < rc + 2.5 and w < T_EXT + 2:       # murs de la tour (ils portent le bras)
+                continue
+            if abs(w - (T_EXT - T_MUR / 2)) < rc + 2.5 and abs(x - XA) < T_EXT + 2:
+                continue
+            if any(x0 - rc - 2 < x < x1 + rc + 2 and Z_BAT_EXT - rc < w < Z_TROU_M + 5 + rc for x0, x1, _ in SUPPORTS_M):   # pattes des M
+                continue
+            if X_SEMELLE_NEZ - rc - 2 < x and w < Z_MUR + rc + 2:                         # semelle du nez
+                continue
+            res.append((x, z))
+    return res
+
+
 def platine():
-    p = boite(XP0, XP1, YP0, YP1, ZM - W_PL, ZM + W_PL).edges('|Y').fillet(10.0)
-    for sg in (-1, 1) if B2 + 32.0 > W_PL + 2.0 else ():                     # oreilles au-dessus des connecteurs de la paire 2 (si besoin)
-        x = X_C - R2
-        p = p.union(boite(x - 9, x + 9, YP0, YP1, wz(sg, W_PL - 6), wz(sg, B2 + 25.0 + 7.0)).edges('|Y').fillet(4.0))
+    pts = contour_points()
+    p = cq.Workplane('XZ').polyline([(x, z) for x, z in pts]).close().extrude(-EP).translate((0, YP0, 0)).edges('|Y').fillet(6.0)
     # flasques moteur : 2 vis M3 x 30 a travers le moteur (tete cote roue, ecrou captif cote interieur)
     w_in1 = W_MOT_INT - BOSSAGE - 0.2
     w_in0 = w_in1 - 4.0
@@ -139,26 +201,21 @@ def platine():
             z_e = ZM + w_in0 if sg > 0 else ZM - w_in0 - H_ECROU
             f = f.cut(cq.Workplane('XY').polygon(6, M3_ECROU).extrude(H_ECROU).translate((XE + a, YE + b, z_e)))
         p = p.union(f)
-    # plots du L298N (3 mm) sur le dessus ; bossages sous la platine pour les ecrous captifs (L298N, abaisseur, tour)
+    # bossages sous la platine pour les ecrous captifs (L298N, abaisseur, tour)
     for x, w, r in trous_platine():
-        if r == 'L298N':
-            pass                     # 29/11 : plots du L298N = piece a part (platine imprimee retournee, dessus sur le plateau)
         if r in ('L298N', 'abaisseur', 'tour'):
             p = p.union(cyl_y(x, ZM + w, YP0 - 3.0, YP0 + 0.1, 5.0))
     for x, w, r in trous_platine():
         p = p.cut(cyl_y(x, ZM + w, YP0 - 10, YP1 + H_PLOT + 1, M3 / 2))
         if r in ('L298N', 'abaisseur', 'tour'):
             p = p.cut(ecrou_y(x, ZM + w, YP0 - 3.0, +1))
-    # passages de fils : 1 fente par capteur (connecteur Dupont 4 broches : 12 x 4), 2 trous moteurs, 1 trou batteries
-    for x, w, o in connecteurs():
-        dx, dw = (2.0, 6.0) if o == 'x' else (6.0, 2.0)
-        p = p.cut(boite(x - dx, x + dx, YP0 - 6, YP1 + 1, ZM + w - dw, ZM + w + dw).edges('|Y').fillet(1.9))
-    for sg in (-1, 1):
-        p = p.cut(cyl_y(XE - 24.0, wz(sg, 50.0), YP0 - 6, YP1 + 1, 4.0))
-    p = p.cut(cyl_y(XA, ZM - 28.0, YP0 - 6, YP1 + 1, 5.0))
-    for x, w, r in trous_platine():
         if r == 'ESP32':
             p = p.cut(ecrou_y(x, ZM + w, YP0 - 0.01, +1))
+    for x, w, r in trous_fils():
+        p = p.cut(cyl_y(x, ZM + w, YP0 - 6, YP1 + 1, r))
+    # alveoles d'allegement (hexagones)
+    for x, z in alveoles():
+        p = p.cut(cq.Workplane('XZ').polygon(6, H_ALV / math.cos(math.pi / 6)).extrude(-(EP + 2)).translate((x, YP0 - 1, z)))
     return p.val().clean()
 
 
@@ -179,42 +236,45 @@ def tour():
             t = t.cut(cyl_y(XA + dx, ZM + dw, y1 - EP_HAUT - 1, y1 + 1, M3 / 2))
             t = t.cut(ecrou_y(XA + dx, ZM + dw, y1 - EP_HAUT, +1))
     t = t.cut(cyl_y(XA + 10.2, ZM, y1 - EP_HAUT - 1, y1 + 1, 17.0))              # passage des cables du bras
+    for sx in (-1, 1):                                                            # 29/11 : plateau allege (coins, hors vis et socle)
+        for sz in (-1, 1):
+            t = t.cut(cyl_y(XA + sx * 41.0, ZM + sz * 41.0, y1 - EP_HAUT - 1, y1 + 1, 3.5))
     return t.val().clean()
 
 
-# ------------------------------------------------------------------------------- nez : 5 cartes capteurs + bloc de la roulette
+# ------------------------------------------------------------------------------- nez : 5 cartes capteurs en V + poteaux de la roulette
+def rect_carte(x, w, marge=0.0):
+    """(x0, x1, z0, z1) de la carte dont l'element est en (x, w)."""
+    if travers(w):
+        sg = 1 if w > 0 else -1
+        z0, z1 = sorted((w - sg * CARTE_AV, w + sg * CARTE_AR))
+        return (x - CARTE_L / 2 - marge, x + CARTE_L / 2 + marge, ZM + z0 - marge, ZM + z1 + marge)
+    return (x - CARTE_AR - marge, x + CARTE_AV + marge, ZM + w - CARTE_L / 2 - marge, ZM + w + CARTE_L / 2 + marge)
+
+
 def cartes_volumes():
     y1 = Y_PL[1]
-    c = []
-    for x, w in ELEMENTS:
-        if abs(w) > B1 + 1:
-            sg = 1 if w > 0 else -1
-            c.append(boite(x - CARTE_L / 2, x + CARTE_L / 2, y1, y1 + 1.6, ZM + w - sg * CARTE_AV, ZM + w + sg * CARTE_AR))
-        else:
-            c.append(boite(x - CARTE_AR, x + CARTE_AV, y1, y1 + 1.6, ZM + w - CARTE_L / 2, ZM + w + CARTE_L / 2))
-    return c
+    return [boite(x0, x1, y1, y1 + 1.6, z0, z1) for x0, x1, z0, z1 in (rect_carte(x, w) for x, w in ELEMENTS)]
 
 
 def nez():
     y0, y1 = Y_PL
-    zi = B1 + CARTE_L / 2 + JEU
-    s = boite(X_AR_PLAQUE, X_C + CARTE_AV + JEU, y0, y1, ZM - zi, ZM + zi)               # 3 cartes le long du robot
-    xa1 = X_C - R2 + CARTE_L / 2 + JEU
-    ze = B2 + CARTE_AR + JEU
-    s = s.union(boite(X_POTEAU - 4.0, xa1, y0, y1, ZM - ze, ZM + ze))                       # ailes (paire 2) + pieds des poteaux
-    for sg in (-1, 1):
-        for xx in (xa1 - 2.0, X_POTEAU - 4.0):                                                 # nervures sous les ailes
-            s = s.union(boite(xx, xx + 2.0, y0 - 3.0, y0 + 0.1, wz(sg, zi - 2), wz(sg, ze)))
-        xp, wp = NEZ_AR                                                                        # poteaux vers la platine
-        s = s.union(boite(xp - 4.0, xp + 4.0, y1 - 0.1, YP0, wz(sg, wp - 5.0), wz(sg, wp + 5.0)))
-    # bloc de la roulette, relie a la pointe par une ame verticale
-    s = s.union(boite(X_ROUL - R_PLAT[0] / 2 - 1, X_ROUL + R_PLAT[0] / 2 + 1, Y_ROUL, YP0, ZM - R_PLAT[1] / 2, ZM + R_PLAT[1] / 2))
-    s = s.union(boite(X_C + CARTE_AV + JEU - 0.1, X_ROUL - R_PLAT[0] / 2 + 0.1, y0, YP0, ZM - 8.0, ZM + 8.0))
-    s = s.cut(cyl_y(X_ROUL, ZM, y0 - 4, Y_ROUL, R_BOITIER + 0.6))                            # place du boitier de la roulette
+    s = None
+    for x, w in ELEMENTS:                                                                     # plaque : la place des 5 cartes + 2,5 mm
+        x0, x1, z0, z1 = rect_carte(x, w, JEU + 2.5)
+        b = boite(max(x0, X_AR_PLAQUE - EP_MUR), x1, y0, y1, z0, z1).edges('|Y').fillet(2.0)
+        s = b if s is None else s.union(b)
+        if travers(w):                                                                        # nervures sous les ailes
+            for xx in (x0, x1 - 2.0):
+                s = s.union(boite(xx, xx + 2.0, y0 - 3.0, y0 + 0.1, z0 + 2.0, z1 - 2.0))
+    s = s.union(boite(X_AR_PLAQUE - EP_MUR, X_AR_PLAQUE, y0, YP0, ZM - Z_MUR, ZM + Z_MUR))       # mur arriere (jusqu'a la platine)
+    s = s.union(boite(X_SEMELLE_NEZ, X_AR_PLAQUE, YP0 - 4.0, YP0, ZM - Z_MUR, ZM + Z_MUR).edges('|Y').fillet(3.0))   # semelle
+    for sg in (-1, 1):                                                                        # 2 poteaux de la roulette
+        s = s.union(boite(X_ROUL - 4.0, X_ROUL + 4.0, Y_ROUL, YP0 - 3.9, wz(sg, R_ENTRAXE / 2) - 4.0, wz(sg, R_ENTRAXE / 2) + 4.0))
     # cartes : fenetre de l'element, trou de la vis M3 (ecrou dessous), encoche des picots
     for x, w in ELEMENTS:
         z = ZM + w
-        if abs(w) > B1 + 1:
+        if travers(w):
             sg = 1 if w > 0 else -1
             s = s.cut(boite(x - 5.5, x + 5.5, y0 - 4, y1 + 1, z - 3.9, z + 3.9))
             s = s.cut(cyl_y(x, z + sg * TROU_CARTE, y0 - 4, y1 + 1, M3 / 2))
@@ -223,19 +283,15 @@ def nez():
             s = s.cut(boite(x - 3.9, x + 3.9, y0 - 4, y1 + 1, z - 5.5, z + 5.5))
             s = s.cut(cyl_y(x - TROU_CARTE, z, y0 - 4, y1 + 1, M3 / 2))
             s = s.cut(boite(x - PIQUES[1], x - PIQUES[0], y1 - 1.3, y1 + 1, z - 6.5, z + 6.5))
-    # vis du nez depuis le dessus de la platine ; ecrous glisses par le cote
-    for sg in (-1, 1):
-        x, z = NEZ_AR[0], wz(sg, NEZ_AR[1])
-        s = s.cut(cyl_y(x, z, YP0 - 12, YP0 + 1, M3 / 2))
-        s = s.cut(fente(x, z, Y_ECROU_NEZ, -3.2, 3.2, *((-3.2, 9.0) if sg > 0 else (-9.0, 3.2))))
-    x, z = NEZ_AV[0], ZM + NEZ_AV[1]
-    s = s.cut(cyl_y(x, z, YP0 - 12, YP0 + 1, M3 / 2))
-    s = s.cut(fente(x, z, Y_ECROU_NEZ, -3.2, 15.0, -3.2, 3.2))
-    # roulette : 2 vis M3 par dessous, ecrous glisses par l'arriere du bloc
+    # 3 vis M3 x 8 depuis le dessus de la platine ; ecrous dans des logements sous la semelle
+    for x, w in NEZ_VIS:
+        s = s.cut(cyl_y(x, ZM + w, YP0 - 6, YP0 + 1, M3 / 2))
+        s = s.cut(ecrou_y(x, ZM + w, YP0 - 4.0, +1))
+    # roulette : 2 vis M3 x 10 par dessous, ecrous glisses par l'interieur des poteaux
     for sg in (-1, 1):
         z = wz(sg, R_ENTRAXE / 2)
         s = s.cut(cyl_y(X_ROUL, z, Y_ROUL - 1, Y_ROUL + 12, M3 / 2))
-        s = s.cut(fente(X_ROUL, z, Y_ROUL + 5.7, -20.0, 3.2, -3.2, 3.2))
+        s = s.cut(fente(X_ROUL, z, Y_ROUL + 4.6, -3.2, 3.2, *((-9.0, 3.2) if sg > 0 else (-3.2, 9.0))))
     return s.val().clean()
 
 
@@ -260,7 +316,10 @@ def support_esp32():
             s = s.union(cyl_y(x, z, y0 + H_SUP - 0.1, y0 + H_SUP + H_PLOT_ESP, 2.5))
             s = s.cut(cyl_y(x, z, y0 + 1.0, y0 + H_SUP + H_PLOT_ESP + 1, 0.9))
     for sg in (-1, 1):
-        s = s.cut(cyl_y(X_ESP, wz(sg, W_VIS_ESP), y0 - 1, y0 + H_SUP + 1, M3 / 2))
+        s = s.cut(cyl_y(X_ESP + DX_VIS_ESP, wz(sg, W_VIS_ESP), y0 - 1, y0 + H_SUP + 1, M3 / 2))
+    for x, w, r in trous_platine():                                         # degagement des tetes de vis du support de batteries avant
+        if r == 'batteries' and abs(x - X_ESP) < 16.0 + 3.5:
+            s = s.cut(cyl_y(x, ZM + w, y0 - 1, y0 + H_SUP + 1, 3.4))
     return s.val().clean()
 
 
@@ -276,31 +335,35 @@ def roulette():
     return r.val().clean()
 
 
-# --------------------------------------------------------------------------------------------- berceau (batteries)
-def berceau():
-    xb0, xb1 = XC_BAT - L_BAT / 2 - 1.5, XC_BAT + L_BAT / 2 + 1.5
-    yf0, yf1 = Y_FOND, Y_FOND + EP_FOND
-    ys = yf1 + D_SIEGE / 2
-    b = boite(xb0, xb1, yf0, ys + 1.0, ZM - 23.5, ZM + 23.5)
-    b = b.cut(boite(xb0 + 1.5, xb1 - 1.5, ys, ys + 2, ZM - 22, ZM + 22))
-    for x in (xb0, xb1 - 1.5):
-        b = b.union(boite(x, x + 1.5, yf0, Y_BAT + 6.0, ZM - 23.5, ZM + 23.5))
-    b = b.cut(boite(xb0 - 1, xb1 + 1, Y_BAT - 4, Y_BAT + 4, ZM - 4, ZM + 4))
-    for xs in (XC_BAT - 24.0, XC_BAT + 32.0):                         # fentes des 2 sangles velcro de 20 mm
-        for sg in (-1, 1):
-            b = b.union(boite(xs - 13, xs + 13, yf0, yf1 + 2.0, wz(sg, 23.0), wz(sg, 31.0)))
-            b = b.cut(boite(xs - 10.5, xs + 10.5, yf0 - 1, yf1 + 3, wz(sg, 25.5), wz(sg, 28.5)))
-    for xc, wc in COL_BERCEAU:
-        b = b.union(boite(xc - 4, xc + 4, yf0, yf1 + 2.0, ZM - wc - 4, ZM + wc + 4))
-        for sg in (-1, 1):
-            w = wz(sg, wc)
-            b = b.union(boite(xc - 4, xc + 4, yf0, YP0, w - 4, w + 4))
-            b = b.cut(cyl_y(xc, w, YP0 - 14, YP0 + 1, M3 / 2))
-            vers = -1 if xc < XE else 1                                  # fente d'ecrou ouverte vers l'arriere / l'avant (les flasques
-            b = b.cut(boite(xc - 3.2 if vers > 0 else xc - 6, xc + 6 if vers > 0 else xc + 3.2, YP0 - 11, YP0 - 8.4, w - 3.2, w + 3.2))   # bouchent les cotes)
+# --------------------------------------------------------------------------------------- 2 supports de batteries en M
+def support_m(x0, x1, bout):
+    """Un M vu de face : fond sous les 2 batteries (2 creux), une jambe de chaque cote jusqu'a la platine, une patte visee
+    sous la platine de chaque cote ; levre au bout des batteries (bout 'ar' ou 'av')."""
+    yb0 = Y_BAT - R_BATT - EP_M
+    zj = Z_BAT_EXT + 0.4 + EP_JAMBE
+    m = boite(x0, x1, yb0, Y_BAT - 3.0, ZM - zj, ZM + zj)
     for sg in (-1, 1):
-        b = b.cut(cyl_x(ys, wz(sg, W_BAT), xb0 + 1.5, xb1 - 1.5, D_SIEGE / 2))
-    return b.val().clean()
+        m = m.cut(cyl_x(Y_BAT, wz(sg, W_BAT), x0 - 1, x1 + 1, R_BATT + 0.2))                 # les 2 creux du M
+    for sg in (-1, 1):
+        za, zb = sorted((wz(sg, Z_BAT_EXT + 0.4), wz(sg, zj)))
+        m = m.union(boite(x0, x1, yb0, YP0 - 3.9, za, zb))                                      # jambe
+        za, zb = sorted((wz(sg, Z_BAT_EXT + 0.4), wz(sg, Z_TROU_M + 4.5)))
+        m = m.union(boite(x0, x1, YP0 - 4.0, YP0, za, zb).edges('|X').fillet(1.0))              # patte sous la platine
+    xl0, xl1 = (x0, x0 + LEVRE) if bout == 'ar' else (x1 - LEVRE, x1)
+    m = m.union(boite(xl0, xl1, yb0, Y_BAT - 4.0, ZM - zj, ZM + zj))                           # levre de bout
+    xm = (x0 + x1) / 2
+    for sg in (-1, 1):
+        m = m.cut(cyl_y(xm, wz(sg, Z_TROU_M), YP0 - 6, YP0 + 1, M3 / 2))
+        m = m.cut(ecrou_y(xm, wz(sg, Z_TROU_M), YP0 - 4.0, +1))
+    return m
+
+
+def supports_batteries():
+    s = None
+    for x0, x1, bout in SUPPORTS_M:
+        m = support_m(x0, x1, bout)
+        s = m if s is None else s.union(m)
+    return s.val()
 
 
 # ------------------------------------------------------------------------------------------------------------ visserie
@@ -351,36 +414,38 @@ def visserie():
             vis(12, x, YP1 + 4.0, z, r); ecr(x, YP0 - 2.9, z, r)
         elif r == 'L298N':
             vis(12, x, YP1 + H_PLOT + 1.6, z, r); ecr(x, YP0 - 2.9, z, r)
-        elif r == 'berceau':
-            vis(16, x, YP1, z, r); ecr(x, YP0 - 10.9, z, r)
-        elif r == 'nez':
-            vis(12, x, YP1, z, r); ecr(x, Y_ECROU_NEZ, z, r)
+        elif r in ('batteries', 'nez'):
+            vis(8, x, YP1, z, r); ecr(x, YP0 - 3.95, z, r)
     for dx in (-33.0, 33.0):                     # bras : ecrous captifs sous le plateau de la tour (vis du socle : reprises du robot)
         for dw in (-33.0, 33.0):
             ecr(XA + dx, YT - EP_HAUT + 0.1, ZM + dw, 'bras')
     for x, w in ELEMENTS:
-        p = (x, ZM + math.copysign(abs(w) + TROU_CARTE, w)) if abs(w) > B1 + 1 else (x - TROU_CARTE, ZM + w)
+        p = (x, ZM + math.copysign(abs(w) + TROU_CARTE, w)) if travers(w) else (x - TROU_CARTE, ZM + w)
         vis(8, p[0], Y_PL[1] + 1.6, p[1], 'capteur'); ecr(p[0], Y_PL[0] - 2.4, p[1], 'capteur')
     for sg in (-1, 1):                           # support de l'ESP32 : M3 x 8, ecrou captif sous la platine
-        vis(8, X_ESP, YP1 + H_SUP, wz(sg, W_VIS_ESP), 'ESP32'); ecr(X_ESP, YP0 + 0.05, wz(sg, W_VIS_ESP), 'ESP32')
+        vis(8, X_ESP + DX_VIS_ESP, YP1 + H_SUP, wz(sg, W_VIS_ESP), 'ESP32'); ecr(X_ESP + DX_VIS_ESP, YP0 + 0.05, wz(sg, W_VIS_ESP), 'ESP32')
     for sx in (-1, 1):                           # ESP32 : 4 vis M2 x 8 dans les plots (carte 1,6 mm)
         for sz in (-1, 1):
             v.append(('kart vis M2x8', R_BAS, (X_ESP + sx * ESP_TROUS[0], YP1 + H_SUP + H_PLOT_ESP + 1.6, ZM + sz * ESP_TROUS[1]), 'ESP32'))
     for sg in (-1, 1):
         vis(10, X_ROUL, Y_ROUL - R_PLAT_EP, wz(sg, R_ENTRAXE / 2), 'roulette', R_HAUT)
-        ecr(X_ROUL, Y_ROUL + 5.8, wz(sg, R_ENTRAXE / 2), 'roulette')
+        ecr(X_ROUL, Y_ROUL + 4.7, wz(sg, R_ENTRAXE / 2), 'roulette')
     return v
 
 
+NOM_NEZ, NOM_BAT = 'nez 5 capteurs en V et roulette', 'supports batteries en M x2'
+
+
 def pieces():
-    return [('platine kart', platine()), ('tour du bras', tour()), ('nez 5 capteurs et roulette', nez()),
-            ('berceau batteries kart', berceau()), ('roulette a bille (encombrement)', roulette()), ('support ESP32', support_esp32()), ('entretoises L298N', entretoises_l298n())]
+    return [('platine kart', platine()), ('tour du bras', tour()), (NOM_NEZ, nez()),
+            (NOM_BAT, supports_batteries()), ('roulette a bille (encombrement)', roulette()), ('support ESP32', support_esp32()), ('entretoises L298N', entretoises_l298n())]
 
 
 def positions():
     return dict(XA=XA, ZM=ZM, YS=YS, YT=YT, XE=XE, YE=YE, W_ROUE=W_ROUE, W_MOT=W_MOT, A_MOT=A_MOT, Y_BAT=Y_BAT, W_BAT=W_BAT,
-                XC_BAT=XC_BAT, YP0=YP0, YP1=YP1, L_CAPT=L_CAPT, X_ROUL=X_ROUL, Y_PL=list(Y_PL),
-                cartes=[[x, w, 'travers' if abs(w) > B1 + 1 else 'long'] for x, w in ELEMENTS],
+                XC_BAT=XC_BAT, YP0=YP0, YP1=YP1, L_CAPT=L_CAPT, X_ROUL=X_ROUL, Y_PL=list(Y_PL), X_ESP=X_ESP, X_L298N=X_L298N, H_PLOT=H_PLOT,
+                H_SUP=H_SUP, H_PLOT_ESP=H_PLOT_ESP, NOM_NEZ=NOM_NEZ, NOM_BAT=NOM_BAT,
+                cartes=[[x, w, 'travers' if travers(w) else 'long'] for x, w in ELEMENTS],
                 appui=[[XE, ZM + W_ROUE], [X_ROUL, ZM], [XE, ZM - W_ROUE]],
                 L298N=[X_L298N, YP1 + H_PLOT, ZM], esp32=[X_ESP, YP1 + H_SUP + H_PLOT_ESP, ZM], abaisseur=[X_ABAISSEUR, YP1, ZM], trous_platine=trous_platine(),
                 visserie=[[f, list(R), list(p), r] for f, R, p, r in visserie()], longueur=[XP0, XP1])
@@ -389,8 +454,10 @@ def positions():
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
-    for nom, s in pieces() + [('kart vis M3x%d' % L, vis_modele(L)) for L in (8, 10, 12, 16, 30)] + [('kart vis M2x8', vis_m2())] + [('kart ecrou M3', ecrou_modele())]:
+    vol = {}
+    for nom, s in pieces() + [('kart vis M3x%d' % L, vis_modele(L)) for L in (8, 10, 12, 30)] + [('kart vis M2x8', vis_m2())] + [('kart ecrou M3', ecrou_modele())]:
         b = s.BoundingBox()
+        vol[nom] = s.Volume() / 1000
         print('%-34s valide %s solides %d  volume %6.1f cm3  x %.1f..%.1f y %.1f..%.1f z %.1f..%.1f' % (
             nom, s.isValid(), len(s.Solids()), s.Volume() / 1000, b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax))
         cq.exporters.export(cq.Workplane().add(s), os.path.join(out, nom + '.step'))
@@ -404,7 +471,11 @@ if __name__ == '__main__':
                 print('ATTENTION cartes %d et %d se chevauchent' % (i, j))
     P = positions()
     json.dump(P, open(os.path.join(out, 'chassis_kart.json'), 'w'), indent=1)
-    print('longueur %.1f mm (essieu %+.1f..%+.1f), roulette essieu %+.1f, batteries %+.1f..%+.1f, plaque des capteurs des %+.1f' % (
-        XP1 - XP0, XP0 - XE, XP1 - XE, X_ROUL - XE, XC_BAT - L_BAT / 2 - XE, XC_BAT + L_BAT / 2 - XE, X_AR_PLAQUE - XE))
+    imp = sum(v for n, v in vol.items() if not n.startswith('kart ') and not n.startswith('roulette'))
+    print('PLA imprime %.1f cm3 (~%.0f g a 50 %% de matiere) ; alveoles de la platine : %d' % (imp, imp * 1.24 * 0.5, len(alveoles())))
+    xs = [x for x, _ in ELEMENTS]
+    print('longueur platine %.1f mm (essieu %+.1f..%+.1f) ; capteurs : milieu essieu %+.1f, avant des cartes %+.1f ; roulette essieu %+.1f ; '
+          'batteries %+.1f..%+.1f' % (XP1 - XP0, XP0 - XE, XP1 - XE, L_CAPT, X_C + CARTE_AV - XE, X_ROUL - XE, X_BAT_AR - XE, X_BAT_AV - XE))
+    print('elements (x depuis l essieu, w) :', [(round(x - XE, 1), w, 'travers' if travers(w) else 'long') for x, w in ELEMENTS])
     from collections import Counter
     print('visserie :', dict(Counter(f for f, _, _, _ in P['visserie'])), dict(Counter(r for _, _, _, r in P['visserie'])))

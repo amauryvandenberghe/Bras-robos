@@ -8,7 +8,7 @@ bras_robot/                       LE PROGRAMME A TELEVERSER (ouvrir bras_robot.i
 bras_robot_QUI_MARCHE_26-11/      LA VERSION QUI A MARCHE SUR LA PISTE le 26/11 au soir (commit 4839dab), gardee telle quelle.
                                   3 capteurs a ~22 mm, Kp 1,3 Ki 2 Kd 0,05 lissage 0,1 s, 0,30 / 0,20 m/s.
                                   Secours : si le nouveau programme fait moins bien, televerser celle-ci (pas de reglages Bluetooth).
-application_bluetooth/            l'application MIT App Inventor (MAVE3.aia = projet MAVE4 dans App Inventor, APK construite le 28/11)
+(l application Bluetooth est maintenant dans 07_APP_BLUETOOTH, a la racine du projet)
 simulation_suivi_de_ligne/        le simulateur (sim_ligne2.py) et les etudes qui ont donne les reglages (fichiers .log = resultats)
 
 TELEVERSER (Arduino IDE)

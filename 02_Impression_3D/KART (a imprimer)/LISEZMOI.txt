@@ -1,22 +1,26 @@
-ROBOT KART : PIECES A IMPRIMER (29/11/2026) - VERSION RETENUE
-==============================================================
-Tout ce qu'il faut imprimer est dans ce dossier : 22 STL. Ouvrir tout d'un coup dans PrusaSlicer.
+ROBOT KART : PIECES A IMPRIMER - VERSION 3 (29/11/2026)
+=======================================================
+Tout ce qu'il faut imprimer est dans ce dossier. Ouvrir tout d'un coup dans PrusaSlicer.
 Les STL du chassis ("kart - ...") sont DEJA ORIENTES pour l'impression (bonne face sur le plateau) : ne pas les retourner.
 Les STL du bras ("bras - ...") sont ceux d'avant (bras inchange) : comme avant, les coucher a plat dans le slicer.
-L'ancien robot (roue directrice) est dans "../VERSION NORMALE (roue directrice)" : rien n'est perdu.
+L'ancien robot (roue directrice) est dans "../VERSION NORMALE (roue directrice)".
 Modele SolidWorks : 01_SolidWorks/KART (version a utiliser)/Robot kart compact.SLDASM (montage et vis : LISEZMOI de ce dossier).
 
-QUANTITES : 1 de chaque, SAUF "kart - roue motrice x2" (2 roues).
+CE QUI A CHANGE LE 29/11 (vos demandes) : batteries tenues par 2 petits supports en M au lieu du grand berceau ; capteurs plus
+en V et TOUT DEVANT (la roulette est passee derriere eux) ; platine plus petite (148 x 104 au lieu de 183 x 118) et ajouree.
+Plastique du chassis : ~147 cm3 au lieu de ~226 (-35 %).
 
-CHASSIS DU KART (environ 145 g de PLA)
-  kart - platine (retournee, dessus sur le plateau)   183 x 118 mm, ~61 g   flasques des 2 moteurs vers le haut
-                                                       supports : seulement sous les goussets des flasques si le slicer le demande
-  kart - tour du bras (plateau sur le plateau)         98 x 98 x 35, ~30 g   supports sous les 4 pattes (petits debords)
-  kart - nez 5 capteurs et roulette (a l'envers)       111 x 58, ~20 g       supports sous la plaque des capteurs (OBLIGATOIRES)
-  kart - berceau batteries                             116 x 65, ~26 g       sans support
-  kart - support ESP32                                  67 x 32, ~3 g        sans support
-  kart - 4 entretoises L298N (3 mm)                    4 petites rondelles  sans support (ou 4 entretoises du commerce de 3 mm)
-  kart - roue motrice x2                               2 roues (les memes que sur le robot actuel : reprendre les votres si deja imprimees)
+QUANTITES : 1 de chaque, SAUF "kart - roue motrice x2" (2 roues). Le fichier des supports en M contient les 2 supports.
+
+CHASSIS DU KART
+  kart - platine (retournee, dessus sur le plateau)        148 x 104 mm, 66 cm3   flasques des 2 moteurs vers le haut,
+                                                            supports seulement sous les goussets des flasques si le slicer le demande
+  kart - tour du bras (plateau sur le plateau)              98 x 98 x 35, 47 cm3  supports sous les 4 pattes (petits debords)
+  kart - nez 5 capteurs en V et roulette (a l envers)       62 x 123, 20 cm3      supports sous la plaque des capteurs (OBLIGATOIRES)
+  kart - 2 supports de batteries en M (debout)              2 pieces de 11 mm de haut, 9 cm3, SANS support
+  kart - support ESP32                                       67 x 32, 4 cm3        sans support
+  kart - 4 entretoises L298N (3 mm)                         4 petites rondelles  sans support (ou 4 entretoises du commerce de 3 mm)
+  kart - roue motrice x2                                    2 roues (les memes que sur le robot actuel : reprendre les votres si deja imprimees)
 
 BRAS (inchange : reimprimer seulement ce qui ne l'est pas encore ; voir le LISEZMOI de la version normale pour le detail)
   bras - socle, plateau, bras, palier_coude, axe_epaule, patin_a/b/c, bride_coude, avant_bras, bride_poignet,
@@ -27,9 +31,11 @@ REGLAGES CONSEILLES (Prusa CORE One, PLA)
   Trous M3 a 3,4 mm et logements d'ecrous a 6,4 mm sur plats : si les ecrous rentrent trop durement, les enfoncer au fer a souder.
 
 PIECES DU COMMERCE (pas a imprimer)
-  2 moteurs jaunes MCC (ceux du robot), 1 roulette a bille (celle du groupe : MESURER sa hauteur avant d'imprimer le nez,
-  le nez est dessine pour 20 mm du sol au plan de fixation), ESP32, L298N, abaisseur, 2 batteries, 5 capteurs TCRT5000.
-  Visserie : 30 vis M3 (4 x M3x30 a travers les moteurs, 11 x M3x12, 4 x M3x16, 7 x M3x8, 2 x M3x10) + 32 ecrous M3
-  + 4 vis M2 x 8 pour l'ESP32. Le challenge fournit surtout du M3 x 8 et x 10 : demander les M3 x 12, x 16 et x 30.
+  2 moteurs jaunes MCC (ceux du robot), 1 roulette a bille (MESURER sa hauteur avant d'imprimer le nez : dessine pour 20 mm du sol
+  au plan de fixation, 2 trous a 30 mm), ESP32, L298N, abaisseur, 2 batteries (diametre 20,8 mm au plus), 5 capteurs TCRT5000.
+  Visserie : 28 vis M3 (4 x M3x30 a travers les moteurs, 8 x M3x12, 14 x M3x8, 2 x M3x10) + 32 ecrous M3 + 4 vis M2 x 8 (ESP32).
+  Le challenge fournit surtout du M3 x 8 et x 10 : il ne faut plus demander que les 4 M3 x 30 et les 8 M3 x 12.
 
 A VERIFIER AVANT D'IMPRIMER LE NEZ : la hauteur de la roulette (voir ci-dessus). Toutes les autres pieces peuvent partir.
+ATTENTION EQUILIBRE (calcul) : la roulette derriere les capteurs rend le robot moins stable quand le bras se tend sur le cote
+  (voir le LISEZMOI SolidWorks). Le programme devra tourner le robot vers la balle plutot que tendre le bras sur le cote.

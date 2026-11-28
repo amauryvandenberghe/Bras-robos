@@ -1,0 +1,17 @@
+3 geometries x 2 distances x 2 vitesses x 12 PID, 18 trajets chacun (cas pessimiste)
+
+=== 0.80 m/s : meilleur reglage de chaque disposition ===
+V travers (15/30, 6/22) L 136 | v 0.80 | 18/18  temps  11.3 s  RMS  15.2  max  36.4  pertes  2.1 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/30, 4/20) L 136 | v 0.80 | 18/18  temps  11.3 s  RMS  15.4  max  36.4  pertes  1.9 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/33, 3/19) L 136 | v 0.80 | 18/18  temps  11.3 s  RMS  15.5  max  36.4  pertes  2.5 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/30, 6/22) L 141 | v 0.80 | 18/18  temps  11.3 s  RMS  16.9  max  41.4  pertes  2.2 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/30, 4/20) L 141 | v 0.80 | 18/18  temps  11.3 s  RMS  17.1  max  41.4  pertes  1.9 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/33, 3/19) L 141 | v 0.80 | 18/18  temps  11.3 s  RMS  17.2  max  41.4  pertes  2.2 | (0.025, 0.0, 0.002, 1.0)
+
+=== 1.00 m/s : meilleur reglage de chaque disposition ===
+V travers (15/30, 6/22) L 141 | v 1.00 | 18/18  temps   9.5 s  RMS  14.8  max  41.4  pertes 13.1 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/30, 4/20) L 141 | v 1.00 | 18/18  temps   9.5 s  RMS  15.1  max  41.4  pertes 13.6 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/30, 6/22) L 136 | v 1.00 | 18/18  temps   9.6 s  RMS  13.2  max  36.7  pertes 13.4 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/30, 4/20) L 136 | v 1.00 | 18/18  temps   9.6 s  RMS  13.5  max  37.7  pertes 13.7 | (0.025, 0.0, 0.002, 1.0)
+V travers (15/33, 3/19) L 136 | v 1.00 | 18/18  temps   9.8 s  RMS  14.4  max  36.7  pertes  8.1 | (0.025, 0.0, 0.004, 1.0)
+V travers (15/33, 3/19) L 141 | v 1.00 | 18/18  temps   9.8 s  RMS  12.3  max  41.4  pertes 14.6 | (0.015, 0.0, 0.004, 1.0)

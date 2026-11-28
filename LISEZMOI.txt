@@ -6,7 +6,7 @@ Les anciennes versions ont ete supprimees le 29/11 : elles restent recuperables 
 00_PROGRAMME_ESP32 (a televerser)       CE QUI VA SUR LE ROBOT
     bras_robot/                          LE programme a televerser (bras_robot.ino : reglages du suivi de ligne en tete)
     bras_robot_QUI_MARCHE_26-11/         la version qui a marche sur la piste le 26/11 (secours, gardee telle quelle)
-    application_bluetooth/               l'application MIT App Inventor (MAVE3.aia)
+    (application Bluetooth : voir 07_APP_BLUETOOTH)
     simulation_suivi_de_ligne/           simulateur et etudes qui ont donne les reglages
 
 01_SolidWorks
@@ -27,6 +27,7 @@ Les anciennes versions ont ete supprimees le 29/11 : elles restent recuperables 
 
 05_Documentation                        images et source du PDF (le PDF se regenere avec finaliser_document.py)
 06_PCB                                  carte electronique (pcb_mave.py, fichiers de fabrication JLCPCB dans fabrication/)
+07_APP_BLUETOOTH                        L APPLICATION DU TELEPHONE : MAVE.apk (a installer) + MAVE3.aia (projet App Inventor)
 
 Recapitulatif_bras_robotise.pdf         le document recapitulatif
 CLAUDE.md, HISTORIQUE.md                memoire du projet pour Claude - ne pas supprimer

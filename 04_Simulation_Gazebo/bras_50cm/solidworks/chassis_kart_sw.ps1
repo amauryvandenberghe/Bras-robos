@@ -1,4 +1,5 @@
-﻿# 28/11/2026 : PROPOSITION 2, robot KART compact, version 2 (5 capteurs en fleche, 1 roulette a bille, toute la visserie, PCB
+﻿# 29/11/2026 : robot KART version 3 (5 capteurs en V devant la roulette, supports de batteries en M, platine ajouree).
+# 28/11/2026 : PROPOSITION 2, robot KART compact, version 2 (5 capteurs en fleche, 1 roulette a bille, toute la visserie, PCB
 # pas modelise), ASSEMBLAGE A PART (Assemblage1v2 est seulement LU).
 # Pieces neuves : CadQuery bras_50cm/robot/chassis_kart.py (dessinees dans le repere d'Assemblage1v2, inserees a l'origine),
 # visserie (vis M3 x 8/10/12/16/30, ecrou M3) placee d'apres chassis_kart.json.
@@ -10,18 +11,18 @@ $fin = Join-Path $racine 'VERSION NORMALE (roue directrice)'   # 29/11 : rangeme
 $prop = Join-Path $racine 'KART (version a utiliser)'
 $visd = $prop   # dossier KART a plat (Pack and Go) : la visserie est a la racine
 New-Item -ItemType Directory -Force $prop, $visd | Out-Null
-$src = '\\wsl.localhost\Ubuntu-22.04\home\amaury\kart_out2\'
-$noms = @('platine kart', 'tour du bras', 'nez 5 capteurs et roulette', 'berceau batteries kart', 'roulette a bille (encombrement)', 'support ESP32', 'entretoises L298N')
-foreach ($n in $noms) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $prop ($n + '.step')) -Force; Copy-Item -LiteralPath ($src + $n + '.stl') (Join-Path $prop ($n + '.stl')) -Force }
-$types = @('kart vis M3x8', 'kart vis M3x10', 'kart vis M3x12', 'kart vis M3x16', 'kart vis M3x30', 'kart vis M2x8', 'kart ecrou M3')   # noms propres : 'Vis M3x12' existe deja dans 1_VERSION_FINALE\Visserie
-foreach ($n in $types) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $visd ($n + '.step')) -Force }
+$src = '\\wsl.localhost\Ubuntu-22.04\home\amaury\kart_out3\'
 $json = Get-Content -Raw ($src + 'chassis_kart.json') | ConvertFrom-Json
+$noms = @('platine kart', 'tour du bras', $json.NOM_NEZ, $json.NOM_BAT, 'roulette a bille (encombrement)', 'support ESP32', 'entretoises L298N')
+foreach ($n in $noms) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $prop ($n + '.step')) -Force; Copy-Item -LiteralPath ($src + $n + '.stl') (Join-Path $prop ($n + '.stl')) -Force }
+$types = @('kart vis M3x8', 'kart vis M3x10', 'kart vis M3x12', 'kart vis M3x30', 'kart vis M2x8', 'kart ecrou M3')   # noms propres : 'Vis M3x12' existe deja dans 1_VERSION_FINALE\Visserie
+foreach ($n in $types) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $visd ($n + '.step')) -Force }
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $lignes = @(foreach ($v in $json.visserie) { $v[0] + '|' + ((($v[1] + $v[2]) | ForEach-Object { ([double]$_).ToString($inv) }) -join ';') })
 $dll = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\'
 [void][Reflection.Assembly]::LoadFrom($dll + 'SolidWorks.Interop.sldworks.dll')
 [void][Reflection.Assembly]::LoadFrom($dll + 'SolidWorks.Interop.swconst.dll')
-Add-Type -ReferencedAssemblies ($dll + 'SolidWorks.Interop.sldworks.dll'), ($dll + 'SolidWorks.Interop.swconst.dll') -TypeDefinition @'
+$cs = @'
 using System;
 using System.IO;
 using System.Linq;
@@ -32,8 +33,8 @@ using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 public static class Kart {
     // geometrie (mm) : voir chassis_kart.json
-    const double XA = 164.25, ZM = 512.72, XE = 154.25, YE = 479.6, W_ROUE = 68.25, W_MOT = 51.7, Y_BAT = 470.1, W_BAT = 11.0, XC_BAT = 176.85;   // = chassis_kart.json (a reporter si le berceau bouge)
-    const double X_RET = 261.75, X_L298N = 152.25, Y_PLOTS = 498.02, X_ESP = 263.25, Y_PLOTS_ESP = 502.52;
+    const double XA = 164.25, ZM = 512.72, XE = 154.25, YE = 479.6, W_ROUE = 68.25, W_MOT = 51.7, Y_BAT = @Y_BAT@, W_BAT = 11.0, XC_BAT = @XC_BAT@;   // remplaces depuis chassis_kart.json
+    const double X_RET = 261.75, X_L298N = @X_L298N@, Y_PLOTS = @Y_PLOTS@, X_ESP = @X_ESP@, Y_PLOTS_ESP = @Y_PLOTS_ESP@;
     class Pose { public string Fichier; public string Config = ""; public double[] Data; public double[] R; public double[] Centre; public double YMin = double.NaN; public string Nom; }
     static double[] Ident() { var d = new double[16]; d[0] = d[4] = d[8] = 1; d[12] = 1; return d; }
     static double[] VersData(double[] R, double[] t) { var d = new double[16]; for (int i = 0; i < 3; i++) for (int k = 0; k < 3; k++) d[3 * i + k] = R[3 * k + i]; d[9] = t[0]; d[10] = t[1]; d[11] = t[2]; d[12] = 1; return d; }
@@ -64,10 +65,7 @@ public static class Kart {
                 return VersData(Rn, new[] { X_RET / 1000 - d[9], d[10], 2 * ZM / 1000 - d[11] });
             };
             // (capteur de reference, element de reference x/w en version 1, nouvel element x/w)
-            var cap = new[] {
-                Tuple.Create("capteur-7", 256.25, 19.5, 260.25, 27.2), Tuple.Create("capteur-9", 264.25, 7.6, 264.25, 15.2),
-                Tuple.Create("capteur-9", 264.25, 7.6, 264.25, 0.0), Tuple.Create("capteur-12", 264.25, -7.6, 264.25, -15.2),
-                Tuple.Create("capteur-8", 256.25, -19.5, 260.25, -27.2) };     // 28/11 soir : +-15,2 sans retrait, +-27,2 retrait 4
+            var cap = new[] { @CAPTEURS@ };     // depuis chassis_kart.json : carte le long -> capteur-9/12, en travers -> capteur-7/8
             foreach (var c in cap) {
                 var d = V1(c.Item1); d[9] += (c.Item4 - c.Item2) / 1000; d[11] += (c.Item5 - c.Item3) / 1000;
                 poses.Add(new Pose { Fichier = C(c.Item1).GetPathName(), Data = d, Nom = "capteur " + c.Item5.ToString(CultureInfo.InvariantCulture) });
@@ -168,5 +166,15 @@ public static class Kart {
     }
 }
 '@
+$f = { param($v) ([double]$v).ToString('0.0##', $inv) }
+$capt = @(foreach ($c in $json.cartes) {
+    $x = [double]$c[0]; $w = [double]$c[1]
+    if ($c[2] -eq 'long') { if ($w -ge 0) { $r = 'capteur-9'; $rx = 264.25; $rw = 7.6 } else { $r = 'capteur-12'; $rx = 264.25; $rw = -7.6 } }
+    elseif ($w -gt 0) { $r = 'capteur-7'; $rx = 256.25; $rw = 19.5 } else { $r = 'capteur-8'; $rx = 256.25; $rw = -19.5 }
+    'Tuple.Create("' + $r + '", ' + (& $f $rx) + ', ' + (& $f $rw) + ', ' + (& $f $x) + ', ' + (& $f $w) + ')' })
+$cs = $cs.Replace('@CAPTEURS@', ($capt -join ', ')).Replace('@Y_BAT@', (& $f $json.Y_BAT)).Replace('@XC_BAT@', (& $f $json.XC_BAT))
+$cs = $cs.Replace('@X_L298N@', (& $f $json.X_L298N)).Replace('@Y_PLOTS@', (& $f ($json.YP1 + $json.H_PLOT))).Replace('@X_ESP@', (& $f $json.X_ESP))
+$cs = $cs.Replace('@Y_PLOTS_ESP@', (& $f ($json.YP1 + $json.H_SUP + $json.H_PLOT_ESP)))
+Add-Type -ReferencedAssemblies ($dll + 'SolidWorks.Interop.sldworks.dll'), ($dll + 'SolidWorks.Interop.swconst.dll') -TypeDefinition $cs
 [Kart]::Lancer((Join-Path $fin 'Assemblage1v2.SLDASM'), $prop, $visd, $noms, $types, $lignes) | Out-File "$PSScriptRoot\chassis_kart_sw.txt" -Encoding utf8
 Get-Content "$PSScriptRoot\chassis_kart_sw.txt"

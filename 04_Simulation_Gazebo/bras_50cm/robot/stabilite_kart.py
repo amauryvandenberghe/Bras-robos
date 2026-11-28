@@ -78,7 +78,7 @@ def piece(nom):
 
 
 masses = []          # (nom, g, xyz)
-PIECES = ('platine kart', 'tour du bras', 'nez 5 capteurs et roulette', 'berceau batteries kart')
+PIECES = ('platine kart', 'tour du bras', P.get('NOM_NEZ', 'nez 5 capteurs et roulette'), P.get('NOM_BAT', 'berceau batteries kart'))
 for nom in PIECES:
     g, c = piece(nom); masses.append((nom, g, c))
 for sg in (-1, 1):
