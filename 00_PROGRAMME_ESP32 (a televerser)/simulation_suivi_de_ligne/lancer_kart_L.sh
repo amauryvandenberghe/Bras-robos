@@ -1,0 +1,2 @@
+#!/bin/bash
+cd "$(dirname "$0")" && nice -n 10 python3 etude_kart_L.py 2>&1 | tee etude_kart_L.log

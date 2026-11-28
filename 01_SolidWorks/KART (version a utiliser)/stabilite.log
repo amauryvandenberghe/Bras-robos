@@ -1,32 +1,36 @@
 === MASSES (pieces imprimees : 50 % de matiere ; composants : valeurs typiques, non pesees) ===
-  platine kart                         41.0 g   x  181.8  haut.  40.6  z    0.1
-  tour du bras                         29.4 g   x  163.4  haut.  71.8  z   -0.0
-  nez 5 capteurs en V et roulette      12.3 g   x  268.9  haut.  21.8  z   -0.0
-  supports batteries en M x2            5.7 g   x  174.9  haut.  24.0  z   -0.0
+  platine kart                         54.3 g   x  191.3  haut.  41.7  z    0.1
+  tour du bras                         30.4 g   x  163.4  haut.  71.6  z   -0.0
+  nez 5 capteurs en V et roulette      20.5 g   x  295.7  haut.  20.6  z   -0.0
+  supports batteries en M x2            6.5 g   x  174.9  haut.  23.5  z    0.0
   moteur                               29.0 g   x  176.2  haut.  30.0  z  -51.7
   roue                                 12.0 g   x  154.2  haut.  30.0  z  -68.2
   batterie                             45.0 g   x  174.8  haut.  27.5  z  -11.0
   moteur                               29.0 g   x  176.2  haut.  30.0  z   51.7
   roue                                 12.0 g   x  154.2  haut.  30.0  z   68.2
   batterie                             45.0 g   x  174.8  haut.  27.5  z   11.0
-  ESP32 + support + fils Dupont        20.0 g   x  230.2  haut.  56.9  z    0.0
-  roulette a bille                     15.0 g   x  244.9  haut.  10.0  z    0.0
-  L298N                                26.0 g   x  152.2  haut.  60.4  z    0.0
-  abaisseur + interrupteur             15.0 g   x  186.8  haut.  53.4  z    0.0
-  5 cartes capteurs                    15.0 g   x  281.3  haut.  19.0  z    0.0
-  vis, ecrous                          25.0 g   x  164.2  haut.  45.4  z    0.0
-  fils                                 15.0 g   x  164.2  haut.  50.4  z    0.0
-robot sans bras 391 g, bras 346 g, TOTAL 737 g
-centre de gravite, bras replie : 23.7 mm devant l'essieu, 116.7 mm de haut, -0.4 mm de cote
-  -> la roulette avant porte 26 % du poids, les roues 74 % (adherence)
-  marge de basculement (sans les patins) 23.7 mm
-  freinage 3 m/s2                  : point d'appui equivalent +59.4 / -0.4 mm, marge 18.5 mm (patins compris), sur les billes
-  acceleration 3 m/s2              : point d'appui equivalent -12.0 / -0.4 mm, marge -12.0 mm (patins compris), sur les PATINS ARRIERE (1 mm)
-  virage 0,8 m/s R 200 (3,2 m/s2)  : point d'appui equivalent +23.7 / +37.7 mm, marge 10.2 mm (patins compris), sur les billes
+  ESP32 + support + fils Dupont        20.0 g   x  230.2  haut.  57.9  z    0.0
+  roulette a bille                     15.0 g   x  270.4  haut.  10.0  z    0.0
+  L298N                                26.0 g   x  152.2  haut.  60.9  z    0.0
+  abaisseur + interrupteur             15.0 g   x  186.8  haut.  54.4  z    0.0
+  5 cartes capteurs                    15.0 g   x  308.8  haut.  19.0  z    0.0
+  vis, ecrous                          25.0 g   x  164.2  haut.  46.4  z    0.0
+  fils                                 15.0 g   x  164.2  haut.  51.4  z    0.0
+robot sans bras 415 g, bras 346 g, TOTAL 761 g
+centre de gravite, bras replie : 27.2 mm devant l'essieu, 114.3 mm de haut, -0.3 mm de cote
+  -> la roulette avant porte 23 % du poids, les roues 77 % (adherence)
+  marge de basculement (sans les patins) 27.2 mm
+  freinage 3 m/s2                  : point d'appui equivalent +62.1 / -0.3 mm, marge 27.1 mm (patins compris), sur les billes
+  acceleration 3 m/s2              : point d'appui equivalent -7.8 / -0.3 mm, marge -7.8 mm (patins compris), sur les PATINS ARRIERE (1 mm)
+  virage 0,8 m/s R 200 (3,2 m/s2)  : point d'appui equivalent +27.2 / +37.0 mm, marge 13.2 mm (patins compris), sur les billes
 
 === TOUT LE DOMAINE DU BRAS (26299 positions, sans balle) ===
-pire marge de basculement : -20.3 mm (lacet 0 deg, q2 -0.95 q3 -0.05 q4 -0.15 rad ; centre de gravite -20.3 / -0.4 mm de l'essieu)
-positions ou le centre de gravite passe derriere l'essieu : 3 %
-positions ou le robot BASCULE : 2300 sur 26299 (8.7 %) ; par angle de lacet : {-75: 150, -60: 253, -45: 311, -30: 249, -15: 126, 0: 135, 15: 123, 30: 237, 45: 302, 60: 253, 75: 161}
+pire marge de basculement : -15.5 mm (lacet 0 deg, q2 -0.95 q3 -0.05 q4 -0.15 rad ; centre de gravite -15.5 / -0.3 mm de l'essieu)
+positions ou le centre de gravite passe derriere l'essieu : 2 %
+positions ou le robot BASCULE : 682 sur 26299 (2.6 %) ; par angle de lacet : {-75: 24, -60: 78, -45: 53, -30: 61, -15: 82, 0: 90, 15: 80, 30: 60, 45: 48, 60: 80, 75: 26}
 
-inertie de lacet autour du milieu de l'essieu (bras replie) : 13271 g.cm2 = 1.33e-03 kg.m2 ; rayon de giration 42 mm
+inertie de lacet autour du milieu de l'essieu (bras replie) : 18917 g.cm2 = 1.89e-03 kg.m2 ; rayon de giration 50 mm
+balle au sol     : 16500 positions,    0 basculent (0.0 %), pire marge 6.2 mm
+   pire : lacet, q2, q3, q4, rayon, hauteur de la pince, centre de gravite (x essieu, z) = (-50, np.float64(1.64), np.float64(0.89), np.float64(1.94), 286, 21, np.float64(50.2), np.float64(-31.6))
+panier (18 cm)   :  5768 positions,    0 basculent (0.0 %), pire marge 8.3 mm
+   pire : lacet, q2, q3, q4, rayon, hauteur de la pince, centre de gravite (x essieu, z) = (60, np.float64(1.09), np.float64(1.28), np.float64(1.94), 279, 161, np.float64(43.6), np.float64(33.0))

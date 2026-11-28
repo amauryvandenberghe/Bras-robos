@@ -1,7 +1,11 @@
 APPLICATION BLUETOOTH MAVE3 (28/11/2026) - l'application MAVE + REGLAGES DU SUIVI DE LIGNE EN DIRECT
 =====================================================================================================
 
-INSTALLER (5 minutes, sur ai2.appinventor.mit.edu avec votre compte habituel) :
+LE PLUS SIMPLE (29/11) : MAVE.apk (ce dossier) = l'application prete a installer, construite le 29/11 dans App Inventor
+  (projet MAVE4 = MAVE3.aia corrige). La copier sur le telephone Android (cable USB, Drive, mail...), l'ouvrir et accepter
+  "installer des applications de sources inconnues". Ensuite : appairer "Bras_ESP32_Robot" en Bluetooth, ouvrir MAVE, Connexion.
+
+OU LA RECONSTRUIRE (sur ai2.appinventor.mit.edu avec votre compte habituel) :
   1. Projets > "Importer un projet (.aia) depuis mon ordinateur" > choisir MAVE3.aia (ce dossier).
      (Projet NOUVEAU nomme MAVE3 : MAVE et MAVE2 ne sont pas touches. 28/11 : dans MAVE2, le bouton Reglages n'ouvrait rien
      car le panneau etait a droite du joystick, sans place en paysage. Dans MAVE3, Reglages ouvre le panneau en plein ecran

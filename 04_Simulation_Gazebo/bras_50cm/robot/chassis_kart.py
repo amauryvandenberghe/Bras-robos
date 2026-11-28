@@ -29,22 +29,23 @@ W_MOT = W_FACE_MOT - C_MOT                   # 51,7
 W_MOT_INT = W_MOT - C_MOT                    # 42,2
 M3, M3_ECROU, H_ECROU = 3.4, 6.4, 2.6        # trou, logement d'ecrou (5,5 sur plats + jeu), profondeur
 # ---------------------------------------------------------------- platine
-EP = 4.0
+EP = 5.0                                     # 29/11 soir : 5 mm (4 avant) : pieces plus solides
 YP0 = YE + B_MOT + 0.25                      # dessous (pose sur les moteurs) : 41,4 mm du sol
 YP1 = YP0 + EP
 W_PL = 52.0                                  # demi-largeur a l'arriere (59 en v2)
 # ---------------------------------------------------------------- tour du bras
-T_MUR, T_EXT, T_HAUT, EP_HAUT = 3.0, 38.0, 48.0, 4.0
+T_MUR, T_EXT, T_HAUT, EP_HAUT = 3.5, 38.0, 48.0, 4.0     # murs 3,5 mm (3 avant) ; plateau 4 mm (5 : il toucherait le L298N)
 PATTES_TOUR = ((-43.0, -43.0), (-43.0, 43.0), (43.0, -22.0), (43.0, 22.0))
-X_L298N, H_PLOT = XA - 12.0, 3.0             # L298N (43 x 43, trous a +-18,75) sur 4 plots de 3 mm ; abaisseur devant lui
+X_L298N, H_PLOT = XA - 12.0, 2.5             # L298N (43 x 43, trous a +-18,75) sur 4 plots de 2,5 mm ; abaisseur devant lui
 X_ABAISSEUR = XA + 22.5
 # ---------------------------------------------------------------- batteries : 2 supports en M (par dessous)
 L_BAT, R_BATT, W_BAT = 113.0, 10.4, 11.0     # longueur, rayon du siege (batterie <= 20,8 mm), demi-ecart des 2 batteries
+DX_KART = float(os.environ.get('DX_KART', 25.0))  # ALLONGEMENT (29/11 soir, equilibre) : roulette, nez et capteurs avancent de 25 mm (batteries fixes)
 X_BAT_AR = XE - 35.9                         # bout arriere des batteries
 X_BAT_AV = X_BAT_AR + L_BAT
 XC_BAT = (X_BAT_AR + X_BAT_AV) / 2
 Y_BAT = YP0 - 3.5 - R_BATT                   # 3,5 mm sous la platine (bossages des ecrous du L298N et de l'abaisseur)
-EP_M, EP_JAMBE, LEVRE = 2.5, 2.4, 1.5        # fond, jambes, levre de bout (empeche la batterie de glisser)
+EP_M, EP_JAMBE, LEVRE = 3.0, 3.0, 2.0        # fond, jambes, levre de bout (empeche la batterie de glisser)
 Z_BAT_EXT = W_BAT + R_BATT                   # 21,4 : cote exterieur des batteries
 Z_TROU_M = 28.7                              # vis M3 x 8 depuis le dessus de la platine
 L_M = 11.0                                   # largeur d'un support (le long du robot)
@@ -52,17 +53,18 @@ SUPPORTS_M = ((X_BAT_AR - LEVRE, X_BAT_AR + L_M - LEVRE, 'ar'), (X_BAT_AV - L_M 
 # ---------------------------------------------------------------- roulette a bille (cotes a remplacer par la vraie), DERRIERE les capteurs
 R_BILLE, R_BOITIER, H_ROUL = 7.5, 11.0, 20.0                # bille 15 mm, boitier 22 mm, sol -> dessus de la platine de la roulette
 R_PLAT, R_PLAT_EP, R_ENTRAXE = (20.0, 38.0), 2.5, 30.0      # platine de la roulette (x, z), epaisseur, entraxe des 2 trous (en z)
-X_ROUL = X_BAT_AV + LEVRE + 0.5 + R_BOITIER + 0.6            # juste devant les batteries
+X_ROUL = X_BAT_AV + LEVRE + 0.5 + R_BOITIER + 0.6 + DX_KART  # devant les batteries (+ allongement)
 Y_ROUL = YS + H_ROUL                          # dessus de la platine de la roulette = dessous des 2 poteaux du nez
 # ---------------------------------------------------------------- capteurs (5 en V)
 B1, R1, B2, R2 = 15.2, 5.0, 30.4, 12.0       # 29/11 : etude_kart_V.log (cas pessimiste, 1 m/s : 18/18, 9,4 s, 1,7 perte de ligne) ;
                                              # V plus marque (8/18, 12/26) ou paire 1 en travers (4/20) : plus de pertes de ligne
 TRAVERS1 = False                             # paire 1 le long du robot, collee a la carte du milieu ; paire 2 en travers
 H_ELEM = 8.0                                 # face des elements a 8 mm du sol
-Y_PL = (YS + H_ELEM + 10.0 - 4.0, YS + H_ELEM + 10.0)        # plaque des cartes (la carte repose dessus)
+EP_PL, H_NERV, EP_NERV = 6.0, 3.5, 3.0       # plaque des cartes 6 mm (4 avant : elle cassait), nervures dessous 3,5 x 3 mm (8,5 mm du sol)
+Y_PL = (YS + H_ELEM + 10.0 - EP_PL, YS + H_ELEM + 10.0)      # plaque des cartes (la carte repose dessus) : dessous a 12 mm du sol
 CARTE_L, CARTE_AV, CARTE_AR, TROU_CARTE, PIQUES = 14.1, 3.8, 27.4, 20.3, (23.4, 26.2)
 JEU = 1.0
-EP_MUR, Z_MUR = 3.0, 19.0                    # mur arriere du nez (de la plaque jusqu'a la platine) et sa demi-largeur
+EP_MUR, Z_MUR, EP_JOUE = 5.0, 22.0, 3.0      # mur arriere du nez (plaque -> platine), demi-largeur, joues laterales (caisson)
 X_AR_PLAQUE = X_ROUL + R_BOITIER + 1.0 + EP_MUR    # face avant du mur = arriere des cartes qui sont au-dessus de la roulette
 X_C = X_AR_PLAQUE + CARTE_AR + JEU + (0.0 if TRAVERS1 else R1)
 L_CAPT = X_C - XE
@@ -78,7 +80,7 @@ H_SUP, H_PLOT_ESP = 2.5, 5.0                 # semelle du support, plots (les co
 DX_VIS_ESP, W_VIS_ESP = 12.0, 30.0           # 2 vis M3 x 8 du support (ecrous captifs sous la platine)
 # ---------------------------------------------------------------- contour de la platine (x depuis l'essieu, demi-largeur)
 X_AV_PLATINE = X_AR_PLAQUE + 2.0 - XE
-CONTOUR = [(-40.0, W_PL), (57.0, W_PL), (95.0, 36.0), (X_AV_PLATINE, Z_MUR + 5.0)]
+CONTOUR = [(-40.0, W_PL), (57.0, W_PL), (95.0 + DX_KART / 2, 36.0), (X_AV_PLATINE, Z_MUR + 4.0)]
 XP0, XP1 = XE - 40.0, XE + X_AV_PLATINE
 H_ALV, PAS_ALV = 7.0, 10.5                   # alveoles hexagonales de la platine : 7 mm sur plats, parois de 3,5 mm
 
@@ -265,10 +267,20 @@ def nez():
         b = boite(max(x0, X_AR_PLAQUE - EP_MUR), x1, y0, y1, z0, z1).edges('|Y').fillet(2.0)
         s = b if s is None else s.union(b)
         if travers(w):                                                                        # nervures sous les ailes
-            for xx in (x0, x1 - 2.0):
-                s = s.union(boite(xx, xx + 2.0, y0 - 3.0, y0 + 0.1, z0 + 2.0, z1 - 2.0))
+            for xx in (x0, x1 - EP_NERV):
+                s = s.union(boite(xx, xx + EP_NERV, y0 - H_NERV, y0 + 0.1, z0 + 1.0, z1 - 1.0))
+            zb = z1 - 1.0 - EP_NERV if w > 0 else z0 + 1.0                                     # nervure du bout de l'aile
+            s = s.union(boite(x0, x1, y0 - H_NERV, y0 + 0.1, zb, zb + EP_NERV))
+    xa, xb = X_AR_PLAQUE - EP_MUR, X_C + CARTE_AV + JEU + 2.5                                  # nervure sous l'axe du nez
+    for zz in (ZM - 10.5, ZM + 10.5 - EP_NERV):
+        s = s.union(boite(xa, xb - 2.0, y0 - H_NERV, y0 + 0.1, zz, zz + EP_NERV))
     s = s.union(boite(X_AR_PLAQUE - EP_MUR, X_AR_PLAQUE, y0, YP0, ZM - Z_MUR, ZM + Z_MUR))       # mur arriere (jusqu'a la platine)
     s = s.union(boite(X_SEMELLE_NEZ, X_AR_PLAQUE, YP0 - 4.0, YP0, ZM - Z_MUR, ZM + Z_MUR).edges('|Y').fillet(3.0))   # semelle
+    for sg in (-1, 1):                                                                        # joues : mur + semelle + poteaux = caisson
+        za, zb = sorted((wz(sg, Z_MUR - EP_JOUE), wz(sg, Z_MUR)))
+        s = s.union(boite(X_SEMELLE_NEZ, X_AR_PLAQUE, Y_ROUL + 0.5, YP0 - 3.9, za, zb))
+        za, zb = sorted((wz(sg, Z_MUR - EP_JOUE), wz(sg, Z_MUR)))
+        s = s.union(boite(X_ROUL + R_BOITIER + 0.8, X_AR_PLAQUE, y0, Y_ROUL + 0.6, za, zb))      # bas de la joue jusqu'a la plaque
     for sg in (-1, 1):                                                                        # 2 poteaux de la roulette
         s = s.union(boite(X_ROUL - 4.0, X_ROUL + 4.0, Y_ROUL, YP0 - 3.9, wz(sg, R_ENTRAXE / 2) - 4.0, wz(sg, R_ENTRAXE / 2) + 4.0))
     # cartes : fenetre de l'element, trou de la vis M3 (ecrou dessous), encoche des picots
@@ -277,11 +289,13 @@ def nez():
         if travers(w):
             sg = 1 if w > 0 else -1
             s = s.cut(boite(x - 5.5, x + 5.5, y0 - 4, y1 + 1, z - 3.9, z + 3.9))
-            s = s.cut(cyl_y(x, z + sg * TROU_CARTE, y0 - 4, y1 + 1, M3 / 2))
+            s = s.cut(cyl_y(x, z + sg * TROU_CARTE, y0 - 5, y1 + 1, M3 / 2))
+            s = s.cut(ecrou_y(x, z + sg * TROU_CARTE, y0 - 0.01, +1))
             s = s.cut(boite(x - 6.5, x + 6.5, y1 - 1.3, y1 + 1, z + sg * PIQUES[0], z + sg * PIQUES[1]))
         else:
             s = s.cut(boite(x - 3.9, x + 3.9, y0 - 4, y1 + 1, z - 5.5, z + 5.5))
-            s = s.cut(cyl_y(x - TROU_CARTE, z, y0 - 4, y1 + 1, M3 / 2))
+            s = s.cut(cyl_y(x - TROU_CARTE, z, y0 - 5, y1 + 1, M3 / 2))
+            s = s.cut(ecrou_y(x - TROU_CARTE, z, y0 - 0.01, +1))
             s = s.cut(boite(x - PIQUES[1], x - PIQUES[0], y1 - 1.3, y1 + 1, z - 6.5, z + 6.5))
     # 3 vis M3 x 8 depuis le dessus de la platine ; ecrous dans des logements sous la semelle
     for x, w in NEZ_VIS:
@@ -351,6 +365,9 @@ def support_m(x0, x1, bout):
         m = m.union(boite(x0, x1, YP0 - 4.0, YP0, za, zb).edges('|X').fillet(1.0))              # patte sous la platine
     xl0, xl1 = (x0, x0 + LEVRE) if bout == 'ar' else (x1 - LEVRE, x1)
     m = m.union(boite(xl0, xl1, yb0, Y_BAT - 4.0, ZM - zj, ZM + zj))                           # levre de bout
+    for x, w, r in trous_platine():                                          # degagement des bossages d'ecrous sous la platine
+        if r in ('L298N', 'abaisseur', 'tour'):
+            m = m.cut(cyl_y(x, ZM + w, YP0 - 3.6, YP0 + 1, 5.6))
     xm = (x0 + x1) / 2
     for sg in (-1, 1):
         m = m.cut(cyl_y(xm, wz(sg, Z_TROU_M), YP0 - 6, YP0 + 1, M3 / 2))
@@ -415,13 +432,13 @@ def visserie():
         elif r == 'L298N':
             vis(12, x, YP1 + H_PLOT + 1.6, z, r); ecr(x, YP0 - 2.9, z, r)
         elif r in ('batteries', 'nez'):
-            vis(8, x, YP1, z, r); ecr(x, YP0 - 3.95, z, r)
+            vis(10, x, YP1, z, r); ecr(x, YP0 - 3.95, z, r)          # platine 5 + patte 4 : M3 x 10
     for dx in (-33.0, 33.0):                     # bras : ecrous captifs sous le plateau de la tour (vis du socle : reprises du robot)
         for dw in (-33.0, 33.0):
             ecr(XA + dx, YT - EP_HAUT + 0.1, ZM + dw, 'bras')
     for x, w in ELEMENTS:
         p = (x, ZM + math.copysign(abs(w) + TROU_CARTE, w)) if travers(w) else (x - TROU_CARTE, ZM + w)
-        vis(8, p[0], Y_PL[1] + 1.6, p[1], 'capteur'); ecr(p[0], Y_PL[0] - 2.4, p[1], 'capteur')
+        vis(8, p[0], Y_PL[1] + 1.6, p[1], 'capteur'); ecr(p[0], Y_PL[0] + 0.05, p[1], 'capteur')     # ecrou dans la plaque
     for sg in (-1, 1):                           # support de l'ESP32 : M3 x 8, ecrou captif sous la platine
         vis(8, X_ESP + DX_VIS_ESP, YP1 + H_SUP, wz(sg, W_VIS_ESP), 'ESP32'); ecr(X_ESP + DX_VIS_ESP, YP0 + 0.05, wz(sg, W_VIS_ESP), 'ESP32')
     for sx in (-1, 1):                           # ESP32 : 4 vis M2 x 8 dans les plots (carte 1,6 mm)
