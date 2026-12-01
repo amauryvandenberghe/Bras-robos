@@ -54,7 +54,7 @@ SUPPORTS_M = ((X_BAT_AR - LEVRE, X_BAT_AR + L_M - LEVRE, 'ar'), (X_BAT_AV - L_M 
 # ---------------------------------------------------------------- roulette a bille (cotes a remplacer par la vraie), DERRIERE les capteurs
 # 01/12 : LA VRAIE ROULETTE (photo de l'utilisateur) : roulette a bille emboutie type CY-15A, bille nylon, platine en losange,
 #   2 trous de 5 mm a 36,5 mm (MESURES) ; bille 15,9, boitier ~28, platine ~32 x 47, hauteur ~20 (fiches du CY-15A : A MESURER)
-R_BILLE, R_BOITIER, H_ROUL = 7.95, 14.0, 20.0               # rayon de la bille, rayon du boitier, sol -> dessus de la platine
+R_BILLE, R_BOITIER, H_ROUL = 7.95, 14.0, 19.35              # rayon de la bille, rayon du boitier, sol -> dessus de la platine (MESUREE 01/12 : 19,35)
 R_PLAT, R_PLAT_EP, R_ENTRAXE = (32.0, 47.0), 1.5, 36.5      # platine de la roulette (x, z), epaisseur, entraxe des 2 trous (en z)
 R_TROU_ROUL = 2.5                                           # trous de 5 mm : vis M3 + rondelle (ou M4)
 R_EMPRISE = max(R_BOITIER, R_PLAT[0] / 2)                   # demi-encombrement de la roulette le long du robot

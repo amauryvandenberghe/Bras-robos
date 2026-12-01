@@ -39,7 +39,7 @@ EQUILIBRE (stabilite.log de ce dossier ; masses typiques, NON pesees)
 
 LA ROULETTE (01/12, photo de l'utilisateur) : roulette a bille emboutie type CY-15A, bille nylon, platine en losange,
   2 trous de 5 mm a 36,5 mm d'entraxe (MESURES), montee trous en travers du robot. Reprises des fiches du CY-15A (A MESURER) :
-  bille 15,9 mm, boitier ~28 mm, platine ~32 x 47 x 1,5, HAUTEUR SOL -> DESSUS DE LA PLATINE ~20 mm (la cote importante).
+  bille 15,9 mm, boitier ~28 mm, platine ~32 x 47 x 1,5, HAUTEUR SOL -> DESSUS DE LA PLATINE 19,35 mm (MESUREE le 01/12, nez et SolidWorks regeneres).
   Vis : M3 x 10 + RONDELLE (trous de 5 mm), ecrous glisses dans les 2 poteaux. Si la hauteur mesuree n'est pas 20 mm : changer
   H_ROUL dans chassis_kart.py, relancer CadQuery, kart_impression.py puis chassis_kart_sw.ps1 (le nez s'adapte).
 
@@ -69,6 +69,6 @@ ORDRE DE MONTAGE (chaque etape reste accessible)
 PROGRAMME : PAS ECRIT (PID sur la difference de vitesse des 2 roues, Kp 0,015 m/s par mm, Ki 0, Kd 0,002 ; ralentir dans les
   virages ; rampe d'acceleration 2 m/s2 au plus ; boucle < 20 ms ; tourner vers la balle avant de tendre le bras).
 
-NON VERIFIE : rien n'est imprime ni monte ; masses, diametre des batteries, hauteur du L298N et hauteur de la roulette non mesures.
+NON VERIFIE : rien n'est imprime ni monte ; masses, diametre des batteries, hauteur du L298N non mesures (roulette : 19,35 mesure).
 Scripts : 04_Simulation_Gazebo/bras_50cm/robot/chassis_kart.py (DX_KART = allongement), kart_impression.py, stabilite_kart.py,
   stabilite_kart_mission.py, vue_kart.py ; 04_Simulation_Gazebo/bras_50cm/solidworks/chassis_kart_sw.ps1.

@@ -1,7 +1,7 @@
 === MASSES (pieces imprimees : 50 % de matiere ; composants : valeurs typiques, non pesees) ===
   platine kart                         53.9 g   x  190.8  haut.  41.7  z    0.1
   tour du bras                         30.4 g   x  163.4  haut.  71.6  z   -0.0
-  nez 5 capteurs en V et roulette      20.9 g   x  294.3  haut.  22.6  z   -0.0
+  nez 5 capteurs en V et roulette      21.0 g   x  294.2  haut.  22.6  z   -0.0
   supports batteries en M x2            6.5 g   x  174.9  haut.  23.5  z    0.0
   moteur                               29.0 g   x  176.2  haut.  30.0  z  -51.7
   roue                                 12.0 g   x  154.2  haut.  30.0  z  -68.2
@@ -27,9 +27,9 @@ centre de gravite, bras replie : 27.1 mm devant l'essieu, 114.4 mm de haut, -0.3
 === TOUT LE DOMAINE DU BRAS (26299 positions, sans balle) ===
 pire marge de basculement : -15.6 mm (lacet 0 deg, q2 -0.95 q3 -0.05 q4 -0.15 rad ; centre de gravite -15.6 / -0.3 mm de l'essieu)
 positions ou le centre de gravite passe derriere l'essieu : 2 %
-positions ou le robot BASCULE : 873 sur 26299 (3.3 %) ; par angle de lacet : {-75: 43, -60: 109, -45: 95, -30: 62, -15: 83, 0: 92, 15: 81, 30: 61, 45: 89, 60: 110, 75: 48}
+positions ou le robot BASCULE : 872 sur 26299 (3.3 %) ; par angle de lacet : {-75: 43, -60: 109, -45: 95, -30: 62, -15: 82, 0: 92, 15: 81, 30: 61, 45: 89, 60: 110, 75: 48}
 
-inertie de lacet autour du milieu de l'essieu (bras replie) : 18720 g.cm2 = 1.87e-03 kg.m2 ; rayon de giration 50 mm
+inertie de lacet autour du milieu de l'essieu (bras replie) : 18754 g.cm2 = 1.88e-03 kg.m2 ; rayon de giration 50 mm
 balle au sol     : 16500 positions,    0 basculent (0.0 %), pire marge 5.1 mm
    pire : lacet, q2, q3, q4, rayon, hauteur de la pince, centre de gravite (x essieu, z) = (-50, np.float64(1.64), np.float64(0.89), np.float64(1.94), 286, 21, np.float64(50.0), np.float64(-31.6))
 panier (18 cm)   :  5768 positions,    0 basculent (0.0 %), pire marge 7.3 mm
