@@ -74,11 +74,13 @@ def bras(q):
 # ---------------------------------------------------------------- robot sans le bras
 def piece(nom):
     m = trimesh.load(os.path.join(out, nom + '.stl'))
+    if nom == 'platine kart' and 'RHO_BOIS' in P:                    # 01/12 : platine en bois (pleine)
+        return m.volume / 1000.0 * P['RHO_BOIS'], m.center_mass
     return m.volume / 1000.0 * 1.24 * REMPLISSAGE, m.center_mass
 
 
 masses = []          # (nom, g, xyz)
-PIECES = ('platine kart', 'tour du bras', P.get('NOM_NEZ', 'nez 5 capteurs et roulette'), P.get('NOM_BAT', 'berceau batteries kart'))
+PIECES = ('platine kart', 'tour du bras', P.get('NOM_NEZ', 'nez 5 capteurs et roulette'), P.get('NOM_BAT', 'berceau batteries kart')) + ((P['NOM_MOT'],) if 'NOM_MOT' in P else ())
 for nom in PIECES:
     g, c = piece(nom); masses.append((nom, g, c))
 for sg in (-1, 1):

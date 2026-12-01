@@ -1,4 +1,5 @@
-﻿# 29/11/2026 : robot KART version 3 (5 capteurs en V devant la roulette, supports de batteries en M, platine ajouree).
+﻿# 01/12/2026 : platine en BOIS (plaque plate, decoupe laser) + 2 supports moteurs imprimes visses dessous.
+# 29/11/2026 : robot KART version 3 (5 capteurs en V devant la roulette, supports de batteries en M, platine ajouree).
 # 28/11/2026 : PROPOSITION 2, robot KART compact, version 2 (5 capteurs en fleche, 1 roulette a bille, toute la visserie, PCB
 # pas modelise), ASSEMBLAGE A PART (Assemblage1v2 est seulement LU).
 # Pieces neuves : CadQuery bras_50cm/robot/chassis_kart.py (dessinees dans le repere d'Assemblage1v2, inserees a l'origine),
@@ -13,7 +14,7 @@ $visd = $prop   # dossier KART a plat (Pack and Go) : la visserie est a la racin
 New-Item -ItemType Directory -Force $prop, $visd | Out-Null
 $src = '\\wsl.localhost\Ubuntu-22.04\home\amaury\kart_out3\'
 $json = Get-Content -Raw ($src + 'chassis_kart.json') | ConvertFrom-Json
-$noms = @('platine kart', 'tour du bras', $json.NOM_NEZ, $json.NOM_BAT, 'roulette a bille (encombrement)', 'support ESP32', 'entretoises L298N')
+$noms = @('platine kart', $json.NOM_MOT, 'tour du bras', $json.NOM_NEZ, $json.NOM_BAT, 'roulette a bille (encombrement)', 'support ESP32', 'entretoises L298N')
 foreach ($n in $noms) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $prop ($n + '.step')) -Force; Copy-Item -LiteralPath ($src + $n + '.stl') (Join-Path $prop ($n + '.stl')) -Force }
 $types = @('kart vis M3x8', 'kart vis M3x10', 'kart vis M3x12', 'kart vis M3x30', 'kart vis M2x8', 'kart ecrou M3')   # noms propres : 'Vis M3x12' existe deja dans 1_VERSION_FINALE\Visserie
 foreach ($n in $types) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $visd ($n + '.step')) -Force }

@@ -6,7 +6,8 @@ os.makedirs(out, exist_ok=True)
 P = json.load(open(os.path.join(src, 'chassis_kart.json')))
 # repere de l'assemblage : y vers le haut -> rotation de +90 deg autour de x (y -> z) ; 'retourne' = encore 180 deg autour de x ;
 # 'debout' = le M pose sur sa face avant (profil du M sur le plateau, sans support)
-PIECES = [('platine kart', 'retourne', 'kart - platine (retournee, dessus sur le plateau).stl'),
+# 01/12 : la platine est en BOIS (decoupe laser, fichier DXF) : plus imprimee ; supports moteurs imprimes a part
+PIECES = [(P['NOM_MOT'], 'retourne', 'kart - 2 supports moteurs (semelle sur le plateau).stl'),
           ('entretoises L298N', '', 'kart - 4 entretoises L298N (2,5 mm).stl'),
           ('tour du bras', 'retourne', 'kart - tour du bras (plateau sur le plateau).stl'),
           (P['NOM_NEZ'], 'retourne', 'kart - nez 5 capteurs en V et roulette (a l envers, supports).stl'),

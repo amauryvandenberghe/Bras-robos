@@ -3,6 +3,13 @@ ROBOT "KART" COMPACT - VERSION 3 (29/11/2026, soir) : LA VERSION A UTILISER
 Ouvrir : "Robot kart compact.SLDASM". Vues calculees a jour : "Robot kart v3 (dessus et cote, calcul).png".
 01/12 : CAPTEURS RELEVES a 10 mm du sol (8 avant) et VRAIE ROULETTE integree. Assemblage et images SolidWorks regeneres : 64 vis,
   interferences seulement attendues (vis qui traversent cartes et L298N, arbre moteur dans la roue, contacts < 4 mm3).
+01/12 soir : PLATINE EN BOIS (decoupe laser, contreplaque 5 mm) : "platine kart" est maintenant une plaque PLATE avec seulement
+  des trous (fichier de decoupe : 02_Impression_3D/KART (a imprimer)/kart - platine BOIS (decoupe laser, 5 mm).dxf).
+  Les 2 flasques des moteurs (avant soudees a la platine) = piece imprimee "supports moteurs x2" : flasque (2 vis M3 x 30 a
+  travers le moteur, comme avant) + semelle de 4 mm sous la platine + 2 goussets ; chacun visse par 3 vis M3 x 10 depuis le
+  dessus de la platine (ecrous loges dans la semelle ; vis a l'interieur de la tour, montees AVANT la tour).
+  Plus aucun ecrou captif dans la platine : ecrous de la tour, du L298N et du support ESP32 simplement poses dessous
+  (support ESP32 : M3 x 12 au lieu de M3 x 8). Equilibre recalcule avec une platine en bois (0,65 g/cm3) : inchange.
 
 CE QUI A CHANGE LE 29/11 (vos demandes)
 - Batteries : 2 petits supports EN M (un a chaque bout) qui les prennent par dessous et des 2 cotes, avec une levre au bout pour
@@ -43,28 +50,30 @@ LA ROULETTE (01/12, photo de l'utilisateur) : roulette a bille emboutie type CY-
   Vis : M3 x 10 + RONDELLE (trous de 5 mm), ecrous glisses dans les 2 poteaux. Si la hauteur mesuree n'est pas 20 mm : changer
   H_ROUL dans chassis_kart.py, relancer CadQuery, kart_impression.py puis chassis_kart_sw.ps1 (le nez s'adapte).
 
-VISSERIE : 28 VIS M3 + 4 VIS M2 + 32 ECROUS M3
+VISSERIE (01/12 soir, platine en bois) : 34 VIS M3 + 4 VIS M2 + 38 ECROUS M3
+  supports moteurs 6 vis M3 x 10 + 6 ecrous   depuis le dessus de la platine ; ecrous loges dans la semelle (par dessous)
   moteurs          4 vis M3 x 30 + 4 ecrous   tete cote roue, ecrou dans son logement sur la flasque (cote interieur)
-  L298N            4 vis M3 x 12 + 4 ecrous   sur les 4 entretoises de 2,5 mm ; ecrous captifs sous la platine
-  tour             4 vis M3 x 12 + 4 ecrous   dans les pattes ; ecrous captifs sous la platine
+  L298N            4 vis M3 x 12 + 4 ecrous   sur les 4 entretoises de 2,5 mm ; ecrous poses sous la planche
+  tour             4 vis M3 x 12 + 4 ecrous   dans les pattes ; ecrous poses sous la planche
   bras             4 vis du socle (comme aujourd'hui) + 4 ecrous captifs sous le plateau de la tour
   batteries (M)    4 vis M3 x 10 + 4 ecrous   depuis le dessus de la platine ; ecrous dans les pattes du M (par dessous)
   nez              3 vis M3 x 10 + 3 ecrous   depuis le dessus de la platine ; ecrous sous la semelle du nez (par dessous)
   capteurs         5 vis M3 x 8 + 5 ecrous    une par carte, ecrou loge sous la plaque
   roulette         2 vis M3 x 10 + 2 ecrous + 2 rondelles   par dessous (trous de 5 mm) ; ecrous glisses dans les poteaux
-  support ESP32    2 vis M3 x 8 + 2 ecrous    ecrous captifs sous la platine ; ESP32 : 4 vis M2 x 8 dans les plots
-  Le challenge fournit surtout des M3 x 8 et x 10 : demander les 4 M3 x 30 et les 8 M3 x 12.
+  support ESP32    2 vis M3 x 12 + 2 ecrous   ecrous poses sous la planche ; ESP32 : 4 vis M2 x 8 dans les plots
+  Le challenge fournit surtout des M3 x 8 et x 10 : demander les 4 M3 x 30 et les 10 M3 x 12.
 
-ORDRE DE MONTAGE (chaque etape reste accessible)
-  0. Enfoncer les ecrous captifs (L298N, tour, abaisseur, ESP32 sous la platine ; bras sous le plateau de la tour ; moteurs dans
-     les flasques ; pattes des 2 M ; semelle du nez ; dessous de la plaque des capteurs).
-  1. Moteurs : vis M3 x 30 depuis le cote roue, roues enlevees ; puis remettre les roues.
-  2. L298N (sur ses 4 entretoises) et abaisseur sur la platine (la tour n'est pas encore la : tout est accessible).
-  3. Batteries : les poser dans les 2 M, visser chaque M sous la platine. Fils par le trou rond a cote du L298N.
-  4. Nez : visser les 5 cartes et la roulette sur le nez (sur la table), puis 3 vis M3 x 10 depuis le dessus de la platine.
+ORDRE DE MONTAGE (chaque etape reste accessible ; 01/12 soir : platine en bois)
+  0. Enfoncer les ecrous dans les pieces imprimees (semelles et flasques des supports moteurs ; bras sous le plateau de la tour ;
+     pattes des 2 M ; semelle du nez ; dessous de la plaque des capteurs).
+  1. Supports moteurs sous la platine : 3 vis M3 x 10 chacun, depuis le dessus.
+  2. Moteurs dans les supports : vis M3 x 30 depuis le cote roue, roues enlevees ; puis remettre les roues.
+  3. L298N (sur ses 4 entretoises) et abaisseur : vis depuis le dessus, ecrou tenu sous la planche.
+  4. Tour : 4 vis M3 x 12, ecrous tenus sous la planche (AVANT les batteries : le dessous est encore libre).
+  5. Batteries : les poser dans les 2 M, visser chaque M sous la platine. Fils par le trou rond a cote du L298N.
+  6. Nez : visser les 5 cartes et la roulette sur le nez (sur la table), puis 3 vis M3 x 10 depuis le dessus de la platine.
      Les fils des capteurs montent devant la platine, directement vers l'ESP32.
-  4b. Support de l'ESP32 (2 vis M3 x 8), puis l'ESP32 retourne (4 vis M2 x 8).
-  5. Tour : 4 vis M3 x 12.   6. Bras : 4 vis du socle sur le plateau de la tour.
+  7. Support de l'ESP32 (2 vis M3 x 12), puis l'ESP32 retourne (4 vis M2 x 8).   8. Bras : 4 vis du socle sur le plateau de la tour.
 
 PROGRAMME : PAS ECRIT (PID sur la difference de vitesse des 2 roues, Kp 0,015 m/s par mm, Ki 0, Kd 0,002 ; ralentir dans les
   virages ; rampe d'acceleration 2 m/s2 au plus ; boucle < 20 ms ; tourner vers la balle avant de tendre le bras).

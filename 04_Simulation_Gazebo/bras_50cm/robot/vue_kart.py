@@ -5,7 +5,7 @@ from matplotlib.collections import PolyCollection
 src, sortie = sys.argv[1], sys.argv[2]
 P = json.load(open(os.path.join(src, 'chassis_kart.json')))
 XE, ZM, YS = P['XE'], P['ZM'], P['YS']
-COUL = [('platine kart', '#4c78a8'), ('tour du bras', '#bbbbbb'), (P['NOM_BAT'], '#e45756'), (P['NOM_NEZ'], '#54a24b'),
+COUL = [('platine kart', '#c8a165'), ('tour du bras', '#bbbbbb'), (P['NOM_BAT'], '#e45756'), (P['NOM_MOT'], '#b279a2'), (P['NOM_NEZ'], '#54a24b'),
         ('roulette a bille (encombrement)', '#222222'), ('support ESP32', '#f58518'), ('entretoises L298N', '#999999')]
 fig, ax = plt.subplots(1, 2, figsize=(16, 7), gridspec_kw=dict(width_ratios=[1.3, 1]))
 for k, (vue, a, b) in enumerate((('dessus', 0, 2), ('cote', 0, 1))):

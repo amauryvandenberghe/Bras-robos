@@ -6,6 +6,14 @@ Les STL du bras ("bras - ...") sont ceux d'avant (bras inchange) : comme avant, 
 L'ancien robot (roue directrice) est dans "../VERSION NORMALE (roue directrice)".
 Modele SolidWorks : 01_SolidWorks/KART (version a utiliser)/Robot kart compact.SLDASM (montage, vis, equilibre : LISEZMOI de ce dossier).
 
+01/12 SOIR : LA PLATINE EST EN BOIS (decoupe laser), PLUS IMPRIMEE
+  Fichier de decoupe : "kart - platine BOIS (decoupe laser, 5 mm).dxf" (175,2 x 104 mm, contreplaque 5 mm ; contour, trous de
+  3,4 mm, 3 trous de fils, 31 alveoles hexagonales ; origine = milieu de l'essieu, x vers l'avant). Si le bois n'a pas 5 mm :
+  me donner l'epaisseur (EP dans chassis_kart.py), les vis et les pieces en dependent.
+  Tout ce qui tenait SOUDE a la platine est maintenant une piece imprimee VISSEE : "kart - 2 supports moteurs" (flasque + semelle,
+  3 vis M3 x 10 chacun, ecrous loges dans la semelle). Les ecrous qui etaient captifs dans la platine (tour, L298N, ESP32) sont
+  simplement poses sous la planche.
+
 CE QUI A CHANGE LE 29/11 (vos demandes)
 - batteries tenues par 2 petits supports en M au lieu du grand berceau ;
 - capteurs en V et TOUT DEVANT (la roulette est passee derriere eux) ;
@@ -14,13 +22,15 @@ CE QUI A CHANGE LE 29/11 (vos demandes)
 - 01/12 : capteurs releves a 10 mm du sol (8 avant) ; vraie roulette (CY-15A) dans le nez ;
 - pieces PLUS SOLIDES : platine 5 mm (4), murs de la tour 3,5 mm (3), nez des capteurs : plaque 6 mm (4) avec nervures dessous,
   mur arriere 5 mm et joues laterales (un caisson), ecrous des capteurs loges dans la plaque ; supports en M 3 mm.
-Plastique du chassis : ~185 cm3 au lieu de ~226 pour la version 2.
+Plastique du chassis : ~115 cm3 (la platine est en bois : 72 cm3, ~47 g).
 
-QUANTITES : 1 de chaque, SAUF "kart - roue motrice x2" (2 roues). Le fichier des supports en M contient les 2 supports.
+QUANTITES : 1 de chaque, SAUF "kart - roue motrice x2" (2 roues). Les fichiers des supports en M et des supports moteurs
+contiennent chacun les 2 pieces.
 
 CHASSIS DU KART
-  kart - platine (retournee, dessus sur le plateau)        175 x 104 mm, 88 cm3   flasques des 2 moteurs vers le haut,
-                                                            supports seulement sous les goussets des flasques si le slicer le demande
+  kart - platine BOIS (decoupe laser, 5 mm).dxf             A DECOUPER (pas a imprimer)
+  kart - 2 supports moteurs (semelle sur le plateau)        2 pieces, 17 cm3      supports seulement sous les bossages si le slicer
+                                                            le demande ; 5 perimetres (ils portent le robot)
   kart - tour du bras (plateau sur le plateau)              98 x 98 x 34, 49 cm3  supports sous les 4 pattes (petits debords)
   kart - nez 5 capteurs en V et roulette (a l envers)       64 x 123, 33 cm3      supports sous la plaque des capteurs (OBLIGATOIRES)
   kart - 2 supports de batteries en M (debout)              2 pieces de 11 mm de haut, 10 cm3, SANS support
@@ -33,7 +43,7 @@ BRAS (inchange : reimprimer seulement ce qui ne l'est pas encore ; voir le LISEZ
          corps_pince, flasque_pince, machoire_a, machoire_b, pignon_pince
 
 REGLAGES CONSEILLES (Prusa CORE One)
-  Toutes les pieces : PLA, 4 perimetres, 20 % de gyroide, couche 0,2 mm. Platine et tour : 5 perimetres.
+  Toutes les pieces : PLA, 4 perimetres, 20 % de gyroide, couche 0,2 mm. Supports moteurs et tour : 5 perimetres.
   NEZ DES CAPTEURS (la piece qui prend les chocs) : en PETG si possible (le PLA casse net, le PETG plie), 6 perimetres,
   40 % de remplissage. Meme conseil pour la piece des capteurs du robot actuel si elle recasse.
   Trous M3 a 3,4 mm et logements d'ecrous a 6,4 mm sur plats : si les ecrous rentrent trop durement, les enfoncer au fer a souder.
@@ -41,7 +51,7 @@ REGLAGES CONSEILLES (Prusa CORE One)
 PIECES DU COMMERCE (pas a imprimer)
   2 moteurs jaunes MCC (ceux du robot), 1 roulette a bille type CY-15A (trous de 5 a 36,5 mm ; hauteur MESUREE 19,35 mm du sol
   au dessus de sa platine), ESP32, L298N, abaisseur, 2 batteries (diametre 20,8 mm au plus), 5 capteurs TCRT5000.
-  Visserie : 28 vis M3 (4 x M3x30 a travers les moteurs, 8 x M3x12, 9 x M3x10, 7 x M3x8) + 32 ecrous M3 + 2 rondelles M3 (roulette) + 4 vis M2 x 8 (ESP32).
-  Le challenge fournit surtout du M3 x 8 et x 10 : il ne faut demander que les 4 M3 x 30 et les 8 M3 x 12.
+  Visserie : 34 vis M3 (4 x M3x30 a travers les moteurs, 10 x M3x12, 15 x M3x10, 5 x M3x8) + 38 ecrous M3 + 2 rondelles M3 (roulette) + 4 vis M2 x 8 (ESP32).
+  Le challenge fournit surtout du M3 x 8 et x 10 : il ne faut demander que les 4 M3 x 30 et les 10 M3 x 12.
 
 01/12 : hauteur de la roulette mesuree (19,35 mm) et nez regenere : TOUTES les pieces peuvent partir.

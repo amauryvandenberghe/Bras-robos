@@ -3,6 +3,10 @@
   plus de grand berceau (41 cm3 -> ~2 x 6 cm3) ;
 - capteurs PLUS EN V et TOUT DEVANT : la roulette passe DERRIERE les capteurs (juste devant les batteries) ;
 - platine plus petite (plus etroite, avant effile) et ajouree (alveoles hexagonales) pour etre plus legere.
+01/12 soir (demande de l'utilisateur) : la PLATINE est DECOUPEE DANS LE BOIS (plaque plate, seulement des trous) ;
+  tout ce qui s'y accroche est une piece imprimee a part, VISSEE (vis + ecrou) : les flasques des moteurs deviennent
+  2 "supports moteurs" (flasque + semelle sous la platine, 3 vis M3 x 10 chacun) ; plus d'ecrous captifs dans la platine
+  (ecrous simplement poses dessous). Fichier de decoupe : platine kart (bois).dxf (repere : essieu, axe du robot).
 (v2 du 28/11 : roulette devant les capteurs, 5 capteurs 15/27 0/4, grand berceau : historique git.)
 5 capteurs : milieu en pointe a L_CAPT devant l'essieu (carte le long du robot), paire 1 a +-B1 recul R1, paire 2 a +-B2 recul R2
 (cartes en travers ; paire 1 en travers si TRAVERS1). L_CAPT n'est pas choisi : c'est la place qu'il faut derriere (batteries,
@@ -29,7 +33,10 @@ W_MOT = W_FACE_MOT - C_MOT                   # 51,7
 W_MOT_INT = W_MOT - C_MOT                    # 42,2
 M3, M3_ECROU, H_ECROU = 3.4, 6.4, 2.6        # trou, logement d'ecrou (5,5 sur plats + jeu), profondeur
 # ---------------------------------------------------------------- platine
-EP = 5.0                                     # 29/11 soir : 5 mm (4 avant) : pieces plus solides
+EP = 5.0                                     # 01/12 : platine en BOIS (contreplaque 5 mm, decoupe laser) ; changer ici si autre epaisseur
+RHO_BOIS = 0.65                              # g/cm3 (contreplaque ; peuplier ~0,45, bouleau ~0,68)
+X_VIS_SEM = (1.0, 31.0, 40.0)                # 3 vis M3 x 10 par support moteur (x depuis l'essieu), a W_VIS_SEM du milieu
+W_VIS_SEM = 31.0                             # dans la tour (murs a 34,5) : tetes a 2,75 mm de rayon
 YP0 = YE + B_MOT + 0.25                      # dessous (pose sur les moteurs) : 41,4 mm du sol
 YP1 = YP0 + EP
 W_PL = 52.0                                  # demi-largeur a l'arriere (59 en v2)
@@ -125,12 +132,15 @@ def trous_platine():
         t.append((x, w, 'nez'))
     for sg in (-1, 1):
         t.append((X_ESP + DX_VIS_ESP, sg * W_VIS_ESP, 'ESP32'))
+    for dx in X_VIS_SEM:
+        for sg in (-1, 1):
+            t.append((XE + dx, sg * W_VIS_SEM, 'support moteur'))
     return t
 
 
 def trous_fils():
     """(x, w, rayon) : fils des 2 moteurs, fils des batteries (les capteurs sont devant la platine : fils libres)."""
-    return [(XE - 18.0, 46.0, 4.0), (XE - 18.0, -46.0, 4.0), (XA, -28.0, 5.0)]
+    return [(XE - 18.0, 46.0, 4.0), (XE - 18.0, -46.0, 4.0), (XE - 17.0, -28.0, 5.0)]     # 01/12 : fils des batteries derriere le support moteur
 
 
 def connecteurs():
@@ -192,38 +202,52 @@ def alveoles():
 
 
 def platine():
+    """Platine en BOIS : contour + trous traversants (M3, fils, alveoles), rien d'autre (decoupe laser 2D)."""
     pts = contour_points()
     p = cq.Workplane('XZ').polyline([(x, z) for x, z in pts]).close().extrude(-EP).translate((0, YP0, 0)).edges('|Y').fillet(6.0)
-    # flasques moteur : 2 vis M3 x 30 a travers le moteur (tete cote roue, ecrou captif cote interieur)
+    for x, w, r in trous_platine():
+        p = p.cut(cyl_y(x, ZM + w, YP0 - 1, YP1 + 1, M3 / 2))
+    for x, w, r in trous_fils():
+        p = p.cut(cyl_y(x, ZM + w, YP0 - 1, YP1 + 1, r))
+    for x, z in alveoles():                                                                    # alveoles d'allegement (hexagones)
+        p = p.cut(cq.Workplane('XZ').polygon(6, H_ALV / math.cos(math.pi / 6)).extrude(-(EP + 2)).translate((x, YP0 - 1, z)))
+    return p.val().clean()
+
+
+def platine_dxf(pl, chemin):
+    """Profil 2D de la platine (face du dessus) pour la decoupe laser, en mm, origine = milieu de l'essieu, x vers l'avant."""
+    f = cq.Workplane().add(pl).faces('>Y').val().translate(cq.Vector(-XE, -YP1, -ZM))
+    f = f.rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), 90)                                    # plan XZ -> plan XY
+    cq.exporters.export(cq.Workplane('XY').add(f), chemin, 'DXF')
+    return f.BoundingBox()
+
+
+# ------------------------------------------------------------------------------------------- 2 supports moteurs (imprimes)
+def supports_moteurs():
+    """Un par moteur : flasque verticale (2 vis M3 x 30 a travers le moteur, ecrou loge cote interieur) + semelle sous la
+    platine (3 vis M3 x 10 depuis le dessus de la platine, ecrous loges dans la semelle) + 2 goussets."""
     w_in1 = W_MOT_INT - BOSSAGE - 0.2
     w_in0 = w_in1 - 4.0
+    w_sem = W_VIS_SEM - 4.5
     xa, xb = XE - 10.0, XE + A_MOT[1] + 1.0
+    s = None
     for sg in (-1, 1):
-        f = boite(xa, xb, YE - B_MOT - 2.0, YP0 + 0.1, wz(sg, w_in0), wz(sg, w_in1))
+        f = boite(xa, xb, YE - B_MOT - 2.0, YP0, *sorted((wz(sg, w_in0), wz(sg, w_in1))))
+        f = f.union(boite(xa, xb, YP0 - 4.0, YP0, *sorted((wz(sg, w_sem), wz(sg, w_in1)))).edges('|Y').fillet(2.0))     # semelle
         for x0 in (xa, xb - 6.0):                                                                  # goussets aux 2 bouts
-            f = f.union(boite(x0, x0 + 6.0, YP0 - 8.0, YP0 + 0.1, wz(sg, w_in0 - 8.0), wz(sg, w_in1)))
+            f = f.union(boite(x0, x0 + 6.0, YP0 - 8.0, YP0, *sorted((wz(sg, w_sem), wz(sg, w_in1)))))
         f = f.cut(cyl_z(XE, YE, wz(sg, w_in0 - 9), wz(sg, w_in1 + 1), 4.0))                       # bout d'arbre interieur
         for a, b in TROUS_MOT:
             f = f.cut(cyl_z(XE + a, YE + b, wz(sg, w_in0 - 9), wz(sg, w_in1 + 1), M3 / 2))
             z_e = ZM + w_in0 if sg > 0 else ZM - w_in0 - H_ECROU
             f = f.cut(cq.Workplane('XY').polygon(6, M3_ECROU).extrude(H_ECROU).translate((XE + a, YE + b, z_e)))
-        p = p.union(f)
-    # bossages sous la platine pour les ecrous captifs (L298N, abaisseur, tour)
-    for x, w, r in trous_platine():
-        if r in ('L298N', 'abaisseur', 'tour'):
-            p = p.union(cyl_y(x, ZM + w, YP0 - 3.0, YP0 + 0.1, 5.0))
-    for x, w, r in trous_platine():
-        p = p.cut(cyl_y(x, ZM + w, YP0 - 10, YP1 + H_PLOT + 1, M3 / 2))
-        if r in ('L298N', 'abaisseur', 'tour'):
-            p = p.cut(ecrou_y(x, ZM + w, YP0 - 3.0, +1))
-        if r == 'ESP32':
-            p = p.cut(ecrou_y(x, ZM + w, YP0 - 0.01, +1))
-    for x, w, r in trous_fils():
-        p = p.cut(cyl_y(x, ZM + w, YP0 - 6, YP1 + 1, r))
-    # alveoles d'allegement (hexagones)
-    for x, z in alveoles():
-        p = p.cut(cq.Workplane('XZ').polygon(6, H_ALV / math.cos(math.pi / 6)).extrude(-(EP + 2)).translate((x, YP0 - 1, z)))
-    return p.val().clean()
+            if b > 0:                                                                             # passage de l'ecrou du haut
+                f = f.cut(boite(XE + a - 4.5, XE + a + 4.5, YP0 - 4.1, YP0 + 0.1, *sorted((wz(sg, w_sem - 1), wz(sg, w_in0 + 0.01)))))
+        for dx in X_VIS_SEM:
+            f = f.cut(cyl_y(XE + dx, wz(sg, W_VIS_SEM), YP0 - 9, YP0 + 1, M3 / 2))
+            f = f.cut(ecrou_y(XE + dx, wz(sg, W_VIS_SEM), YP0 - 4.0, +1))
+        s = f if s is None else s.union(f)
+    return s.val().clean()
 
 
 # ------------------------------------------------------------------------------------------------------------ tour du bras
@@ -433,11 +457,11 @@ def visserie():
             ecr(XE + a, YE + b, wz(sg, w_in0), 'moteur', R)
     for x, w, r in trous_platine():
         z = ZM + w
-        if r == 'tour':
-            vis(12, x, YP1 + 4.0, z, r); ecr(x, YP0 - 2.9, z, r)
+        if r == 'tour':                                 # platine en bois : ecrous simplement poses sous la platine
+            vis(12, x, YP1 + 4.0, z, r); ecr(x, YP0 - 2.4, z, r)
         elif r == 'L298N':
-            vis(12, x, YP1 + H_PLOT + 1.6, z, r); ecr(x, YP0 - 2.9, z, r)
-        elif r in ('batteries', 'nez'):
+            vis(12, x, YP1 + H_PLOT + 1.6, z, r); ecr(x, YP0 - 2.4, z, r)
+        elif r in ('batteries', 'nez', 'support moteur'):
             vis(10, x, YP1, z, r); ecr(x, YP0 - 3.95, z, r)          # platine 5 + patte 4 : M3 x 10
     for dx in (-33.0, 33.0):                     # bras : ecrous captifs sous le plateau de la tour (vis du socle : reprises du robot)
         for dw in (-33.0, 33.0):
@@ -445,8 +469,8 @@ def visserie():
     for x, w in ELEMENTS:
         p = (x, ZM + math.copysign(abs(w) + TROU_CARTE, w)) if travers(w) else (x - TROU_CARTE, ZM + w)
         vis(8, p[0], Y_PL[1] + 1.6, p[1], 'capteur'); ecr(p[0], Y_PL[0] + 0.05, p[1], 'capteur')     # ecrou dans la plaque
-    for sg in (-1, 1):                           # support de l'ESP32 : M3 x 8, ecrou captif sous la platine
-        vis(8, X_ESP + DX_VIS_ESP, YP1 + H_SUP, wz(sg, W_VIS_ESP), 'ESP32'); ecr(X_ESP + DX_VIS_ESP, YP0 + 0.05, wz(sg, W_VIS_ESP), 'ESP32')
+    for sg in (-1, 1):                           # support de l'ESP32 : M3 x 12, ecrou sous la platine (bois)
+        vis(12, X_ESP + DX_VIS_ESP, YP1 + H_SUP, wz(sg, W_VIS_ESP), 'ESP32'); ecr(X_ESP + DX_VIS_ESP, YP0 - 2.4, wz(sg, W_VIS_ESP), 'ESP32')
     for sx in (-1, 1):                           # ESP32 : 4 vis M2 x 8 dans les plots (carte 1,6 mm)
         for sz in (-1, 1):
             v.append(('kart vis M2x8', R_BAS, (X_ESP + sx * ESP_TROUS[0], YP1 + H_SUP + H_PLOT_ESP + 1.6, ZM + sz * ESP_TROUS[1]), 'ESP32'))
@@ -456,18 +480,18 @@ def visserie():
     return v
 
 
-NOM_NEZ, NOM_BAT = 'nez 5 capteurs en V et roulette', 'supports batteries en M x2'
+NOM_NEZ, NOM_BAT, NOM_MOT = 'nez 5 capteurs en V et roulette', 'supports batteries en M x2', 'supports moteurs x2'
 
 
 def pieces():
     return [('platine kart', platine()), ('tour du bras', tour()), (NOM_NEZ, nez()),
-            (NOM_BAT, supports_batteries()), ('roulette a bille (encombrement)', roulette()), ('support ESP32', support_esp32()), ('entretoises L298N', entretoises_l298n())]
+            (NOM_BAT, supports_batteries()), (NOM_MOT, supports_moteurs()), ('roulette a bille (encombrement)', roulette()), ('support ESP32', support_esp32()), ('entretoises L298N', entretoises_l298n())]
 
 
 def positions():
     return dict(XA=XA, ZM=ZM, YS=YS, YT=YT, XE=XE, YE=YE, W_ROUE=W_ROUE, W_MOT=W_MOT, A_MOT=A_MOT, Y_BAT=Y_BAT, W_BAT=W_BAT,
                 XC_BAT=XC_BAT, YP0=YP0, YP1=YP1, L_CAPT=L_CAPT, X_ROUL=X_ROUL, Y_PL=list(Y_PL), X_ESP=X_ESP, X_L298N=X_L298N, H_PLOT=H_PLOT,
-                H_SUP=H_SUP, H_PLOT_ESP=H_PLOT_ESP, NOM_NEZ=NOM_NEZ, NOM_BAT=NOM_BAT, H_ELEM=H_ELEM,
+                H_SUP=H_SUP, H_PLOT_ESP=H_PLOT_ESP, NOM_NEZ=NOM_NEZ, NOM_BAT=NOM_BAT, NOM_MOT=NOM_MOT, EP=EP, RHO_BOIS=RHO_BOIS, H_ELEM=H_ELEM,
                 cartes=[[x, w, 'travers' if travers(w) else 'long'] for x, w in ELEMENTS],
                 appui=[[XE, ZM + W_ROUE], [X_ROUL, ZM], [XE, ZM - W_ROUE]],
                 L298N=[X_L298N, YP1 + H_PLOT, ZM], esp32=[X_ESP, YP1 + H_SUP + H_PLOT_ESP, ZM], abaisseur=[X_ABAISSEUR, YP1, ZM], trous_platine=trous_platine(),
@@ -478,7 +502,10 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     vol = {}
-    for nom, s in pieces() + [('kart vis M3x%d' % L, vis_modele(L)) for L in (8, 10, 12, 30)] + [('kart vis M2x8', vis_m2())] + [('kart ecrou M3', ecrou_modele())]:
+    pcs = pieces()
+    bb = platine_dxf(pcs[0][1], os.path.join(out, 'platine kart (bois).dxf'))
+    print('DXF de la platine : %.1f x %.1f mm' % (bb.xlen, bb.ylen))
+    for nom, s in pcs + [('kart vis M3x%d' % L, vis_modele(L)) for L in (8, 10, 12, 30)] + [('kart vis M2x8', vis_m2())] + [('kart ecrou M3', ecrou_modele())]:
         b = s.BoundingBox()
         vol[nom] = s.Volume() / 1000
         print('%-34s valide %s solides %d  volume %6.1f cm3  x %.1f..%.1f y %.1f..%.1f z %.1f..%.1f' % (
@@ -494,8 +521,9 @@ if __name__ == '__main__':
                 print('ATTENTION cartes %d et %d se chevauchent' % (i, j))
     P = positions()
     json.dump(P, open(os.path.join(out, 'chassis_kart.json'), 'w'), indent=1)
-    imp = sum(v for n, v in vol.items() if not n.startswith('kart ') and not n.startswith('roulette'))
-    print('PLA imprime %.1f cm3 (~%.0f g a 50 %% de matiere) ; alveoles de la platine : %d' % (imp, imp * 1.24 * 0.5, len(alveoles())))
+    imp = sum(v for n, v in vol.items() if not n.startswith('kart ') and not n.startswith('roulette') and n != 'platine kart')
+    print('PLA imprime %.1f cm3 (~%.0f g a 50 %% de matiere) ; platine en bois %.1f cm3 (~%.0f g) ; alveoles : %d' % (
+        imp, imp * 1.24 * 0.5, vol['platine kart'], vol['platine kart'] * RHO_BOIS, len(alveoles())))
     xs = [x for x, _ in ELEMENTS]
     print('longueur platine %.1f mm (essieu %+.1f..%+.1f) ; capteurs : milieu essieu %+.1f, avant des cartes %+.1f ; roulette essieu %+.1f ; '
           'batteries %+.1f..%+.1f' % (XP1 - XP0, XP0 - XE, XP1 - XE, L_CAPT, X_C + CARTE_AV - XE, X_ROUL - XE, X_BAT_AR - XE, X_BAT_AV - XE))
