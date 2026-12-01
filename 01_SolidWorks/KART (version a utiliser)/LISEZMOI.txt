@@ -1,7 +1,7 @@
 ROBOT "KART" COMPACT - VERSION 3 (29/11/2026, soir) : LA VERSION A UTILISER
 ===========================================================================
 Ouvrir : "Robot kart compact.SLDASM". Vues calculees a jour : "Robot kart v3 (dessus et cote, calcul).png".
-Assemblage et images SolidWorks regeneres le 29/11 au soir (version finale : allongee et renforcee) : 64 vis,
+01/12 : CAPTEURS RELEVES a 10 mm du sol (8 avant) et VRAIE ROULETTE integree. Assemblage et images SolidWorks regeneres : 64 vis,
   interferences seulement attendues (vis qui traversent cartes et L298N, arbre moteur dans la roue, contacts < 4 mm3).
 
 CE QUI A CHANGE LE 29/11 (vos demandes)
@@ -12,7 +12,10 @@ CE QUI A CHANGE LE 29/11 (vos demandes)
   (5 mm en retrait, cartes collees a celle du milieu) ; 2 a +-30,4 mm (12 mm en retrait, cartes en travers).
   V choisi par simulation (00_PROGRAMME_ESP32/simulation_suivi_de_ligne/etude_kart_V.log, cas pessimiste) : un V plus marque perd
   la ligne plus souvent (jusqu'a 13 fois par trajet).
-- ALLONGE DE 25 mm pour l'equilibre (nez et roulette plus en avant, batteries a la meme place) : longueur 210 mm (183 avant).
+- ALLONGE pour l'equilibre (nez et roulette plus en avant, batteries a la meme place) : longueur 210 mm (183 avant).
+- 01/12 : capteurs releves a 10 mm du sol (8 avant). Simulation (etude_kart_H.log, hypotheses du simulateur sur le signal) :
+  10 mm = aussi bien que 8 ; 12 mm encore bon (un peu plus de pertes de ligne) ; 14 mm et plus : le suivi ne marche plus.
+  Pour changer : H_ELEM dans chassis_kart.py. A verifier sur le vrai capteur avec la commande L (contraste blanc / noir).
   Simulation (etude_kart_L.log, cas pessimiste) : capteurs a 166 mm : 18/18 trajets a 1 m/s en 9,2 s et a 0,8 m/s en 11,1 s
   (a 141 mm : 9,4 s). A 176 mm le suivi decroche (5/18) : ne pas allonger davantage.
 - Platine 175 x 104 mm (118 de large avant), effilee vers le nez, ajouree d'alveoles hexagonales (33).
@@ -23,20 +26,22 @@ CE QUI A CHANGE LE 29/11 (vos demandes)
 - Plastique imprime : 185 cm3 (226 en v2) ; robot complet (calcul, masses non pesees) : 761 g (786 en v2).
 
 EQUILIBRE (stabilite.log de ce dossier ; masses typiques, NON pesees)
-  Centre de gravite bras replie : 27 mm devant l'essieu ; la roulette (116 mm devant l'essieu) porte 23 % du poids.
-                                      v2 (roulette devant)   v3 non allongee   v3 FINALE (+25 mm)
-  tout le domaine du bras : bascule        1,3 %                 8,7 %             2,6 %
-  mission, balle au sol (pire marge)       10 mm                 0 mm              6,2 mm
-  mission, panier a 18 cm (pire marge)     11,7 mm               2,6 mm            8,3 mm
+  Centre de gravite bras replie : 27 mm devant l'essieu ; la roulette (111 mm devant l'essieu) porte 24 % du poids.
+                                      v2 (roulette devant)   v3 non allongee   v3 FINALE (vraie roulette)
+  tout le domaine du bras : bascule        1,3 %                 8,7 %             3,3 %
+  mission, balle au sol (pire marge)       10 mm                 0 mm              5,1 mm
+  mission, panier a 18 cm (pire marge)     11,7 mm               2,6 mm            7,3 mm
+  (la vraie roulette est plus grosse que celle dessinee avant : a capteurs inchanges, elle recule de 5 mm)
   Il ne bascule dans AUCUNE position de la mission. Le pire cas reste la balle a 29 cm, 50 deg sur le cote : le programme du kart
   gagnera encore de la marge en tournant le robot vers la balle avant de tendre le bras (le kart tourne sur place).
   Les bascules du domaine complet viennent surtout du bras rejete vers l'ARRIERE (le robot se pose alors sur l'arriere).
   Avancer aussi les batteries rapporte moins (+25 mm : 4,6 mm de marge) car le poids avance avec elles.
 
-LA ROULETTE : A MESURER (ses cotes ne sont publiees nulle part)
-  Dessinee : roulette standard (bille 15 mm, 20 mm du sol au-dessus de sa platine, 2 trous M3 a 30 mm). A mesurer : hauteur
-  sol -> plan de fixation, diametre de la bille, entraxe des trous, taille de la platine. Les mettre dans chassis_kart.py
-  (H_ROUL, R_BILLE, R_ENTRAXE, R_PLAT, R_BOITIER), relancer CadQuery, kart_impression.py puis chassis_kart_sw.ps1.
+LA ROULETTE (01/12, photo de l'utilisateur) : roulette a bille emboutie type CY-15A, bille nylon, platine en losange,
+  2 trous de 5 mm a 36,5 mm d'entraxe (MESURES), montee trous en travers du robot. Reprises des fiches du CY-15A (A MESURER) :
+  bille 15,9 mm, boitier ~28 mm, platine ~32 x 47 x 1,5, HAUTEUR SOL -> DESSUS DE LA PLATINE ~20 mm (la cote importante).
+  Vis : M3 x 10 + RONDELLE (trous de 5 mm), ecrous glisses dans les 2 poteaux. Si la hauteur mesuree n'est pas 20 mm : changer
+  H_ROUL dans chassis_kart.py, relancer CadQuery, kart_impression.py puis chassis_kart_sw.ps1 (le nez s'adapte).
 
 VISSERIE : 28 VIS M3 + 4 VIS M2 + 32 ECROUS M3
   moteurs          4 vis M3 x 30 + 4 ecrous   tete cote roue, ecrou dans son logement sur la flasque (cote interieur)
@@ -46,7 +51,7 @@ VISSERIE : 28 VIS M3 + 4 VIS M2 + 32 ECROUS M3
   batteries (M)    4 vis M3 x 10 + 4 ecrous   depuis le dessus de la platine ; ecrous dans les pattes du M (par dessous)
   nez              3 vis M3 x 10 + 3 ecrous   depuis le dessus de la platine ; ecrous sous la semelle du nez (par dessous)
   capteurs         5 vis M3 x 8 + 5 ecrous    une par carte, ecrou loge sous la plaque
-  roulette         2 vis M3 x 10 + 2 ecrous   par dessous ; ecrous glisses dans les poteaux par l'interieur
+  roulette         2 vis M3 x 10 + 2 ecrous + 2 rondelles   par dessous (trous de 5 mm) ; ecrous glisses dans les poteaux
   support ESP32    2 vis M3 x 8 + 2 ecrous    ecrous captifs sous la platine ; ESP32 : 4 vis M2 x 8 dans les plots
   Le challenge fournit surtout des M3 x 8 et x 10 : demander les 4 M3 x 30 et les 8 M3 x 12.
 
@@ -64,6 +69,6 @@ ORDRE DE MONTAGE (chaque etape reste accessible)
 PROGRAMME : PAS ECRIT (PID sur la difference de vitesse des 2 roues, Kp 0,015 m/s par mm, Ki 0, Kd 0,002 ; ralentir dans les
   virages ; rampe d'acceleration 2 m/s2 au plus ; boucle < 20 ms ; tourner vers la balle avant de tendre le bras).
 
-NON VERIFIE : rien n'est imprime ni monte ; masses, diametre des batteries, hauteur du L298N et cotes de la roulette non mesures.
+NON VERIFIE : rien n'est imprime ni monte ; masses, diametre des batteries, hauteur du L298N et hauteur de la roulette non mesures.
 Scripts : 04_Simulation_Gazebo/bras_50cm/robot/chassis_kart.py (DX_KART = allongement), kart_impression.py, stabilite_kart.py,
   stabilite_kart_mission.py, vue_kart.py ; 04_Simulation_Gazebo/bras_50cm/solidworks/chassis_kart_sw.ps1.

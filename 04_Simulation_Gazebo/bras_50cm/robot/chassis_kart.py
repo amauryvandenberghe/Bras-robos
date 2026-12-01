@@ -40,7 +40,8 @@ X_L298N, H_PLOT = XA - 12.0, 2.5             # L298N (43 x 43, trous a +-18,75) 
 X_ABAISSEUR = XA + 22.5
 # ---------------------------------------------------------------- batteries : 2 supports en M (par dessous)
 L_BAT, R_BATT, W_BAT = 113.0, 10.4, 11.0     # longueur, rayon du siege (batterie <= 20,8 mm), demi-ecart des 2 batteries
-DX_KART = float(os.environ.get('DX_KART', 25.0))  # ALLONGEMENT (29/11 soir, equilibre) : roulette, nez et capteurs avancent de 25 mm (batteries fixes)
+DX_KART = float(os.environ.get('DX_KART', 15.0))  # ALLONGEMENT (equilibre) : roulette, nez et capteurs avancent (batteries fixes) ;
+                                                  # 15 avec la vraie roulette (plus grosse) = capteurs toujours a ~167 mm de l'essieu
 X_BAT_AR = XE - 35.9                         # bout arriere des batteries
 X_BAT_AV = X_BAT_AR + L_BAT
 XC_BAT = (X_BAT_AR + X_BAT_AV) / 2
@@ -51,27 +52,31 @@ Z_TROU_M = 28.7                              # vis M3 x 8 depuis le dessus de la
 L_M = 11.0                                   # largeur d'un support (le long du robot)
 SUPPORTS_M = ((X_BAT_AR - LEVRE, X_BAT_AR + L_M - LEVRE, 'ar'), (X_BAT_AV - L_M + LEVRE, X_BAT_AV + LEVRE, 'av'))
 # ---------------------------------------------------------------- roulette a bille (cotes a remplacer par la vraie), DERRIERE les capteurs
-R_BILLE, R_BOITIER, H_ROUL = 7.5, 11.0, 20.0                # bille 15 mm, boitier 22 mm, sol -> dessus de la platine de la roulette
-R_PLAT, R_PLAT_EP, R_ENTRAXE = (20.0, 38.0), 2.5, 30.0      # platine de la roulette (x, z), epaisseur, entraxe des 2 trous (en z)
-X_ROUL = X_BAT_AV + LEVRE + 0.5 + R_BOITIER + 0.6 + DX_KART  # devant les batteries (+ allongement)
+# 01/12 : LA VRAIE ROULETTE (photo de l'utilisateur) : roulette a bille emboutie type CY-15A, bille nylon, platine en losange,
+#   2 trous de 5 mm a 36,5 mm (MESURES) ; bille 15,9, boitier ~28, platine ~32 x 47, hauteur ~20 (fiches du CY-15A : A MESURER)
+R_BILLE, R_BOITIER, H_ROUL = 7.95, 14.0, 20.0               # rayon de la bille, rayon du boitier, sol -> dessus de la platine
+R_PLAT, R_PLAT_EP, R_ENTRAXE = (32.0, 47.0), 1.5, 36.5      # platine de la roulette (x, z), epaisseur, entraxe des 2 trous (en z)
+R_TROU_ROUL = 2.5                                           # trous de 5 mm : vis M3 + rondelle (ou M4)
+R_EMPRISE = max(R_BOITIER, R_PLAT[0] / 2)                   # demi-encombrement de la roulette le long du robot
+X_ROUL = X_BAT_AV + LEVRE + 0.5 + R_EMPRISE + 0.6 + DX_KART  # devant les batteries (+ allongement)
 Y_ROUL = YS + H_ROUL                          # dessus de la platine de la roulette = dessous des 2 poteaux du nez
 # ---------------------------------------------------------------- capteurs (5 en V)
 B1, R1, B2, R2 = 15.2, 5.0, 30.4, 12.0       # 29/11 : etude_kart_V.log (cas pessimiste, 1 m/s : 18/18, 9,4 s, 1,7 perte de ligne) ;
                                              # V plus marque (8/18, 12/26) ou paire 1 en travers (4/20) : plus de pertes de ligne
 TRAVERS1 = False                             # paire 1 le long du robot, collee a la carte du milieu ; paire 2 en travers
-H_ELEM = 8.0                                 # face des elements a 8 mm du sol
+H_ELEM = float(os.environ.get('H_ELEM', 10.0))  # face des elements a 10 mm du sol (8 avant ; 01/12 : a relever ; etude_kart_H.log : 10 = 8, 12 un peu moins bon, 14 ne suit plus)
 EP_PL, H_NERV, EP_NERV = 6.0, 3.5, 3.0       # plaque des cartes 6 mm (4 avant : elle cassait), nervures dessous 3,5 x 3 mm (8,5 mm du sol)
 Y_PL = (YS + H_ELEM + 10.0 - EP_PL, YS + H_ELEM + 10.0)      # plaque des cartes (la carte repose dessus) : dessous a 12 mm du sol
 CARTE_L, CARTE_AV, CARTE_AR, TROU_CARTE, PIQUES = 14.1, 3.8, 27.4, 20.3, (23.4, 26.2)
 JEU = 1.0
 EP_MUR, Z_MUR, EP_JOUE = 5.0, 22.0, 3.0      # mur arriere du nez (plaque -> platine), demi-largeur, joues laterales (caisson)
-X_AR_PLAQUE = X_ROUL + R_BOITIER + 1.0 + EP_MUR    # face avant du mur = arriere des cartes qui sont au-dessus de la roulette
+X_AR_PLAQUE = X_ROUL + R_EMPRISE + 1.0 + EP_MUR    # face avant du mur = arriere des cartes qui sont au-dessus de la roulette
 X_C = X_AR_PLAQUE + CARTE_AR + JEU + (0.0 if TRAVERS1 else R1)
 L_CAPT = X_C - XE
 ELEMENTS = [(X_C - R2, B2), (X_C - R1, B1), (X_C, 0.0), (X_C - R1, -B1), (X_C - R2, -B2)]     # (x, w)
 # ---------------------------------------------------------------- fixations du nez (3 vis M3 x 8 depuis le dessus de la platine)
 NEZ_VIS = ((X_ROUL + 5.0, 0.0), (X_AR_PLAQUE - EP_MUR - 3.5, 13.0), (X_AR_PLAQUE - EP_MUR - 3.5, -13.0))
-X_SEMELLE_NEZ = X_ROUL - 6.0                  # semelle du nez sous la platine : de la roulette au mur
+X_SEMELLE_NEZ = X_ROUL - 8.0                  # semelle du nez sous la platine : de la roulette au mur
 # ---------------------------------------------------------------- ESP32 DevKit V1 30 broches (sans PCB), RETOURNE : broches en haut
 # carte 51,8 x 28,2 (mesures publiees, a verifier), 4 trous ~2,8 dans les coins : 43,9 x 23,4 (a verifier) -> vis M2 x 8
 X_ESP = XE + 76.0                            # juste devant le plateau de la tour (qui deborde jusqu'a l'essieu + 58)
@@ -280,7 +285,8 @@ def nez():
         za, zb = sorted((wz(sg, Z_MUR - EP_JOUE), wz(sg, Z_MUR)))
         s = s.union(boite(X_SEMELLE_NEZ, X_AR_PLAQUE, Y_ROUL + 0.5, YP0 - 3.9, za, zb))
         za, zb = sorted((wz(sg, Z_MUR - EP_JOUE), wz(sg, Z_MUR)))
-        s = s.union(boite(X_ROUL + R_BOITIER + 0.8, X_AR_PLAQUE, y0, Y_ROUL + 0.6, za, zb))      # bas de la joue jusqu'a la plaque
+        if y0 < Y_ROUL:
+            s = s.union(boite(X_ROUL + R_EMPRISE + 0.8, X_AR_PLAQUE, y0, Y_ROUL + 0.6, za, zb))      # bas de la joue jusqu'a la plaque
     for sg in (-1, 1):                                                                        # 2 poteaux de la roulette
         s = s.union(boite(X_ROUL - 4.0, X_ROUL + 4.0, Y_ROUL, YP0 - 3.9, wz(sg, R_ENTRAXE / 2) - 4.0, wz(sg, R_ENTRAXE / 2) + 4.0))
     # cartes : fenetre de l'element, trou de la vis M3 (ecrou dessous), encoche des picots
@@ -340,11 +346,11 @@ def support_esp32():
 def roulette():
     """Roulette a bille standard (encombrement, cotes a remplacer par celles de la vraie)."""
     yb = YS + R_BILLE
-    r = boite(X_ROUL - R_PLAT[0] / 2, X_ROUL + R_PLAT[0] / 2, Y_ROUL - R_PLAT_EP, Y_ROUL, ZM - R_PLAT[1] / 2, ZM + R_PLAT[1] / 2).edges('|Y').fillet(4.0)
+    r = boite(X_ROUL - R_PLAT[0] / 2, X_ROUL + R_PLAT[0] / 2, Y_ROUL - R_PLAT_EP, Y_ROUL, ZM - R_PLAT[1] / 2, ZM + R_PLAT[1] / 2).edges('|Y').fillet(7.0)
     r = r.union(cyl_y(X_ROUL, ZM, yb, Y_ROUL - R_PLAT_EP + 0.1, R_BOITIER))
     r = r.cut(cq.Workplane('XY').sphere(R_BILLE + 0.3).translate((X_ROUL, yb, ZM)))
     for sg in (-1, 1):
-        r = r.cut(cyl_y(X_ROUL, wz(sg, R_ENTRAXE / 2), Y_ROUL - 5, Y_ROUL + 1, 1.6))
+        r = r.cut(cyl_y(X_ROUL, wz(sg, R_ENTRAXE / 2), Y_ROUL - 5, Y_ROUL + 1, R_TROU_ROUL))
     r = r.union(cq.Workplane('XY').sphere(R_BILLE).translate((X_ROUL, yb, ZM)))
     return r.val().clean()
 
@@ -461,7 +467,7 @@ def pieces():
 def positions():
     return dict(XA=XA, ZM=ZM, YS=YS, YT=YT, XE=XE, YE=YE, W_ROUE=W_ROUE, W_MOT=W_MOT, A_MOT=A_MOT, Y_BAT=Y_BAT, W_BAT=W_BAT,
                 XC_BAT=XC_BAT, YP0=YP0, YP1=YP1, L_CAPT=L_CAPT, X_ROUL=X_ROUL, Y_PL=list(Y_PL), X_ESP=X_ESP, X_L298N=X_L298N, H_PLOT=H_PLOT,
-                H_SUP=H_SUP, H_PLOT_ESP=H_PLOT_ESP, NOM_NEZ=NOM_NEZ, NOM_BAT=NOM_BAT,
+                H_SUP=H_SUP, H_PLOT_ESP=H_PLOT_ESP, NOM_NEZ=NOM_NEZ, NOM_BAT=NOM_BAT, H_ELEM=H_ELEM,
                 cartes=[[x, w, 'travers' if travers(w) else 'long'] for x, w in ELEMENTS],
                 appui=[[XE, ZM + W_ROUE], [X_ROUL, ZM], [XE, ZM - W_ROUE]],
                 L298N=[X_L298N, YP1 + H_PLOT, ZM], esp32=[X_ESP, YP1 + H_SUP + H_PLOT_ESP, ZM], abaisseur=[X_ABAISSEUR, YP1, ZM], trous_platine=trous_platine(),

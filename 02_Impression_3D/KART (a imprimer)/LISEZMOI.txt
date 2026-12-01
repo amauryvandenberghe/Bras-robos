@@ -11,6 +11,7 @@ CE QUI A CHANGE LE 29/11 (vos demandes)
 - capteurs en V et TOUT DEVANT (la roulette est passee derriere eux) ;
 - platine plus etroite (104 mm au lieu de 118) et ajouree ;
 - robot ALLONGE de 25 mm (nez et roulette plus en avant) pour l'equilibre : longueur 210 mm ;
+- 01/12 : capteurs releves a 10 mm du sol (8 avant) ; vraie roulette (CY-15A) dans le nez ;
 - pieces PLUS SOLIDES : platine 5 mm (4), murs de la tour 3,5 mm (3), nez des capteurs : plaque 6 mm (4) avec nervures dessous,
   mur arriere 5 mm et joues laterales (un caisson), ecrous des capteurs loges dans la plaque ; supports en M 3 mm.
 Plastique du chassis : ~185 cm3 au lieu de ~226 pour la version 2.
@@ -38,9 +39,9 @@ REGLAGES CONSEILLES (Prusa CORE One)
   Trous M3 a 3,4 mm et logements d'ecrous a 6,4 mm sur plats : si les ecrous rentrent trop durement, les enfoncer au fer a souder.
 
 PIECES DU COMMERCE (pas a imprimer)
-  2 moteurs jaunes MCC (ceux du robot), 1 roulette a bille (MESURER sa hauteur avant d'imprimer le nez : dessine pour 20 mm du sol
-  au plan de fixation, 2 trous a 30 mm), ESP32, L298N, abaisseur, 2 batteries (diametre 20,8 mm au plus), 5 capteurs TCRT5000.
-  Visserie : 28 vis M3 (4 x M3x30 a travers les moteurs, 8 x M3x12, 9 x M3x10, 7 x M3x8) + 32 ecrous M3 + 4 vis M2 x 8 (ESP32).
+  2 moteurs jaunes MCC (ceux du robot), 1 roulette a bille type CY-15A (trous de 5 a 36,5 mm ; MESURER sa hauteur, dessine pour 20 mm du sol
+  au dessus de sa platine), ESP32, L298N, abaisseur, 2 batteries (diametre 20,8 mm au plus), 5 capteurs TCRT5000.
+  Visserie : 28 vis M3 (4 x M3x30 a travers les moteurs, 8 x M3x12, 9 x M3x10, 7 x M3x8) + 32 ecrous M3 + 2 rondelles M3 (roulette) + 4 vis M2 x 8 (ESP32).
   Le challenge fournit surtout du M3 x 8 et x 10 : il ne faut demander que les 4 M3 x 30 et les 8 M3 x 12.
 
 A VERIFIER AVANT D'IMPRIMER LE NEZ : la hauteur de la roulette (voir ci-dessus). Toutes les autres pieces peuvent partir.

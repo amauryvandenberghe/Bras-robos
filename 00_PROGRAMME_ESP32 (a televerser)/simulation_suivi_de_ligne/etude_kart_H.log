@@ -1,0 +1,15 @@
+5 hauteurs x 2 vitesses x 12 PID, 18 trajets (cas pessimiste), L 166.6
+
+=== 0.80 m/s : meilleur reglage pour chaque hauteur (signal relatif : amplitude du modele) ===
+signal 0.50  h 8 mm           L 167 | v 0.80 | 18/18  temps  11.1 s  RMS  22.1  max  66.8  pertes  0.0 | (0.015, 0.0, 0.002, 1.0)
+signal 0.26  h 10 mm          L 167 | v 0.80 | 18/18  temps  11.2 s  RMS  22.0  max  66.8  pertes  0.0 | (0.015, 0.0, 0.002, 1.0)
+signal 0.11  h 12 mm          L 167 | v 0.80 | 18/18  temps  11.8 s  RMS  22.3  max  66.8  pertes  3.8 | (0.015, 0.0, 0.002, 1.0)
+signal 0.03  h 14 mm          L 167 | v 0.80 | 17/18  temps  15.8 s  RMS  21.1  max  66.8  pertes 195.6 | (0.008, 0.0, 0.002, 1.0)
+signal 0.01  h 16 mm          L 167 | v 0.80 |  0/18  temps   2.4 s  RMS  42.0  max 153.9  pertes 58.7 | (0.025, 0.0, 0.002, 1.0)
+
+=== 1.00 m/s : meilleur reglage pour chaque hauteur (signal relatif : amplitude du modele) ===
+signal 0.50  h 8 mm           L 167 | v 1.00 | 18/18  temps   9.2 s  RMS  19.6  max  66.8  pertes  1.4 | (0.015, 0.0, 0.002, 1.0)
+signal 0.26  h 10 mm          L 167 | v 1.00 | 18/18  temps   9.3 s  RMS  19.6  max  66.8  pertes  1.2 | (0.015, 0.0, 0.002, 1.0)
+signal 0.11  h 12 mm          L 167 | v 1.00 | 18/18  temps   9.6 s  RMS  19.9  max  66.8  pertes  4.9 | (0.015, 0.0, 0.002, 1.0)
+signal 0.03  h 14 mm          L 167 | v 1.00 | 17/18  temps  11.8 s  RMS  21.9  max 217.5  pertes 136.1 | (0.015, 0.0, 0.002, 1.0)
+signal 0.01  h 16 mm          L 167 | v 1.00 |  0/18  temps   3.0 s  RMS  40.6  max 148.5  pertes 70.4 | (0.025, 0.0, 0.002, 2.0)
