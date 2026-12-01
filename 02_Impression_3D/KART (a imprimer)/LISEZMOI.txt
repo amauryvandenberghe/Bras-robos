@@ -8,8 +8,8 @@ Modele SolidWorks : 01_SolidWorks/KART (version a utiliser)/Robot kart compact.S
 
 01/12 SOIR : LA PLATINE EST EN BOIS (decoupe laser), PLUS IMPRIMEE
   Fichier de decoupe : "kart - platine BOIS (decoupe laser, 5 mm).dxf" (175,2 x 104 mm, contreplaque 5 mm ; contour, trous de
-  3,4 mm, 3 trous de fils, 31 alveoles hexagonales ; origine = milieu de l'essieu, x vers l'avant). Si le bois n'a pas 5 mm :
-  me donner l'epaisseur (EP dans chassis_kart.py), les vis et les pieces en dependent.
+  3,4 mm, 3 trous de fils, 31 alveoles hexagonales ; origine = milieu de l'essieu, x vers l'avant). Epaisseur 5 mm CONFIRMEE.
+  (Si un jour le bois change : EP dans chassis_kart.py, les vis et les pieces en dependent.)
   Tout ce qui tenait SOUDE a la platine est maintenant une piece imprimee VISSEE : "kart - 2 supports moteurs" (flasque + semelle,
   3 vis M3 x 10 chacun, ecrous loges dans la semelle). Les ecrous qui etaient captifs dans la platine (tour, L298N, ESP32) sont
   simplement poses sous la planche.

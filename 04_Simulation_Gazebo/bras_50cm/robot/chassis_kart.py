@@ -33,7 +33,7 @@ W_MOT = W_FACE_MOT - C_MOT                   # 51,7
 W_MOT_INT = W_MOT - C_MOT                    # 42,2
 M3, M3_ECROU, H_ECROU = 3.4, 6.4, 2.6        # trou, logement d'ecrou (5,5 sur plats + jeu), profondeur
 # ---------------------------------------------------------------- platine
-EP = 5.0                                     # 01/12 : platine en BOIS (contreplaque 5 mm, decoupe laser) ; changer ici si autre epaisseur
+EP = 5.0                                     # 01/12 : platine en BOIS (contreplaque 5 mm CONFIRME le 01/12, decoupe laser)
 RHO_BOIS = 0.65                              # g/cm3 (contreplaque ; peuplier ~0,45, bouleau ~0,68)
 X_VIS_SEM = (1.0, 31.0, 40.0)                # 3 vis M3 x 10 par support moteur (x depuis l'essieu), a W_VIS_SEM du milieu
 W_VIS_SEM = 31.0                             # dans la tour (murs a 34,5) : tetes a 2,75 mm de rayon
