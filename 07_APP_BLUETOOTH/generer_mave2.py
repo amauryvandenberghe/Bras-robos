@@ -8,7 +8,9 @@ robot les execute avec du retard. Ici, le joystick et le curseur ne font que not
 la DERNIERE toutes les 80 ms, seulement si elle a change. STOP, H, 1, N partent tout de suite. La direction se termine par ;
 (O90;) : l'ESP32 l'execute sans attendre 30 ms.
 
-Usage : python generer_mave2.py  ->  MAVE3.aia (a importer dans ai2.appinventor.mit.edu : Projets > Importer un projet).
+02/12/2026 : MAVE5 = MAVE3 + case "Braq. max (deg)" (angle de braquage maximal, envoye en 5e valeur de {T ...}, relu en
+11e valeur de R) ; valeurs affichees par defaut = celles du programme 4 capteurs (Kp 2,5 Ki 3,5 Kd 0,05 tau 0,04).
+Usage : python3 generer_mave2.py  ->  MAVE5.aia (a importer dans ai2.appinventor.mit.edu : Projets > Importer un projet).
 """
 import json
 import os
@@ -17,7 +19,7 @@ import zipfile
 from xml.sax.saxutils import escape
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-PROJET = 'MAVE3'                  # 28/11 : MAVE3 (panneau Reglages en plein ecran) ; un nom neuf pour l'import
+PROJET = 'MAVE5'                  # 02/12 : MAVE5 (case Braq. max) ; 28/11 : MAVE3 (panneau plein ecran) ; un nom neuf pour l'import
 PAQUET = 'appinventor/ai_amaury_vandenberghe/' + PROJET
 random.seed(27112026)
 
@@ -33,13 +35,15 @@ def comp(nom, typ, version, enfants=None, **props):
 
 BLANC, ROUGE, VERT, GRIS, BLEU = '&HFFFFFFFF', '&HFFE53935', '&HFF43A047', '&HFFEEEEEE', '&HFF1E88E5'
 REGLAGES = [  # (nom de la case, libelle, valeur par defaut affichee avant lecture)
-    ('TbKp', 'Kp', '2.0'), ('TbKi', 'Ki', '1.0'), ('TbKd', 'Kd', '0.05'), ('TbTau', 'Lissage (s)', '0.06'),
-    ('TbVservo', 'Vit. servo (deg/s)', '257'), ('TbVmax', 'V max (m/s)', '0.3'), ('TbVmin', 'V min (m/s)', '0.2'),
+    ('TbKp', 'Kp', '2.5'), ('TbKi', 'Ki', '3.5'), ('TbKd', 'Kd', '0.05'), ('TbTau', 'Lissage (s)', '0.04'),
+    ('TbVservo', 'Vit. servo (deg/s)', '257'), ('TbBrqMax', 'Braq. max (deg)', '45'),
+    ('TbVmax', 'V max (m/s)', '0.3'), ('TbVmin', 'V min (m/s)', '0.2'),
     ('TbBrq', 'Braq. lent (deg)', '63.5'), ('TbEcart', 'Ecart lent (mm)', '33.6'), ('TbV255', 'v255 (m/s)', '1.5')]
+ORDRE_R = ['TbKp', 'TbKi', 'TbKd', 'TbTau', 'TbVservo', 'TbVmax', 'TbVmin', 'TbBrq', 'TbEcart', 'TbV255', 'TbBrqMax']   # ordre de la ligne R
 
 table = []
 for i, (tb, lib, val) in enumerate(REGLAGES):
-    col, lig = 2 * (i // 5), i % 5                 # 2 colonnes de 5 reglages : tout tient sur l'ecran en paysage
+    col, lig = 2 * (i // 6), i % 6                 # 2 colonnes de 6 reglages (direction a gauche, vitesse a droite)
     table.append(comp('Lb' + tb[2:], 'Label', 5, Column=col, Row=lig, Text=lib, FontSize=13))
     table.append(comp(tb, 'TextBox', 6, Column=col + 1, Row=lig, Text=val, NumbersOnly='True', Width=80, FontSize=14, Hint=lib))
 
@@ -67,7 +71,7 @@ ecran = comp('Screen1', 'Form', 27, [
     # 28/11 : panneau en PLEIN ECRAN (avant : a droite du joystick, sans place en paysage -> rien ne s'affichait)
     comp('PanneauReglages', 'VerticalScrollArrangement', 2, [
         comp('LigneReglages', 'HorizontalArrangement', 3, [
-            comp('TableReglages', 'TableArrangement', 1, table, Columns=4, Rows=5),
+            comp('TableReglages', 'TableArrangement', 1, table, Columns=4, Rows=6),
             comp('BoutonsReglages', 'VerticalArrangement', 3, [
                 comp('BoutonLire', 'Button', 6, Text='Lire', FontSize=14, Width=150),
                 comp('BoutonEnvoyer', 'Button', 6, Text='Envoyer', FontSize=14, Width=150, BackgroundColor=VERT, TextColor=BLANC),
@@ -322,7 +326,7 @@ ajout(proc('decouper', [], B('controls_while', V('TEST', compare('GT', pos, num(
 
 # Une ligne du robot : "R kp ki kd tau vservo vmax vmin brqlent ecalent v255" remplit les cases ; sinon elle s'affiche
 item = lambda i: B('lists_select_item', V('LIST', lvar('mots')) + V('NUM', num(i)))
-remplir = [set_('TextBox', tb, 'Text', item(i + 2)) for i, (tb, _, _) in enumerate(REGLAGES)]   # liste : suite() ne doit pas recevoir une suite (double <next>)
+remplir = [set_('TextBox', tb, 'Text', item(i + 2)) for i, tb in enumerate(ORDRE_R)]   # liste : suite() ne doit pas recevoir une suite (double <next>)
 ajout(proc('traiter_ligne', ['ligne'], si(
     B('logic_operation', F('OP', 'AND') + V('A', compare('EQ', B('text_starts_at', V('TEXT', lvar('ligne')) + V('PIECE', txt('R '))), num(1))) +
       V('B', compare('GTE', B('lists_length', V('LIST', B('text_split_at_spaces', V('TEXT', lvar('ligne'))))), num(len(REGLAGES) + 1)))),
@@ -353,7 +357,7 @@ ajout(event('Button', 'BoutonLire', 'Click', bouton_commande('BoutonLire', '{?}'
 ajout(event('Button', 'BoutonMemoriser', 'Click', bouton_commande('BoutonMemoriser', '{W}'), X0, y), 2)
 ajout(event('Button', 'BoutonCode', 'Click', bouton_commande('BoutonCode', '{Z}'), X0, y), 2)
 envoi_g = join(txt('{G '), val('TbKp'), txt(' '), val('TbKi'), txt(' '), val('TbKd'), txt(' '), val('TbTau'), txt(' '), val('TbVservo'), txt('}'))
-envoi_t = join(txt('{T '), val('TbVmax'), txt(' '), val('TbVmin'), txt(' '), val('TbBrq'), txt(' '), val('TbEcart'), txt('}'))
+envoi_t = join(txt('{T '), val('TbVmax'), txt(' '), val('TbVmin'), txt(' '), val('TbBrq'), txt(' '), val('TbEcart'), txt(' '), val('TbBrqMax'), txt('}'))
 envoi_k = join(txt('{K '), val('TbV255'), txt('}'))
 ajout(event('Button', 'BoutonEnvoyer', 'Click', si(connecte(), suite(
     envoyer(envoi_g), envoyer(envoi_t), envoyer(envoi_k), call('Form', 'Screen1', 'HideKeyboard')), pas_connecte()), X0, y), 5)

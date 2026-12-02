@@ -44,12 +44,14 @@ BluetoothSerial SerialBT;
 // ############################################################################################################
 // ########  REGLAGES DU SUIVI DE LIGNE : a modifier ICI, puis televerser (Arduino IDE : carte "ESP32 Dev Module",  ########
 // ########  Partition Scheme "Huge APP (3MB No OTA)", port COM4). On peut aussi les changer en USB sans televerser :  ########
-// ########  G kp ki kd [tau vit_servo] ; T v_max v_min braq_lent ecart_lent ; K v255 (moniteur serie, 115 200 bauds)  ########
+// ########  G kp ki kd [tau vit_servo] ; T v_max v_min braq_lent ecart_lent [braq_max] ; K v255 (moniteur serie)     ########
 // ########  ou depuis l'application Bluetooth MAVE (panneau Reglages) ; W les memorise dans l'ESP32.                  ########
 // ############################################################################################################
 // --- Le PID de la direction (kp ki kd tau_dir) est plus bas, juste apres les capteurs : il depend de leur ecartement.
 float vit_servo = 257.0f;  // vitesse maximale de rotation de la roue demandee au servo (degres / s)
-const float BRAQ_MAX = 45.0f;        // braquage maximal (degres) de part et d'autre du tout droit
+float braq_max = 45.0f;              // braquage maximal (degres) de part et d'autre du tout droit. 02/12 : REGLABLE dans l'appli
+                                     // (case Braq. max, ou {T v_max v_min braq_lent ecart_lent braq_max}). Le monter par pas de 5
+                                     // en regardant la roue : elle ne doit JAMAIS forcer contre une butee (borne a 75 ici).
 const int SIGNE_BRAQUAGE = 1;        // -1 si, au test M, la roue s'ecarte de la ligne au lieu d'aller vers elle
 // --- Vitesse (m/s). Elle baisse de v_max vers v_min quand la roue braque (braq_lent degres) ou que la ligne s'ecarte (ecart_lent mm).
 float v_max = 0.30f, v_min = 0.20f;   // 26/11 soir : ralenti (avant 0,50 / 0,29)
@@ -158,7 +160,7 @@ const PasFixe SEQ_FIXE[] = {{BASE, 115, 2000}, {EPAULE, 85, 2500}, {COUDE, 105, 
 //   braquage vise (degres) = KP x e + KI x integrale de e + KD x derivee de e (derivee filtree sur 20 ms).
 //   KP : tourne d'autant plus que la ligne est loin du centre. KI : corrige l'ecart qui reste dans les longs virages.
 //   KD : freine la correction quand l'ecart diminue vite (amortit les oscillations).
-//   L'integrale ne grossit plus quand la roue est en butee, et elle est bornee (KI x integrale <= BRAQ_MAX).
+//   L'integrale ne grossit plus quand la roue est en butee, et elle est bornee (KI x integrale <= braq_max).
 //   Puis lissage (tau_dir, vit_servo) : pas d'a-coups ; le servo recoit une consigne neuve a chaque impulsion (50 Hz).
 //   Les reglages se changent EN DIRECT depuis l'application (panneau Reglages) : pas besoin de televerser pour essayer.
 // Vitesse (en m/s, convertie en PWM avec v255 et SEUIL_PWM) : v_max quand la roue est droite et la ligne centree,
@@ -306,17 +308,17 @@ static void pas_suivi() {
         deriv += ((TETE.e - e_prec) / dt - deriv) * (1.0f - expf(-dt / 0.02f));
         e_prec = TETE.e;
         float pid = kp * TETE.e + ki * integ + kd * deriv;
-        if (fabsf(pid) < BRAQ_MAX || pid * TETE.e < 0) integ += TETE.e * dt;   // pas d'integration en butee
-        if (ki > 0) integ = constrain(integ, -BRAQ_MAX / ki, BRAQ_MAX / ki);
+        if (fabsf(pid) < braq_max || pid * TETE.e < 0) integ += TETE.e * dt;   // pas d'integration en butee
+        if (ki > 0) integ = constrain(integ, -braq_max / ki, braq_max / ki);
         cible = kp * TETE.e + ki * integ + kd * deriv;
     } else {
-        cible = BRAQ_MAX * cote;   // la ligne est sortie par un cote : braquage a fond de ce cote
+        cible = braq_max * cote;   // la ligne est sortie par un cote : braquage a fond de ce cote
         if (!sans_moteur && t - t_vue > PERTE_MAX_MS) { arreter_conduite(); signaler("N ligne perdue : arret (renvoyer N)"); return; }
         if (sans_moteur) cible = braq;  // test : on attend que la ligne revienne
     }
     if (!TETE.vu && vu_prec) pertes++;
     vu_prec = TETE.vu;
-    cible = constrain(cible, -BRAQ_MAX, BRAQ_MAX);
+    cible = constrain(cible, -braq_max, braq_max);
     float d = (cible - braq) * (1.0f - expf(-dt / tau_dir));
     braq += constrain(d, -vit_servo * dt, vit_servo * dt);
     if (t - t_servo >= 20) { t_servo = t; braq_envoye = braq; ecrire_braquage(braq_envoye); }   // une consigne par impulsion (50 Hz)
@@ -560,8 +562,8 @@ static void commande_direction(int n) {
 // ---- reglages du suivi : USB (G, T, K, W, Z) ou Bluetooth / USB entre accolades ({G 1.3 2 0.05}, {?}, {W}...)
 Preferences memoire;
 static const char *SIGNATURE = __DATE__ " " __TIME__;     // change a chaque televersement : les reglages memorises sont alors oublies
-float *const REGLAGE[] = {&kp, &ki, &kd, &tau_dir, &vit_servo, &v_max, &v_min, &braq_lent, &ecart_lent, &v255};
-const char *NOM_REGLAGE[] = {"kp", "ki", "kd", "tau", "vservo", "vmax", "vmin", "brqlent", "ecalent", "v255"};
+float *const REGLAGE[] = {&kp, &ki, &kd, &tau_dir, &vit_servo, &v_max, &v_min, &braq_lent, &ecart_lent, &v255, &braq_max};
+const char *NOM_REGLAGE[] = {"kp", "ki", "kd", "tau", "vservo", "vmax", "vmin", "brqlent", "ecalent", "v255", "brqmax"};
 const int N_REGLAGES = sizeof(REGLAGE) / sizeof(REGLAGE[0]);
 float reglage_code[N_REGLAGES];   // valeurs ecrites dans ce fichier (pour Z)
 
@@ -574,10 +576,10 @@ static void borner_reglages() {
     kp = constrain(kp, 0.0f, 20.0f); ki = constrain(ki, 0.0f, 100.0f); kd = constrain(kd, 0.0f, 2.0f);
     tau_dir = constrain(tau_dir, 0.005f, 0.5f); vit_servo = constrain(vit_servo, 50.0f, 800.0f);
     v_max = constrain(v_max, 0.05f, 2.0f); v_min = constrain(v_min, 0.05f, v_max);
-    braq_lent = constrain(braq_lent, 2.0f, 90.0f); ecart_lent = constrain(ecart_lent, 2.0f, 90.0f); v255 = constrain(v255, 0.1f, 3.0f);
+    braq_lent = constrain(braq_lent, 2.0f, 90.0f); braq_max = constrain(braq_max, 10.0f, 75.0f); ecart_lent = constrain(ecart_lent, 2.0f, 90.0f); v255 = constrain(v255, 0.1f, 3.0f);
 }
 static void envoyer_reglages() {
-    repondre("R %.3f %.3f %.3f %.3f %.0f %.2f %.2f %.1f %.1f %.2f", kp, ki, kd, tau_dir, vit_servo, v_max, v_min, braq_lent, ecart_lent, v255);
+    repondre("R %.3f %.3f %.3f %.3f %.0f %.2f %.2f %.1f %.1f %.2f %.0f", kp, ki, kd, tau_dir, vit_servo, v_max, v_min, braq_lent, ecart_lent, v255, braq_max);
 }
 static bool reglages_charger() {
     memoire.begin("suivi", true);
@@ -595,9 +597,9 @@ static void commande_reglage(char *l) {   // l en majuscules ; virgules deja cha
         borner_reglages(); integ = 0;
         repondre("G kp %.2f ki %.2f kd %.3f tau %.3f s vit_servo %.0f deg/s", kp, ki, kd, tau_dir, vit_servo);
     } else if (c == 'T') {
-        sscanf(l + 1, "%f %f %f %f", &v_max, &v_min, &braq_lent, &ecart_lent);
-        borner_reglages();
-        repondre("T v_max %.2f m/s (PWM %d) v_min %.2f m/s (PWM %d) braq_lent %.0f ecart_lent %.0f", v_max, pwm_pour(v_max), v_min, pwm_pour(v_min), braq_lent, ecart_lent);
+        sscanf(l + 1, "%f %f %f %f %f", &v_max, &v_min, &braq_lent, &ecart_lent, &braq_max);   // braq_max facultatif (ancienne appli)
+        borner_reglages(); integ = 0;
+        repondre("T v_max %.2f m/s (PWM %d) v_min %.2f m/s (PWM %d) braq_lent %.0f ecart_lent %.0f braq_max %.0f deg", v_max, pwm_pour(v_max), v_min, pwm_pour(v_min), braq_lent, ecart_lent, braq_max);
     } else if (c == 'K') {
         sscanf(l + 1, "%f", &v255); borner_reglages();
         repondre("K vitesse a PWM 255 : %.2f m/s -> v_max = PWM %d, v_min = PWM %d", v255, pwm_pour(v_max), pwm_pour(v_min));
