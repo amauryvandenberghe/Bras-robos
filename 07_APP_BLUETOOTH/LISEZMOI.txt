@@ -8,7 +8,7 @@ APPLICATION BLUETOOTH MAVE5 (02/12/2026) - l'application MAVE + REGLAGES DU SUIV
   programme (elle ne voit simplement pas la case). Import direct possible depuis GitHub :
   https://ai2a.appinventor.mit.edu/?repo=https://raw.githubusercontent.com/amauryvandenberghe/Bras-robos/main/07_APP_BLUETOOTH/MAVE5.aia
 
-LE PLUS SIMPLE (29/11) : MAVE.apk (ce dossier) = l'application prete a installer, construite le 29/11 dans App Inventor
+LE PLUS SIMPLE : MAVE.apk (ce dossier) = l'application prete a installer, construite le 02/12 dans App Inventor (projet MAVE6 = MAVE5.aia, avec la case Braq. max)
   (projet MAVE4 = MAVE3.aia corrige). La copier sur le telephone Android (cable USB, Drive, mail...), l'ouvrir et accepter
   "installer des applications de sources inconnues". Ensuite : appairer "Bras_ESP32_Robot" en Bluetooth, ouvrir MAVE, Connexion.
 
