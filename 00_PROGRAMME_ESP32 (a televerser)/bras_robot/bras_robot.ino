@@ -110,6 +110,10 @@ const int N_CAPT_MIN = 3;                                                     //
 //   50 Hz, retard, inertie ; 36 trajets avec un servo normal ET un servo lent) a 0,30 m/s : 36/36, ecart RMS 3,4 mm, max 13 mm,
 //   0 perte de ligne. (27/11, etude_fleche_pid.log, modele plus simple : kp 2 ki 1 kd 0,05 tau 0,06.) A ajuster dans l'appli.
 float kp = 2.5f, ki = 3.5f, kd = 0.05f, tau_dir = 0.04f;
+// 03/12 : ZONE DOUCE en ligne droite : tant que l'ecart est < ZONE_DOUCE_MM, la partie P braque beaucoup moins
+//   (P = kp x e x |e| / zone : 1 mm d'ecart -> 4 fois moins de braquage qu'avant ; au-dela de la zone, rien ne change).
+//   But : plus de zigzag (2-3 par seconde) autour d'une ligne droite. 0 = comme avant.
+const float ZONE_DOUCE_MM = 4.0f;
 const float BRAQ_BALAYAGE = 45.0f;            // +-45 degres pour que les capteurs exterieurs passent sur la ligne
 const unsigned long DUREE_BALAYAGE_MS = 1600;
 #endif
@@ -248,7 +252,7 @@ static void estimer(Rangee &r) {
 }
 
 // ---- etat du suivi
-float braq = 0, braq_envoye = 0, braq_est = 0, braq_f = 0, v_cmd = 0, v_est = 0;
+float braq = 0, braq_envoye = 0, braq_est = 0, braq_f = 0, braq_moy = 0, v_cmd = 0, v_est = 0;   // braq_moy : virage (03/12)
 float integ = 0, e_prec = 0, deriv = 0;   // PID
 int cote = 1, pertes = 0;
 bool vu_prec = true, frein = false;
@@ -258,7 +262,7 @@ static void lancer_suivi(bool moteur_coupe) {
     arreter_conduite();
     sans_moteur = moteur_coupe;
     etalonner_debut(TETE);
-    braq = braq_envoye = braq_est = braq_f = v_cmd = v_est = 0;
+    braq = braq_envoye = braq_est = braq_f = braq_moy = v_cmd = v_est = 0;
     integ = e_prec = deriv = 0;
     pertes = 0; vu_prec = true; dernier_us = 0;
     t_debut = millis();
@@ -307,10 +311,12 @@ static void pas_suivi() {
         if (!vu_prec) e_prec = TETE.e;                            // ligne retrouvee : pas de pic de derivee
         deriv += ((TETE.e - e_prec) / dt - deriv) * (1.0f - expf(-dt / 0.02f));
         e_prec = TETE.e;
-        float pid = kp * TETE.e + ki * integ + kd * deriv;
+        float ae = fabsf(TETE.e);
+        float e_p = (ZONE_DOUCE_MM > 0 && ae < ZONE_DOUCE_MM) ? TETE.e * ae / ZONE_DOUCE_MM : TETE.e;   // zone douce (03/12)
+        float pid = kp * e_p + ki * integ + kd * deriv;
         if (fabsf(pid) < braq_max || pid * TETE.e < 0) integ += TETE.e * dt;   // pas d'integration en butee
         if (ki > 0) integ = constrain(integ, -braq_max / ki, braq_max / ki);
-        cible = kp * TETE.e + ki * integ + kd * deriv;
+        cible = kp * e_p + ki * integ + kd * deriv;
     } else {
         cible = braq_max * cote;   // la ligne est sortie par un cote : braquage a fond de ce cote
         if (!sans_moteur && t - t_vue > PERTE_MAX_MS) { arreter_conduite(); signaler("N ligne perdue : arret (renvoyer N)"); return; }
@@ -326,11 +332,14 @@ static void pas_suivi() {
     float de = (braq_envoye - braq_est) * (1.0f - expf(-dt / 0.05f));
     braq_est += constrain(de, -350.0f * dt, 350.0f * dt);
     braq_f += (braq_est - braq_f) * (1.0f - expf(-dt / 0.08f));
+    braq_moy += (braq_est - braq_moy) * (1.0f - expf(-dt / 0.4f));   // moyenne sur ~0,4 s : un zigzag s'annule, un virage reste
 
     // vitesse variable (m/s)
     float vc;
     if (TETE.vu) {
-        float gene = fabsf(braq_f) / braq_lent + fabsf(TETE.e) / ecart_lent + 0.3f;
+        // 03/12 : ralentit sur le braquage MOYEN (virage) et non plus instantane (un zigzag ne fait plus ralentir),
+        //   et plus de +0,3 fixe : en ligne droite bien centree, le robot atteint vraiment v_max (avant : 70 % du chemin).
+        float gene = fabsf(braq_moy) / braq_lent + fabsf(TETE.e) / ecart_lent;
         vc = v_max - (v_max - v_min) * min(1.0f, gene);
     } else vc = v_perdu;
     if (vc > v_cmd) v_cmd = min(vc, v_cmd + accel * dt); else v_cmd = vc;
