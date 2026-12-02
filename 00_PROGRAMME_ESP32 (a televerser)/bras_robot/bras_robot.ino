@@ -58,7 +58,8 @@ float v_perdu = 0.12f;               // vitesse quand la ligne est perdue (arret
 float accel = 2.5f;                  // acceleration maximale (m/s2)
 // --- Moteur (L298N sur la batterie 14 V). Conversion m/s -> PWM : PWM = SEUIL_PWM + v / v255 x (255 - SEUIL_PWM).
 float v255 = 1.5f;                   // vitesse a PWM 255 (m/s) : ESTIMATION, a mesurer (temps sur 1 m de ligne droite)
-const int SEUIL_PWM = 35;            // en dessous, le moteur ne tourne pas (estimation)
+const int SEUIL_PWM = 60;            // 02/12 : 60 (35 avant : le robot avait du mal a avancer) = PWM minimale quand il roule
+const unsigned long COUP_DEPART_MS = 300;   // 02/12 : au depart du suivi, PWM_MAX pendant 0,3 s pour vaincre le frottement
 const int PWM_MAX = 170;             // plafond pour TOUT (suivi et commande V de l'application) : ~9 V moyens au moteur
 const bool MOTEUR_FILS_INVERSES = true;   // fils du moteur inverses sur OUT1 / OUT2 (26/11) ; false s'ils sont remis
 // --- Capteurs. CONFIG_CAPTEURS 3 = le robot TEL QU'IL EST (29/11) : 3 capteurs en ligne sur les broches 27 / 15 / 34 (cablage
@@ -103,8 +104,10 @@ const float POS_CAPT_MM[N_CAPT] = {-B_EXT_MM, -B_INT_MM, B_INT_MM, B_EXT_MM};
 const char *const NOM_CAPT[N_CAPT] = {"ext. gauche 36", "int. gauche 39", "int. droit 34", "ext. droit 35"};
 const bool CAPT_OBLIGATOIRE[N_CAPT] = {false, true, true, false};             // les 2 du milieu...
 const int N_CAPT_MIN = 3;                                                     // ...et au moins un exterieur
-// PID de la fleche (simulation etude_fleche_pid.log, 27/11) : ecart RMS 3,8 mm, max 15 mm, servo 111 deg/s, 0 perte de ligne.
-float kp = 2.0f, ki = 1.0f, kd = 0.05f, tau_dir = 0.06f;
+// PID de la fleche : 02/12, MEILLEUR de la simulation la plus complete (etude_complete.log, 864 reglages, servo rafraichi a
+//   50 Hz, retard, inertie ; 36 trajets avec un servo normal ET un servo lent) a 0,30 m/s : 36/36, ecart RMS 3,4 mm, max 13 mm,
+//   0 perte de ligne. (27/11, etude_fleche_pid.log, modele plus simple : kp 2 ki 1 kd 0,05 tau 0,06.) A ajuster dans l'appli.
+float kp = 2.5f, ki = 3.5f, kd = 0.05f, tau_dir = 0.04f;
 const float BRAQ_BALAYAGE = 45.0f;            // +-45 degres pour que les capteurs exterieurs passent sur la ligne
 const unsigned long DUREE_BALAYAGE_MS = 1600;
 #endif
@@ -247,7 +250,7 @@ float braq = 0, braq_envoye = 0, braq_est = 0, braq_f = 0, v_cmd = 0, v_est = 0;
 float integ = 0, e_prec = 0, deriv = 0;   // PID
 int cote = 1, pertes = 0;
 bool vu_prec = true, frein = false;
-unsigned long t_vue = 0, t_servo = 0, t_debut = 0, dernier_us = 0, prochain_suivi = 0, prochain_aff = 0;
+unsigned long t_vue = 0, t_depart = 0, t_servo = 0, t_debut = 0, dernier_us = 0, prochain_suivi = 0, prochain_aff = 0;
 
 static void lancer_suivi(bool moteur_coupe) {
     arreter_conduite();
@@ -292,7 +295,7 @@ static void pas_suivi() {
     estimer(TETE);
     if (suivi == SUIVI_ATTENTE) {
         if (!TETE.vu) return;
-        suivi = SUIVI_ROULE; t_vue = t;
+        suivi = SUIVI_ROULE; t_vue = t; t_depart = t;
         signaler(sans_moteur ? "M ligne vue : deplacer la ligne sous les capteurs, la roue doit la suivre (S pour finir)" : "N ligne trouvee : depart");
     }
     float cible;
@@ -332,6 +335,7 @@ static void pas_suivi() {
     frein = v_est > v_cmd + 0.08f;
     v_est += (v_cmd - v_est) * (1.0f - expf(-dt / (frein ? 0.05f : 0.15f)));
     if (sans_moteur) { v_est = 0; frein = false; moteur_commande(0, SENS_AVANCE); }
+    else if (t - t_depart < COUP_DEPART_MS) moteur_commande(PWM_MAX, SENS_AVANCE);   // coup de pouce au depart
     else if (frein) moteur_freiner();
     else moteur_commande(pwm_pour(v_cmd), SENS_AVANCE);
 
