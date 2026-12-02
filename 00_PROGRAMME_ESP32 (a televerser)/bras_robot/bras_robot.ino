@@ -63,7 +63,7 @@ const int PWM_MAX = 170;             // plafond pour TOUT (suivi et commande V d
 const bool MOTEUR_FILS_INVERSES = true;   // fils du moteur inverses sur OUT1 / OUT2 (26/11) ; false s'ils sont remis
 // --- Capteurs. CONFIG_CAPTEURS 3 = le robot TEL QU'IL EST (29/11) : 3 capteurs en ligne sur les broches 27 / 15 / 34 (cablage
 //     d'origine, rien a recabler). CONFIG_CAPTEURS 4 = la fleche du 27/11 (36 39 34 35, support a imprimer, a recabler).
-#define CONFIG_CAPTEURS 3
+#define CONFIG_CAPTEURS 4   // 02/12 : capteurs en V recables (36 ext G, 39 = VN int G, 34 int D, 35 ext D) ; 3 = ancien cablage 27 / 15 / 34
 #if CONFIG_CAPTEURS == 3
 // ECART_CAPTEURS_MM : distance entre 2 capteurs VOISINS, d'un element infrarouge (la petite fenetre noire) a l'autre.
 //   MESURER sur le robot et l'ecrire ici : c'est lui qui donne la position de la ligne en mm, ET IL CHOISIT LE PID (plus bas).
