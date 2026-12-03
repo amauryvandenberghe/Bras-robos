@@ -41,6 +41,8 @@ CHASSIS DU KART
 BRAS (inchange : reimprimer seulement ce qui ne l'est pas encore ; voir le LISEZMOI de la version normale pour le detail)
   bras - socle, plateau, bras, palier_coude, axe_epaule, patin_a/b/c, bride_coude, avant_bras, bride_poignet,
          corps_pince, flasque_pince, machoire_a, machoire_b, pignon_pince
+  03/12 : machoire_a et machoire_b = NOUVELLES machoires "entonnoir" (cone creux, 15 cm3 chacune) : a imprimer avec
+         supports organiques (le cone est en surplomb). Le reste de la pince ne change pas.
 
 REGLAGES CONSEILLES (Prusa CORE One)
   Toutes les pieces : PLA, 4 perimetres, 20 % de gyroide, couche 0,2 mm. Supports moteurs et tour : 5 perimetres.
