@@ -1,0 +1,23 @@
+PROPOSITION 03/12/2026 : MACHOIRES "ENTONNOIR" (A VALIDER par l'utilisateur avant SolidWorks et impression)
+==========================================================================================================
+But : prendre la balle meme si le bras arrive a cote (imprecision des servos et du suivi de ligne).
+
+Principe : seules les 2 MACHOIRES changent. Corps de pince, flasque, servo MG90S, engrenages (30 dents, entraxe 30 mm)
+et point de prise appris par le reseau (OUTIL) : INCHANGES.
+  - Chaque machoire porte un CONE CREUX a 40 degres (demi-angle) tourne vers la balle, au lieu d'un berceau spherique.
+    En se fermant, les 2 cones poussent la balle vers leur axe commun : elle se centre toute seule.
+  - Machoire 32 mm de large le long des axes (12 avant), bout 13 mm au-dela du centre de la balle (8,5 avant).
+  - Ouverte a 30 degres par machoire (90 degres au servo, engrenage 1:3) : la balle peut etre decalee d'environ
+    +-10 mm dans le sens de fermeture ; +-8 mm environ le long des axes ; dans l'axe du bras, elle est centree par les cones.
+  - Aucune collision avec le corps ni le flasque, fermee et ouverte jusqu'a 35 degres (0 mm3 ; 0,18 mm3 deja la avant).
+  - 15 cm3 de PLA par machoire (6,2 avant) : +18 g au bout du bras environ.
+
+A VERIFIER avant de valider :
+  1. Le bout des machoires descend 1,5 mm SOUS le bas de la balle : il faut que la balle depasse assez de la reglette
+     (sinon raccourcir le bout, cote N_HAUT dans le script).
+  2. Largeur 32 mm le long des axes : ne pas toucher les balles des trous voisins (entraxe des trous de la reglette ?).
+  3. Ouverture du servo de pince : il faut ~90 degres de servo pour ouvrir de 30 degres.
+
+Fichiers : machoire_a/b_entonnoir.stl/.step (repere de chaque machoire, comme les anciennes), pince_entonnoir.png (vues).
+Script : 04_Simulation_Gazebo/bras_50cm/pince_entonnoir.py (WSL : ~/venv_cao/bin/python, a lancer depuis bras_50cm).
+Apres validation : integration dans cao_bras.py, SolidWorks (assemblage du bras), STL, puis reentrainement du reseau.
