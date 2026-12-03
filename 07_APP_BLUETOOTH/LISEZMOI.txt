@@ -1,5 +1,16 @@
-APPLICATION BLUETOOTH MAVE5 (02/12/2026) - l'application MAVE + REGLAGES DU SUIVI DE LIGNE EN DIRECT
-=====================================================================================================
+APPLICATION BLUETOOTH MAVE7 (03/12/2026) - l'application MAVE + REGLAGES DU SUIVI DE LIGNE EN DIRECT
+====================================================================================================
+
+03/12 : MAVE7 = 3e COLONNE de reglages (le programme de l'ESP32 du 03/12 doit etre televerse, sinon elle est ignoree) :
+  PWM max (170)      plafond de puissance du moteur, 80 a 255. 255 = toute la batterie : plus vite, le moteur chauffe plus.
+  PWM mini (60)      puissance minimale quand il roule.     Depart (ms) (300) : pleine puissance au demarrage du suivi.
+  Zone douce (0 mm)  0 = comme avant ; 3 a 5 = braque beaucoup moins pour un petit ecart (moins de zigzag en ligne droite).
+  Loi vit. 0/1 (0)   0 = loi d'origine ; 1 = ralentit seulement en vrai virage (un zigzag ne fait plus ralentir).
+  Braq. perdu % (100) ligne perdue : braquage en % de Braq. max (100 = a fond ; 60-80 = recherche moins brutale).
+  V perdue (0,12)    vitesse quand la ligne est perdue (colonne 2, en bas).
+  IMPORTANT : avec v255 = 0,5 et V min = 0,5, le robot est TOUJOURS au plafond PWM max : la vitesse se regle alors avec PWM max.
+  Les reglages memorises (Memoriser) sont maintenant GARDES apres un televersement ; 'Valeurs du code' revient a ceux du programme.
+  Projet App Inventor : MAVE7 (import : https://ai2a.appinventor.mit.edu/?repo=https://raw.githubusercontent.com/amauryvandenberghe/Bras-robos/main/07_APP_BLUETOOTH/MAVE7.aia)
 
 02/12 : MAVE5.aia remplace MAVE3.aia : une case de plus, "Braq. max (deg)" = angle de braquage MAXIMAL de la roue
   (45 par defaut). La monter par pas de 5 (50, 55, 60...) en regardant la roue : elle ne doit JAMAIS forcer contre une butee
@@ -8,12 +19,12 @@ APPLICATION BLUETOOTH MAVE5 (02/12/2026) - l'application MAVE + REGLAGES DU SUIV
   programme (elle ne voit simplement pas la case). Import direct possible depuis GitHub :
   https://ai2a.appinventor.mit.edu/?repo=https://raw.githubusercontent.com/amauryvandenberghe/Bras-robos/main/07_APP_BLUETOOTH/MAVE5.aia
 
-LE PLUS SIMPLE : MAVE.apk (ce dossier) = l'application prete a installer, construite le 02/12 dans App Inventor (projet MAVE6 = MAVE5.aia, avec la case Braq. max)
+LE PLUS SIMPLE : MAVE.apk (ce dossier) = l'application prete a installer, construite le 03/12 dans App Inventor (projet MAVE7, 3 colonnes de reglages)
   La copier sur le telephone Android (cable USB, Drive, mail...), l'ouvrir et accepter
   "installer des applications de sources inconnues". Ensuite : appairer "Bras_ESP32_Robot" en Bluetooth, ouvrir MAVE, Connexion.
 
 OU LA RECONSTRUIRE (sur ai2.appinventor.mit.edu avec votre compte habituel) :
-  1. Projets > "Importer un projet (.aia) depuis mon ordinateur" > choisir MAVE5.aia (ce dossier).
+  1. Projets > "Importer un projet (.aia) depuis mon ordinateur" > choisir MAVE7.aia (ce dossier).
      (Projet NOUVEAU nomme MAVE3 : MAVE et MAVE2 ne sont pas touches. 28/11 : dans MAVE2, le bouton Reglages n'ouvrait rien
      car le panneau etait a droite du joystick, sans place en paysage. Dans MAVE3, Reglages ouvre le panneau en plein ecran
      (2 colonnes de 6 cases + Lire / Envoyer / Memoriser / Valeurs du code) et le bouton devient Retour.)
@@ -49,6 +60,6 @@ CONSEILS POUR REGLER (une seule valeur a la fois, puis N) :
   - plus vite : augmenter V max par pas de 0,05 m/s ; si le robot cale dans les virages : augmenter V min
   Quand c'est bien : "Memoriser", et me donner les valeurs pour les ecrire dans le programme.
 
-PROTOCOLE (pour info) : {G kp ki kd tau vit_servo} {T v_max v_min braq_lent ecart_lent} {K v255} {?} {W} {Z} ;
-  reponse du robot : "R kp ki kd tau vit_servo v_max v_min braq_lent ecart_lent v255". Aussi utilisable au moniteur serie.
-Fichiers : MAVE5.aia (projet App Inventor ; MAVE3.aia et MAVE2 : historique git), generer_mave2.py (le script qui le fabrique : python3 generer_mave2.py).
+PROTOCOLE (pour info) : {G kp ki kd tau vit_servo} {T v_max v_min braq_lent ecart_lent} {K v255} {E pwm_max pwm_mini depart_ms zone loi braq_perdu v_perdu} {?} {W} {Z} ;
+  reponse du robot : "R kp ki kd tau vit_servo v_max v_min braq_lent ecart_lent v255 braq_max pwm_max pwm_mini depart zone loi braq_perdu v_perdu". Aussi utilisable au moniteur serie.
+Fichiers : MAVE7.aia (projet App Inventor ; MAVE5, MAVE3 et MAVE2 : historique git), generer_mave2.py (le script qui le fabrique : python3 generer_mave2.py).
