@@ -727,8 +727,10 @@ def _machoire_plan_berceau(k):   # avant le 03/12 (berceau spherique)
 DEMI_ANGLE_ENT = 40.0
 D_APEX_ENT = R_BERCEAU / np.sin(np.radians(DEMI_ANGLE_ENT))    # 17,9 mm du centre de la balle
 L_S_ENT = 16.0                     # demi-largeur le long des axes (32 mm)
-N_BAS_ENT, N_HAUT_ENT = 17.0, 13.0  # vers les axes / vers le bout (bout 1,5 mm sous le bas de la balle)
+N_BAS_ENT, N_HAUT_ENT = 17.0, 11.0  # vers les axes / vers le bout. 03/12 : bout a 11 (0,5 mm AU-DESSUS du bas de la
+                                    # balle : ne touche pas le sol ; 13 avant = 1,5 mm dessous)
 JEU_CENTRE_ENT = 1.0               # faces a 1 mm du plan median quand la balle est tenue
+R_ARRONDI_ENT = 4.0                # 03/12 : bout et dos du bloc arrondis (rayon 4 mm) : ne frotte pas le sol
 
 
 def _machoire_plan(k):
@@ -739,6 +741,7 @@ def _machoire_plan(k):
     roue = engrenage(ex, 0.0, 0.0 if k == 1 else 6.0, *zs)
     e0, e1 = sorted((BALLE_E + sg * JEU_CENTRE_ENT, BALLE_E + sg * (D_APEX_ENT - 2.0)))
     bloc = boite(e0, e1, BALLE_N - N_BAS_ENT, BALLE_N + N_HAUT_ENT, -(BALLE_S + L_S_ENT), -(BALLE_S - L_S_ENT))
+    bloc = cq.Workplane().add(bloc).edges('>Y or ' + ('<X' if k == 1 else '>X')).fillet(R_ARRONDI_ENT).val()
     e_b0, e_b1 = sorted((ex - 4.5, ex + 4.5))
     bras_ = cq.Workplane('XY').workplane(offset=zs[0]).polyline(
         [(e_b0, 6), (e_b1, 6), (e1, BALLE_N - N_BAS_ENT + 1), (e0, BALLE_N - N_BAS_ENT + 1)]).close().extrude(zs[1] - zs[0]).val()

@@ -43,7 +43,10 @@ public static class Machoires {
                     var types = new List<string>(); var aSuppr = new List<Feature>();
                     for (var ft = (Feature)doc.FirstFeature(); ft != null; ft = (Feature)ft.GetNextFeature()) {
                         types.Add(ft.Name + ":" + ft.GetTypeName2());
-                        if (ft.GetTypeName2() == "BaseBody") aSuppr.Add(ft);
+                        // tout ce qui n'est ni un dossier, ni un plan, ni l'origine, ni une esquisse 3D = ancien corps
+                        // (BaseBody de l'import STEP, ou corps ajoute par un passage precedent de ce script)
+                        var t = ft.GetTypeName2();
+                        if (!t.EndsWith("Folder") && t != "DetailCabinet" && t != "RefPlane" && t != "OriginProfileFeature" && t != "3DProfileFeature") aSuppr.Add(ft);
                     }
                     doc.ClearSelection2(true);
                     foreach (var ft in aSuppr) ft.Select2(true, 0);
