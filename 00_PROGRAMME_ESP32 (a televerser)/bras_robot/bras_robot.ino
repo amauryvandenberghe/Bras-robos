@@ -6,7 +6,7 @@
 // BLUETOOTH ("Bras_ESP32_Robot", application MIT App Inventor) - aussi accepte au moniteur serie USB (115 200 bauds)
 //   L        envoye a la connexion : ignore
 //   O<n>     direction : angle du servo 0 a 180, 90 = tout droit (borne a 10..170)
-//   V<n>A    avance a la vitesse n (0 a 255, plafonnee a PWM_MAX = 170 depuis le passage en 14 V) ; V<n>B recule ; V0A coupe
+//   V<n>A    avance a la vitesse n (0 a 255, plafonnee a pwm_max (170 par defaut, reglable dans l appli)) ; V<n>B recule ; V0A coupe
 //   S        arret immediat : moteur coupe, direction droite, suivi de ligne arrete, bras fige sur place
 //   H        bras en position Home : replie, centre de gravite bas, pour rouler. Revient par un chemin sur.
 //   N        suivi de ligne (29/11, barycentre des 3 capteurs avant + PID) : la roue balaie pour etalonner, puis suit la ligne
@@ -48,21 +48,23 @@ BluetoothSerial SerialBT;
 // ########  ou depuis l'application Bluetooth MAVE (panneau Reglages) ; W les memorise dans l'ESP32.                  ########
 // ############################################################################################################
 // --- Le PID de la direction (kp ki kd tau_dir) est plus bas, juste apres les capteurs : il depend de leur ecartement.
-float vit_servo = 257.0f;  // vitesse maximale de rotation de la roue demandee au servo (degres / s)
-float braq_max = 45.0f;              // braquage maximal (degres) de part et d'autre du tout droit. 02/12 : REGLABLE dans l'appli
+float vit_servo = 100.0f;  // vitesse maximale de rotation de la roue demandee au servo (degres / s). 03/12 : 100 (essais piste)
+float braq_max = 50.0f;              // braquage maximal (degres) de part et d'autre du tout droit. 02/12 : REGLABLE dans l'appli
                                      // (case Braq. max, ou {T v_max v_min braq_lent ecart_lent braq_max}). Le monter par pas de 5
                                      // en regardant la roue : elle ne doit JAMAIS forcer contre une butee (borne a 75 ici).
 const int SIGNE_BRAQUAGE = 1;        // -1 si, au test M, la roue s'ecarte de la ligne au lieu d'aller vers elle
 // --- Vitesse (m/s). Elle baisse de v_max vers v_min quand la roue braque (braq_lent degres) ou que la ligne s'ecarte (ecart_lent mm).
-float v_max = 0.30f, v_min = 0.20f;   // 26/11 soir : ralenti (avant 0,50 / 0,29)
-float braq_lent = 63.5f, ecart_lent = 33.6f;
+float v_max = 0.80f, v_min = 0.50f;   // 03/12 : reglages des essais sur piste (avec v255 0,5 : toujours au plafond pwm_max)
+float braq_lent = 35.0f, ecart_lent = 20.0f;   // 03/12 (avant 63,5 / 33,6)
 float v_perdu = 0.12f;               // vitesse quand la ligne est perdue (arret apres 1,5 s)
 float accel = 2.5f;                  // acceleration maximale (m/s2)
-// --- Moteur (L298N sur la batterie 14 V). Conversion m/s -> PWM : PWM = SEUIL_PWM + v / v255 x (255 - SEUIL_PWM).
-float v255 = 1.5f;                   // vitesse a PWM 255 (m/s) : ESTIMATION, a mesurer (temps sur 1 m de ligne droite)
-const int SEUIL_PWM = 60;            // 02/12 : 60 (35 avant : le robot avait du mal a avancer) = PWM minimale quand il roule
-const unsigned long COUP_DEPART_MS = 300;   // 02/12 : au depart du suivi, PWM_MAX pendant 0,3 s pour vaincre le frottement
-const int PWM_MAX = 170;             // plafond pour TOUT (suivi et commande V de l'application) : ~9 V moyens au moteur
+// --- Moteur (L298N sur la batterie 14 V). Conversion m/s -> PWM : PWM = pwm_mini + v / v255 x (255 - pwm_mini).
+float v255 = 0.5f;                   // vitesse a PWM 255 (m/s). 03/12 : 0,5 mis sur piste (avant 1,5 estime)
+// 03/12 : les 3 reglages du moteur sont REGLABLES dans l'appli (3e colonne) : {E pwm_max pwm_mini coup_ms ...}
+float pwm_mini = 60;                 // PWM minimale quand il roule (02/12 : 60 ; 35 avant)
+float coup_ms = 300;                 // au depart du suivi, pwm_max pendant coup_ms millisecondes (vaincre le frottement)
+float pwm_max = 170;                 // plafond pour TOUT (suivi et commande V) : 170 = ~9 V moyens au moteur. Jusqu'a 255 = toute
+                                     // la batterie (~12 V au moteur apres le L298N) : plus vite, mais le moteur chauffe plus.
 const bool MOTEUR_FILS_INVERSES = true;   // fils du moteur inverses sur OUT1 / OUT2 (26/11) ; false s'ils sont remis
 // --- Capteurs. CONFIG_CAPTEURS 3 = le robot TEL QU'IL EST (29/11) : 3 capteurs en ligne sur les broches 27 / 15 / 34 (cablage
 //     d'origine, rien a recabler). CONFIG_CAPTEURS 4 = la fleche du 27/11 (36 39 34 35, support a imprimer, a recabler).
@@ -109,11 +111,17 @@ const int N_CAPT_MIN = 3;                                                     //
 // PID de la fleche : 02/12, MEILLEUR de la simulation la plus complete (etude_complete.log, 864 reglages, servo rafraichi a
 //   50 Hz, retard, inertie ; 36 trajets avec un servo normal ET un servo lent) a 0,30 m/s : 36/36, ecart RMS 3,4 mm, max 13 mm,
 //   0 perte de ligne. (27/11, etude_fleche_pid.log, modele plus simple : kp 2 ki 1 kd 0,05 tau 0,06.) A ajuster dans l'appli.
-float kp = 2.5f, ki = 3.5f, kd = 0.05f, tau_dir = 0.04f;
-// 03/12 : ZONE DOUCE en ligne droite : tant que l'ecart est < ZONE_DOUCE_MM, la partie P braque beaucoup moins
+// 03/12 : valeurs des essais sur piste (appli) : kp 1,2 ki 1,4 kd 0 lissage 0,15 (avant 2,5 / 3,5 / 0,05 / 0,04 = simulation).
+float kp = 1.2f, ki = 1.4f, kd = 0.0f, tau_dir = 0.15f;
+// 03/12 : ZONE DOUCE en ligne droite : tant que l'ecart est < zone_douce (mm), la partie P braque beaucoup moins
 //   (P = kp x e x |e| / zone : 1 mm d'ecart -> 4 fois moins de braquage qu'avant ; au-dela de la zone, rien ne change).
-//   But : plus de zigzag (2-3 par seconde) autour d'une ligne droite. 0 = comme avant.
-const float ZONE_DOUCE_MM = 4.0f;
+//   But : plus de zigzag (2-3 par seconde) autour d'une ligne droite. 0 = comme avant (REGLABLE dans l'appli, 03/12).
+float zone_douce = 0.0f;
+// 03/12 : loi_vitesse (appli) : 0 = loi d'origine (ralentit sur le braquage instantane, +0,3 fixe) ;
+//   1 = ralentit sur le braquage MOYEN (0,4 s : un zigzag ne fait plus ralentir) et atteint v_max en ligne droite.
+float loi_vitesse = 0.0f;
+// 03/12 : braq_perdu (appli, %) : ligne perdue -> braquage = braq_perdu % de braq_max du cote ou elle est sortie (100 = a fond).
+float braq_perdu = 100.0f;
 const float BRAQ_BALAYAGE = 45.0f;            // +-45 degres pour que les capteurs exterieurs passent sur la ligne
 const unsigned long DUREE_BALAYAGE_MS = 1600;
 #endif
@@ -167,7 +175,7 @@ const PasFixe SEQ_FIXE[] = {{BASE, 115, 2000}, {EPAULE, 85, 2500}, {COUDE, 105, 
 //   L'integrale ne grossit plus quand la roue est en butee, et elle est bornee (KI x integrale <= braq_max).
 //   Puis lissage (tau_dir, vit_servo) : pas d'a-coups ; le servo recoit une consigne neuve a chaque impulsion (50 Hz).
 //   Les reglages se changent EN DIRECT depuis l'application (panneau Reglages) : pas besoin de televerser pour essayer.
-// Vitesse (en m/s, convertie en PWM avec v255 et SEUIL_PWM) : v_max quand la roue est droite et la ligne centree,
+// Vitesse (en m/s, convertie en PWM avec v255 et pwm_mini) : v_max quand la roue est droite et la ligne centree,
 //   descend vers v_min avec le braquage et l'ecart ; frein moteur (L298N : IN1 = IN2) quand elle doit baisser vite.
 //   Ligne perdue : braquage a fond du dernier cote vu, v_perdu, arret apres 1,5 s.
 // Lancement (N) : la roue balaie +-BRAQ_BALAYAGE a l'arret (DUREE_BALAYAGE_MS) : chaque capteur voit le noir et le blanc (etalonnage) ;
@@ -198,7 +206,7 @@ Suivi suivi = SUIVI_OFF;
 bool sans_moteur = false;   // test M : la roue suit la ligne, le moteur reste coupe
 
 static void moteur_commande(int v, char sens) {
-    v = constrain(v, 0, PWM_MAX);
+    v = constrain(v, 0, (int)pwm_max);
     if (MOTEUR_FILS_INVERSES) sens = (sens == 'A') ? 'B' : 'A';
     digitalWrite(PIN_IN1, (v > 0 && sens == 'B') ? HIGH : LOW);
     digitalWrite(PIN_IN2, (v > 0 && sens == 'A') ? HIGH : LOW);
@@ -209,7 +217,7 @@ static void arreter_conduite() { suivi = SUIVI_OFF; moteur_commande(0, SENS_AVAN
 static void ecrire_braquage(float b) { direction_ecrire(CENTRE_DIR + SIGNE_BRAQUAGE * b); }   // b > 0 : vers la droite
 static int pwm_pour(float v_ms) {             // vitesse voulue (m/s) -> PWM du L298N
     if (v_ms <= 0.0f) return 0;
-    return min(PWM_MAX, (int)lroundf(SEUIL_PWM + v_ms / v255 * (255 - SEUIL_PWM)));
+    return min((int)pwm_max, (int)lroundf(pwm_mini + v_ms / v255 * (255 - pwm_mini)));
 }
 
 static void lire_rangee(Rangee &r) {   // 7 mesures par capteur, moyenne des 3 du milieu : les pics de bruit sont ecartes
@@ -312,13 +320,13 @@ static void pas_suivi() {
         deriv += ((TETE.e - e_prec) / dt - deriv) * (1.0f - expf(-dt / 0.02f));
         e_prec = TETE.e;
         float ae = fabsf(TETE.e);
-        float e_p = (ZONE_DOUCE_MM > 0 && ae < ZONE_DOUCE_MM) ? TETE.e * ae / ZONE_DOUCE_MM : TETE.e;   // zone douce (03/12)
+        float e_p = (zone_douce > 0 && ae < zone_douce) ? TETE.e * ae / zone_douce : TETE.e;   // zone douce (03/12)
         float pid = kp * e_p + ki * integ + kd * deriv;
         if (fabsf(pid) < braq_max || pid * TETE.e < 0) integ += TETE.e * dt;   // pas d'integration en butee
         if (ki > 0) integ = constrain(integ, -braq_max / ki, braq_max / ki);
         cible = kp * e_p + ki * integ + kd * deriv;
     } else {
-        cible = braq_max * cote;   // la ligne est sortie par un cote : braquage a fond de ce cote
+        cible = braq_max * braq_perdu / 100.0f * cote;   // la ligne est sortie par un cote : on braque de ce cote
         if (!sans_moteur && t - t_vue > PERTE_MAX_MS) { arreter_conduite(); signaler("N ligne perdue : arret (renvoyer N)"); return; }
         if (sans_moteur) cible = braq;  // test : on attend que la ligne revienne
     }
@@ -339,14 +347,15 @@ static void pas_suivi() {
     if (TETE.vu) {
         // 03/12 : ralentit sur le braquage MOYEN (virage) et non plus instantane (un zigzag ne fait plus ralentir),
         //   et plus de +0,3 fixe : en ligne droite bien centree, le robot atteint vraiment v_max (avant : 70 % du chemin).
-        float gene = fabsf(braq_moy) / braq_lent + fabsf(TETE.e) / ecart_lent;
+        float gene = loi_vitesse >= 0.5f ? fabsf(braq_moy) / braq_lent + fabsf(TETE.e) / ecart_lent
+                                         : fabsf(braq_f) / braq_lent + fabsf(TETE.e) / ecart_lent + 0.3f;
         vc = v_max - (v_max - v_min) * min(1.0f, gene);
     } else vc = v_perdu;
     if (vc > v_cmd) v_cmd = min(vc, v_cmd + accel * dt); else v_cmd = vc;
     frein = v_est > v_cmd + 0.08f;
     v_est += (v_cmd - v_est) * (1.0f - expf(-dt / (frein ? 0.05f : 0.15f)));
     if (sans_moteur) { v_est = 0; frein = false; moteur_commande(0, SENS_AVANCE); }
-    else if (t - t_depart < COUP_DEPART_MS) moteur_commande(PWM_MAX, SENS_AVANCE);   // coup de pouce au depart
+    else if (t - t_depart < (unsigned long)coup_ms) moteur_commande((int)pwm_max, SENS_AVANCE);   // coup de pouce au depart
     else if (frein) moteur_freiner();
     else moteur_commande(pwm_pour(v_cmd), SENS_AVANCE);
 
@@ -570,9 +579,10 @@ static void commande_direction(int n) {
 
 // ---- reglages du suivi : USB (G, T, K, W, Z) ou Bluetooth / USB entre accolades ({G 1.3 2 0.05}, {?}, {W}...)
 Preferences memoire;
-static const char *SIGNATURE = __DATE__ " " __TIME__;     // change a chaque televersement : les reglages memorises sont alors oublies
-float *const REGLAGE[] = {&kp, &ki, &kd, &tau_dir, &vit_servo, &v_max, &v_min, &braq_lent, &ecart_lent, &v255, &braq_max};
-const char *NOM_REGLAGE[] = {"kp", "ki", "kd", "tau", "vservo", "vmax", "vmin", "brqlent", "ecalent", "v255", "brqmax"};
+float *const REGLAGE[] = {&kp, &ki, &kd, &tau_dir, &vit_servo, &v_max, &v_min, &braq_lent, &ecart_lent, &v255, &braq_max,
+                          &pwm_max, &pwm_mini, &coup_ms, &zone_douce, &loi_vitesse, &braq_perdu, &v_perdu};
+const char *NOM_REGLAGE[] = {"kp", "ki", "kd", "tau", "vservo", "vmax", "vmin", "brqlent", "ecalent", "v255", "brqmax",
+                             "pwmmax", "pwmmin", "coupms", "zone", "loiv", "brqperdu", "vperdu"};
 const int N_REGLAGES = sizeof(REGLAGE) / sizeof(REGLAGE[0]);
 float reglage_code[N_REGLAGES];   // valeurs ecrites dans ce fichier (pour Z)
 
@@ -585,14 +595,19 @@ static void borner_reglages() {
     kp = constrain(kp, 0.0f, 20.0f); ki = constrain(ki, 0.0f, 100.0f); kd = constrain(kd, 0.0f, 2.0f);
     tau_dir = constrain(tau_dir, 0.005f, 0.5f); vit_servo = constrain(vit_servo, 50.0f, 800.0f);
     v_max = constrain(v_max, 0.05f, 2.0f); v_min = constrain(v_min, 0.05f, v_max);
+    pwm_max = constrain(roundf(pwm_max), 80.0f, 255.0f); pwm_mini = constrain(roundf(pwm_mini), 0.0f, pwm_max);
+    coup_ms = constrain(roundf(coup_ms), 0.0f, 2000.0f); zone_douce = constrain(zone_douce, 0.0f, 15.0f);
+    loi_vitesse = loi_vitesse >= 0.5f ? 1.0f : 0.0f; braq_perdu = constrain(braq_perdu, 20.0f, 100.0f);
+    v_perdu = constrain(v_perdu, 0.05f, 1.0f);
     braq_lent = constrain(braq_lent, 2.0f, 90.0f); braq_max = constrain(braq_max, 10.0f, 75.0f); ecart_lent = constrain(ecart_lent, 2.0f, 90.0f); v255 = constrain(v255, 0.1f, 3.0f);
 }
 static void envoyer_reglages() {
-    repondre("R %.3f %.3f %.3f %.3f %.0f %.2f %.2f %.1f %.1f %.2f %.0f", kp, ki, kd, tau_dir, vit_servo, v_max, v_min, braq_lent, ecart_lent, v255, braq_max);
+    repondre("R %.3f %.3f %.3f %.3f %.0f %.2f %.2f %.1f %.1f %.2f %.0f %.0f %.0f %.0f %.1f %.0f %.0f %.2f", kp, ki, kd, tau_dir, vit_servo,
+             v_max, v_min, braq_lent, ecart_lent, v255, braq_max, pwm_max, pwm_mini, coup_ms, zone_douce, loi_vitesse, braq_perdu, v_perdu);
 }
 static bool reglages_charger() {
     memoire.begin("suivi", true);
-    bool ok = memoire.getString("sig", "") == SIGNATURE;
+    bool ok = memoire.isKey("kp");   // 03/12 : les reglages memorises sont GARDES apres un televersement (avant : oublies)
     if (ok) for (int i = 0; i < N_REGLAGES; i++) *REGLAGE[i] = memoire.getFloat(NOM_REGLAGE[i], *REGLAGE[i]);
     memoire.end();
     borner_reglages();
@@ -609,15 +624,19 @@ static void commande_reglage(char *l) {   // l en majuscules ; virgules deja cha
         sscanf(l + 1, "%f %f %f %f %f", &v_max, &v_min, &braq_lent, &ecart_lent, &braq_max);   // braq_max facultatif (ancienne appli)
         borner_reglages(); integ = 0;
         repondre("T v_max %.2f m/s (PWM %d) v_min %.2f m/s (PWM %d) braq_lent %.0f ecart_lent %.0f braq_max %.0f deg", v_max, pwm_pour(v_max), v_min, pwm_pour(v_min), braq_lent, ecart_lent, braq_max);
+    } else if (c == 'E') {   // 03/12 : moteur et modes (case vide dans l'appli = "x" : la suite garde sa valeur)
+        sscanf(l + 1, "%f %f %f %f %f %f %f", &pwm_max, &pwm_mini, &coup_ms, &zone_douce, &loi_vitesse, &braq_perdu, &v_perdu);
+        borner_reglages();
+        repondre("E pwm_max %.0f pwm_mini %.0f coup %.0f ms zone %.1f mm loi %.0f braq_perdu %.0f %% v_perdu %.2f",
+                 pwm_max, pwm_mini, coup_ms, zone_douce, loi_vitesse, braq_perdu, v_perdu);
     } else if (c == 'K') {
         sscanf(l + 1, "%f", &v255); borner_reglages();
         repondre("K vitesse a PWM 255 : %.2f m/s -> v_max = PWM %d, v_min = PWM %d", v255, pwm_pour(v_max), pwm_pour(v_min));
     } else if (c == 'W') {
         memoire.begin("suivi", false);
-        memoire.putString("sig", SIGNATURE);
         for (int i = 0; i < N_REGLAGES; i++) memoire.putFloat(NOM_REGLAGE[i], *REGLAGE[i]);
         memoire.end();
-        repondre("W reglages memorises (gardes apres extinction, jusqu'au prochain televersement)");
+        repondre("W reglages memorises (gardes apres extinction ET apres un televersement ; Z = valeurs du programme)");
     } else if (c == 'Z') {
         memoire.begin("suivi", false); memoire.clear(); memoire.end();
         for (int i = 0; i < N_REGLAGES; i++) *REGLAGE[i] = reglage_code[i];

@@ -10,7 +10,9 @@ la DERNIERE toutes les 80 ms, seulement si elle a change. STOP, H, 1, N partent 
 
 02/12/2026 : MAVE5 = MAVE3 + case "Braq. max (deg)" (angle de braquage maximal, envoye en 5e valeur de {T ...}, relu en
 11e valeur de R) ; valeurs affichees par defaut = celles du programme 4 capteurs (Kp 2,5 Ki 3,5 Kd 0,05 tau 0,04).
-Usage : python3 generer_mave2.py  ->  MAVE5.aia (a importer dans ai2.appinventor.mit.edu : Projets > Importer un projet).
+03/12/2026 : MAVE7 = MAVE5 + 3e colonne (PWM max, PWM mini, Depart (ms), Zone douce, Loi vitesse 0/1, Braq. perdu %)
+et V perdue, envoyes par {E ...} et relus en 12e a 18e valeurs de R ; valeurs par defaut = essais piste du 03/12.
+Usage : python3 generer_mave2.py  ->  MAVE7.aia (a importer dans ai2.appinventor.mit.edu : Projets > Importer un projet).
 """
 import json
 import os
@@ -19,7 +21,7 @@ import zipfile
 from xml.sax.saxutils import escape
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-PROJET = 'MAVE5'                  # 02/12 : MAVE5 (case Braq. max) ; 28/11 : MAVE3 (panneau plein ecran) ; un nom neuf pour l'import
+PROJET = 'MAVE7'                  # 03/12 : MAVE7 (3e colonne : moteur et modes) ; 02/12 : MAVE5 (case Braq. max) ; 28/11 : MAVE3 (panneau plein ecran) ; un nom neuf pour l'import
 PAQUET = 'appinventor/ai_amaury_vandenberghe/' + PROJET
 random.seed(27112026)
 
@@ -35,21 +37,24 @@ def comp(nom, typ, version, enfants=None, **props):
 
 BLANC, ROUGE, VERT, GRIS, BLEU = '&HFFFFFFFF', '&HFFE53935', '&HFF43A047', '&HFFEEEEEE', '&HFF1E88E5'
 REGLAGES = [  # (nom de la case, libelle, valeur par defaut affichee avant lecture)
-    ('TbKp', 'Kp', '2.5'), ('TbKi', 'Ki', '3.5'), ('TbKd', 'Kd', '0.05'), ('TbTau', 'Lissage (s)', '0.04'),
-    ('TbVservo', 'Vit. servo (deg/s)', '257'), ('TbBrqMax', 'Braq. max (deg)', '45'),
-    ('TbVmax', 'V max (m/s)', '0.3'), ('TbVmin', 'V min (m/s)', '0.2'),
-    ('TbBrq', 'Braq. lent (deg)', '63.5'), ('TbEcart', 'Ecart lent (mm)', '33.6'), ('TbV255', 'v255 (m/s)', '1.5')]
-ORDRE_R = ['TbKp', 'TbKi', 'TbKd', 'TbTau', 'TbVservo', 'TbVmax', 'TbVmin', 'TbBrq', 'TbEcart', 'TbV255', 'TbBrqMax']   # ordre de la ligne R
+    ('TbKp', 'Kp', '1.2'), ('TbKi', 'Ki', '1.4'), ('TbKd', 'Kd', '0'), ('TbTau', 'Lissage (s)', '0.15'),
+    ('TbVservo', 'Vit. servo', '100'), ('TbBrqMax', 'Braq. max', '50'),
+    ('TbVmax', 'V max (m/s)', '0.8'), ('TbVmin', 'V min (m/s)', '0.5'),
+    ('TbBrq', 'Braq. lent', '35'), ('TbEcart', 'Ecart lent', '20'), ('TbV255', 'v255 (m/s)', '0.5'), ('TbVperdu', 'V perdue', '0.12'),
+    ('TbPwmMax', 'PWM max', '170'), ('TbPwmMin', 'PWM mini', '60'), ('TbCoup', 'Depart (ms)', '300'),
+    ('TbZone', 'Zone douce', '0'), ('TbLoi', 'Loi vit. 0/1', '0'), ('TbBrqPerdu', 'Braq. perdu %', '100')]
+ORDRE_R = ['TbKp', 'TbKi', 'TbKd', 'TbTau', 'TbVservo', 'TbVmax', 'TbVmin', 'TbBrq', 'TbEcart', 'TbV255', 'TbBrqMax',
+           'TbPwmMax', 'TbPwmMin', 'TbCoup', 'TbZone', 'TbLoi', 'TbBrqPerdu', 'TbVperdu']   # ordre de la ligne R
 
 table = []
 for i, (tb, lib, val) in enumerate(REGLAGES):
-    col, lig = 2 * (i // 6), i % 6                 # 2 colonnes de 6 reglages (direction a gauche, vitesse a droite)
-    table.append(comp('Lb' + tb[2:], 'Label', 5, Column=col, Row=lig, Text=lib, FontSize=13))
-    table.append(comp(tb, 'TextBox', 6, Column=col + 1, Row=lig, Text=val, NumbersOnly='True', Width=80, FontSize=14, Hint=lib))
+    col, lig = 2 * (i // 6), i % 6                 # 3 colonnes de 6 : direction, vitesse, moteur et modes
+    table.append(comp('Lb' + tb[2:], 'Label', 5, Column=col, Row=lig, Text=lib, FontSize=12))
+    table.append(comp(tb, 'TextBox', 6, Column=col + 1, Row=lig, Text=val, NumbersOnly='True', Width=62, FontSize=14, Hint=lib))
 
 ecran = comp('Screen1', 'Form', 27, [
     comp('Barre', 'HorizontalArrangement', 3, [
-        comp('ListPicker1', 'ListPicker', 9, Text='Connexion', FontSize=16, Width=150),
+        comp('ListPicker1', 'ListPicker', 9, Text='Connexion', FontSize=16, Width=125),
         comp('LabelEtat', 'Label', 5, Text='Non connecte', FontSize=14, Width=-2),
         comp('BoutonReglages', 'Button', 6, Text='Reglages', FontSize=15, Width=110),
         comp('Bouton1', 'Button', 6, Text='STOP', FontSize=15, FontBold='True', Width=130, BackgroundColor=ROUGE, TextColor=BLANC),
@@ -71,12 +76,12 @@ ecran = comp('Screen1', 'Form', 27, [
     # 28/11 : panneau en PLEIN ECRAN (avant : a droite du joystick, sans place en paysage -> rien ne s'affichait)
     comp('PanneauReglages', 'VerticalScrollArrangement', 2, [
         comp('LigneReglages', 'HorizontalArrangement', 3, [
-            comp('TableReglages', 'TableArrangement', 1, table, Columns=4, Rows=6),
+            comp('TableReglages', 'TableArrangement', 1, table, Columns=6, Rows=6),
             comp('BoutonsReglages', 'VerticalArrangement', 3, [
-                comp('BoutonLire', 'Button', 6, Text='Lire', FontSize=14, Width=150),
-                comp('BoutonEnvoyer', 'Button', 6, Text='Envoyer', FontSize=14, Width=150, BackgroundColor=VERT, TextColor=BLANC),
-                comp('BoutonMemoriser', 'Button', 6, Text='Memoriser', FontSize=14, Width=150),
-                comp('BoutonCode', 'Button', 6, Text='Valeurs du code', FontSize=14, Width=150),
+                comp('BoutonLire', 'Button', 6, Text='Lire', FontSize=14, Width=125),
+                comp('BoutonEnvoyer', 'Button', 6, Text='Envoyer', FontSize=14, Width=125, BackgroundColor=VERT, TextColor=BLANC),
+                comp('BoutonMemoriser', 'Button', 6, Text='Memoriser', FontSize=14, Width=125),
+                comp('BoutonCode', 'Button', 6, Text='Valeurs du code', FontSize=14, Width=125),
             ]),
         ], Width=-2),
     ], Width=-2, Height=-2, Visible='False', BackgroundColor=BLANC),
@@ -359,8 +364,10 @@ ajout(event('Button', 'BoutonCode', 'Click', bouton_commande('BoutonCode', '{Z}'
 envoi_g = join(txt('{G '), val('TbKp'), txt(' '), val('TbKi'), txt(' '), val('TbKd'), txt(' '), val('TbTau'), txt(' '), val('TbVservo'), txt('}'))
 envoi_t = join(txt('{T '), val('TbVmax'), txt(' '), val('TbVmin'), txt(' '), val('TbBrq'), txt(' '), val('TbEcart'), txt(' '), val('TbBrqMax'), txt('}'))
 envoi_k = join(txt('{K '), val('TbV255'), txt('}'))
+envoi_e = join(txt('{E '), val('TbPwmMax'), txt(' '), val('TbPwmMin'), txt(' '), val('TbCoup'), txt(' '), val('TbZone'), txt(' '),
+               val('TbLoi'), txt(' '), val('TbBrqPerdu'), txt(' '), val('TbVperdu'), txt('}'))
 ajout(event('Button', 'BoutonEnvoyer', 'Click', si(connecte(), suite(
-    envoyer(envoi_g), envoyer(envoi_t), envoyer(envoi_k), call('Form', 'Screen1', 'HideKeyboard')), pas_connecte()), X0, y), 5)
+    envoyer(envoi_g), envoyer(envoi_t), envoyer(envoi_k), envoyer(envoi_e), call('Form', 'Screen1', 'HideKeyboard')), pas_connecte()), X0, y), 5)
 
 bky = ('<xml xmlns="http://www.w3.org/1999/xhtml">' + ''.join(blocs) +
        '<yacodeblocks ya-version="208" language-version="33"></yacodeblocks></xml>')
