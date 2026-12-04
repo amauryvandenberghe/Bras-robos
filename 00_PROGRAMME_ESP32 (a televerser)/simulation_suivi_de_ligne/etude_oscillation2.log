@@ -1,0 +1,17 @@
+16 essais x 48 trajets (rayons (200.0, 230.0, 260.0), 2 taches, servo normal/lent, v255 reel (0.5, 0.8))
+PROGRAMME ACTUEL, reglages de l appli (03/12)      | 33/48 | oscillation 1-8 Hz  2.4 deg (lent  1.4 / rapide  3.4) a 1.2 Hz | zigzag 10.7 | ecart RMS 14.3 max 38.4 | pertes  5.1 |  19.9 s
+  diag : lissage 0,05                              | 40/48 | oscillation 1-8 Hz  2.2 deg (lent  1.3 / rapide  3.0) a 1.1 Hz | zigzag  9.1 | ecart RMS 10.8 max 33.8 | pertes  3.8 |  21.1 s
+  diag : vit_servo 257                             | 48/48 | oscillation 1-8 Hz  4.4 deg (lent  1.9 / rapide  6.8) a 1.1 Hz | zigzag 10.6 | ecart RMS 11.3 max 27.3 | pertes  8.1 |  23.3 s
+  diag : kd 0,05                                   | 37/48 | oscillation 1-8 Hz  2.1 deg (lent  1.2 / rapide  3.0) a 1.1 Hz | zigzag  8.9 | ecart RMS 11.6 max 37.5 | pertes  4.0 |  20.9 s
+  diag : ki 0,7                                    | 36/48 | oscillation 1-8 Hz  2.8 deg (lent  1.7 / rapide  4.0) a 1.1 Hz | zigzag 10.0 | ecart RMS 14.3 max 38.1 | pertes  7.2 |  21.2 s
+  REGLAGES vit 257 + lissage 0,05 + kd 0,05        | 48/48 | oscillation 1-8 Hz  2.3 deg (lent  1.6 / rapide  2.9) a 1.1 Hz | zigzag  8.1 | ecart RMS  7.7 max 22.9 | pertes  2.6 |  22.1 s
+  REGLAGES idem + ki 0,7                           | 48/48 | oscillation 1-8 Hz  2.4 deg (lent  1.8 / rapide  3.1) a 1.3 Hz | zigzag  7.7 | ecart RMS  9.4 max 25.0 | pertes  6.1 |  22.6 s
+CODE lissage adaptatif 0,02                        | 40/48 | oscillation 1-8 Hz  2.1 deg (lent  1.4 / rapide  2.8) a 1.1 Hz | zigzag  9.4 | ecart RMS 11.7 max 35.5 | pertes  4.2 |  21.2 s
+CODE lissage adaptatif 0,05                        | 39/48 | oscillation 1-8 Hz  2.2 deg (lent  1.3 / rapide  3.0) a 1.1 Hz | zigzag  9.1 | ecart RMS 10.8 max 33.5 | pertes  3.6 |  20.9 s
+CODE lissage adaptatif 0,1                         | 41/48 | oscillation 1-8 Hz  2.0 deg (lent  1.2 / rapide  2.8) a 1.1 Hz | zigzag  8.7 | ecart RMS 10.2 max 32.9 | pertes  3.5 |  21.3 s
+CODE anti-zigzag auto 2 deg                        | 28/48 | oscillation 1-8 Hz  3.5 deg (lent  2.9 / rapide  4.2) a 1.2 Hz | zigzag 10.9 | ecart RMS 20.6 max 43.9 | pertes 18.8 |  22.1 s
+CODE anti-zigzag auto 3 deg                        | 28/48 | oscillation 1-8 Hz  3.5 deg (lent  2.9 / rapide  4.1) a 1.2 Hz | zigzag 10.8 | ecart RMS 20.3 max 44.8 | pertes 18.5 |  22.0 s
+CODE aw_vit + adaptatif 0,05                       | 39/48 | oscillation 1-8 Hz  2.3 deg (lent  1.4 / rapide  3.1) a 1.1 Hz | zigzag  8.7 | ecart RMS 10.7 max 33.6 | pertes  4.0 |  21.2 s
+CODE aw_vit + adaptatif 0,05 + anti-zigzag 3       | 38/48 | oscillation 1-8 Hz  3.3 deg (lent  2.7 / rapide  3.9) a 1.4 Hz | zigzag  9.5 | ecart RMS 18.4 max 40.1 | pertes 20.2 |  24.1 s
+REGLAGES + CODE aw_vit + adaptatif 0,05            | 48/48 | oscillation 1-8 Hz  2.1 deg (lent  1.6 / rapide  2.6) a 1.2 Hz | zigzag  7.8 | ecart RMS  7.5 max 22.8 | pertes  2.5 |  22.1 s
+REGLAGES + CODE aw_vit + adaptatif + anti-zigzag 3 | 48/48 | oscillation 1-8 Hz  4.9 deg (lent  3.7 / rapide  6.0) a 2.7 Hz | zigzag  9.5 | ecart RMS 16.3 max 30.9 | pertes 27.6 |  25.2 s

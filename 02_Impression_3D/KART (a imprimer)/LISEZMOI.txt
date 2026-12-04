@@ -9,9 +9,14 @@ ROBOT KART : PIECES A IMPRIMER - VERSION 4 (04/12/2026) : DANS LES 200 MM DU REG
 - Tour : plateau +-40 (48 avant), pattes arriere rentrees ; degagement pour les tetes de vis du support de batteries arriere.
 - Support ESP32 : ses 2 vis passent a l'ARRIERE du support (elles tombaient sur le support de batteries avant).
 - Programme du kart : 00_PROGRAMME_ESP32 (a televerser)/kart_robot/ (cablage DIFFERENT, voir son LISEZMOI).
-- Machoires de la pince : version COMPACTE (9,5 cm3 chacune au lieu de 15 ; bout 3 mm au-dessus du bas de la balle,
-  comme l'ancien berceau). Les anciennes machoires BERCEAU (avant le 03/12) sont dans ce dossier :
-  "bras - machoire_a/b (ANCIENNE berceau, pour comparer).stl" : imprimer les deux paires et garder la meilleure.
+- 04/12 soir : Machoires de la pince = NOUVELLES machoires "COQUILLE RELEVEE" ("bras - machoire_a/b.stl", 6,6 cm3 chacune ;
+  bout a 12,3 mm du sol au lieu de 6,3). Simulation de la prise (04_Simulation_Gazebo/bras_50cm/sim_prise_2.log) : 94 % des
+  balles prises jusqu'a 10 mm d'ecart, au lieu de 14 % avec la pince compacte du matin (elle poussait la balle et la reglette).
+  A imprimer avec supports organiques (la coquille est en surplomb), PLA ou PETG.
+  APRES MONTAGE : dans servo.cpp (bras_robot ET kart_robot), mettre OUVERTURE_PINCE a 2 (pince ouverte a 143 deg au lieu de
+  110), apres avoir verifie A LA MAIN, servo debranche, que les machoires s'ouvrent d'environ 30 deg chacune sans rien toucher.
+  Les paires precedentes (berceau, entonnoir compact) sont retirees du dossier (historique git) : elles prennent nettement moins
+  bien la balle en simulation (14 a 21 %).
 Tout ce qu'il faut imprimer est dans ce dossier. Ouvrir tout d'un coup dans PrusaSlicer.
 Les STL du chassis ("kart - ...") sont DEJA ORIENTES pour l'impression (bonne face sur le plateau) : ne pas les retourner.
 Les STL du bras ("bras - ...") sont ceux d'avant (bras inchange) : comme avant, les coucher a plat dans le slicer.
@@ -53,8 +58,8 @@ CHASSIS DU KART
 BRAS (inchange : reimprimer seulement ce qui ne l'est pas encore ; voir le LISEZMOI de la version normale pour le detail)
   bras - socle, plateau, bras, palier_coude, axe_epaule, patin_a/b/c, bride_coude, avant_bras, bride_poignet,
          corps_pince, flasque_pince, machoire_a, machoire_b, pignon_pince
-  03/12 : machoire_a et machoire_b = NOUVELLES machoires "entonnoir" (cone creux, 15 cm3 chacune) : a imprimer avec
-         supports organiques (le cone est en surplomb). Le reste de la pince ne change pas.
+  04/12 soir : machoire_a et machoire_b = machoires "coquille relevee" (6,6 cm3 chacune, voir en haut) : a imprimer avec
+         supports organiques (la coquille est en surplomb). Le reste de la pince ne change pas.
 
 REGLAGES CONSEILLES (Prusa CORE One)
   Toutes les pieces : PLA, 4 perimetres, 20 % de gyroide, couche 0,2 mm. Supports moteurs et tour : 5 perimetres.

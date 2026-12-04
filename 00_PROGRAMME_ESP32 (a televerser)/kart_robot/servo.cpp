@@ -32,7 +32,11 @@ static const float Q_HAUT[N_BRAS] = {1.5708f, 2.1916f, 3.0916f, 1.9416f, 0.25f};
 // (marches de 3 degres du reseau toutes les 100 ms, departs et arrets brusques) deviennent des mouvements continus.
 // Tous les servos (pince comprise) ont le meme retard (~2 / OMEGA = 0,14 s) : la pince se ferme toujours au meme
 // moment du geste qu'avant. Plus OMEGA est petit, plus c'est doux (et en retard).
-static const float OMEGA_LISSAGE = 14.0f;    // rad/s
+// 04/12 : 14 -> 8 rad/s (retard ~0,25 s). Simulation dynamique du kart + bras (simulation_vibrations_bras/sim_vibrations.log) :
+// vibration de la pince -30 % (0,21 mm RMS au lieu de 0,31 ; pics 1,6 mm au lieu de 2,2 aux departs du reseau), moitie moins
+// de vibration a l'arret, et l'appui de la roulette ne descend plus qu'a 1,07 N au lieu de 0,60 N (elle ne decolle dans aucun
+// cas). Meme retard pour tous les servos : la trajectoire de la pince garde sa forme.
+static const float OMEGA_LISSAGE = 8.0f;     // rad/s (14 avant le 04/12)
 static const float V_MAX_LISSAGE = 4.0f;     // rad/s (~230 degres/s, un MG996R a vide fait ~350)
 
 static ESP32PWM pwm[N_BRAS], pwm_direction;
@@ -43,8 +47,24 @@ static void ecrire_us(ESP32PWM &s, int us) {
 }
 static int vers_us(float deg) { return (int)lroundf(500.0f + deg * 2000.0f / 180.0f); }
 
-float servo_degres(int i, float q) { return CENTRE_DEG[i] + GAIN[i] * q; }
-float servo_q(int i, float deg) { return (deg - CENTRE_DEG[i]) / GAIN[i]; }
+// 04/12 : OUVERTURE de la pince. Le reseau commande la pince de SERVO_FERME (-0,13) a SERVO_OUVERT (+0,25) ; a q = 0 les
+// machoires touchent juste la balle. Simulation de la prise (04_Simulation_Gazebo/bras_50cm/sim_prise_1.log et _2.log) :
+// ouvrir 2 fois plus (0,50 rad par machoire : servo a 143 degres au lieu de 110) double le taux de prise (la balle passe
+// entre les machoires meme decalee de 10 mm). Seule la partie ouverte (q > 0) est etiree : les machoires touchent la balle au
+// meme moment du geste qu'avant, et le reseau ne voit aucune difference (il garde ses propres unites, etat.servo).
+// A METTRE A 2 SEULEMENT AVEC LES NOUVELLES MACHOIRES (CAO : rien ne touche jusqu'a 0,70 rad), apres avoir verifie A LA MAIN,
+// servo debranche, qu'elles s'ouvrent d'environ 30 degres chacune sans rien toucher. 1 = comme avant (pince ouverte a 110 deg).
+static const float OUVERTURE_PINCE = 1.0f;
+
+float servo_degres(int i, float q) {
+    if (i == PINCE && q > 0) q *= OUVERTURE_PINCE;
+    return CENTRE_DEG[i] + GAIN[i] * q;
+}
+float servo_q(int i, float deg) {
+    float q = (deg - CENTRE_DEG[i]) / GAIN[i];
+    if (i == PINCE && q > 0) q /= OUVERTURE_PINCE;
+    return q;
+}
 
 float servo_borne(int i, float q) {
     float a = servo_q(i, ANGLE_MIN), b = servo_q(i, ANGLE_MAX);

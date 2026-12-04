@@ -1,4 +1,6 @@
 # 03/12/2026 : machoires ENTONNOIR (validees par l'utilisateur) dans SolidWorks, SANS refaire l'assemblage du bras.
+# 04/12/2026 : reutilise tel quel pour les machoires COQUILLE RELEVEES (cao_bras.py, _machoire_plan_coquille) : il prend
+# n'importe quelles machoire_a/b.step du meme repere.
 # Dans machoire_a.SLDPRT et machoire_b.SLDPRT (dossiers KART et VERSION NORMALE) : le corps importe (ancien berceau
 # spherique) est supprime et remplace par le corps du nouveau STEP (meme repere). Les esquisses d'axe ("Axe_propre")
 # restent : les contraintes de pivot de "Bras 50cm.SLDASM" ne bougent pas. Puis l'assemblage du bras est reconstruit

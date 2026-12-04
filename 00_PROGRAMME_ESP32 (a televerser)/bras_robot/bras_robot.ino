@@ -262,6 +262,16 @@ static void estimer(Rangee &r) {
 // ---- etat du suivi
 float braq = 0, braq_envoye = 0, braq_est = 0, braq_f = 0, braq_moy = 0, v_cmd = 0, v_est = 0;   // braq_moy : virage (03/12)
 float integ = 0, e_prec = 0, deriv = 0;   // PID
+// 04/12 : lissage et vitesse du servo ADAPTATIFS (filtre « 1 euro »), memes cases dans l'application.
+//   Au repos : le lissage (tau_dir) et la vitesse (vit_servo) de l'appli -> petites corrections douces, pas de tremblement.
+//   Quand la consigne bouge franchement (entree de virage) : le lissage s'ouvre (+LISSAGE_ADAPTATIF Hz par degre/s de
+//   variation de la consigne) et le servo peut aller jusqu'a VITESSE_ADAPTATIVE x la vitesse de la consigne.
+//   Simulation etude_oscillation3.log (reglages de l'appli du 03/12, 48 trajets, virages de 200 a 260 mm) :
+//   48/48 trajets finis au lieu de 33/48, ecart a la ligne 7,4 mm RMS au lieu de 14,3 (max 22 au lieu de 38), pertes de ligne
+//   2,5 au lieu de 5,1 par trajet, zigzag du servo 8,3 deg au lieu de 10,7. Mettre les deux a 0 = ancien comportement exact.
+const float LISSAGE_ADAPTATIF = 0.1f;    // Hz par degre/s
+const float VITESSE_ADAPTATIVE = 2.0f;   // x vitesse de la consigne (degres/s)
+float vit_cible = 0, cible_prec = 0;     // vitesse de la consigne (degres/s, filtree 50 ms)
 int cote = 1, pertes = 0;
 bool vu_prec = true, frein = false;
 unsigned long t_vue = 0, t_depart = 0, t_servo = 0, t_debut = 0, dernier_us = 0, prochain_suivi = 0, prochain_aff = 0;
@@ -272,6 +282,7 @@ static void lancer_suivi(bool moteur_coupe) {
     etalonner_debut(TETE);
     braq = braq_envoye = braq_est = braq_f = braq_moy = v_cmd = v_est = 0;
     integ = e_prec = deriv = 0;
+    vit_cible = cible_prec = 0;
     pertes = 0; vu_prec = true; dernier_us = 0;
     t_debut = millis();
     suivi = SUIVI_BALAYAGE;
@@ -333,8 +344,12 @@ static void pas_suivi() {
     if (!TETE.vu && vu_prec) pertes++;
     vu_prec = TETE.vu;
     cible = constrain(cible, -braq_max, braq_max);
-    float d = (cible - braq) * (1.0f - expf(-dt / tau_dir));
-    braq += constrain(d, -vit_servo * dt, vit_servo * dt);
+    vit_cible += ((cible - cible_prec) / dt - vit_cible) * (1.0f - expf(-dt / 0.05f));   // lissage adaptatif (04/12)
+    cible_prec = cible;
+    float tau = tau_dir / (1.0f + 2.0f * (float)M_PI * tau_dir * LISSAGE_ADAPTATIF * fabsf(vit_cible));
+    float vmax = fmaxf(vit_servo, VITESSE_ADAPTATIVE * fabsf(vit_cible));
+    float d = (cible - braq) * (1.0f - expf(-dt / tau));
+    braq += constrain(d, -vmax * dt, vmax * dt);
     if (t - t_servo >= 20) { t_servo = t; braq_envoye = braq; ecrire_braquage(braq_envoye); }   // une consigne par impulsion (50 Hz)
     // position estimee du servo (retard ~50 ms, 350 degres/s au plus) : c'est la que sont les capteurs
     float de = (braq_envoye - braq_est) * (1.0f - expf(-dt / 0.05f));

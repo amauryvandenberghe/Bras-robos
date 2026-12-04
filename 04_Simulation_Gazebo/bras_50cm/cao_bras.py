@@ -736,36 +736,93 @@ DOS_ENT = 4.0                      # 04/12 COMPACTE : dos a 13,9 mm du centre de
 R_ARRONDI_ENT = 4.0                # 03/12 : bout et dos du bloc arrondis (rayon 4 mm) : ne frotte pas le sol
 
 
-def _machoire_plan(k):
-    """Machoire entonnoir k (1 : axe en e = -15, 2 : axe en e = +15) dans le repere plan, fermee sur la balle."""
+def _machoire_plan(k, releve=0.0):
+    """Machoire entonnoir k (1 : axe en e = -15, 2 : axe en e = +15) dans le repere plan, fermee sur la balle.
+    releve (mm, 04/12) : centre du berceau remonte vers les axes (voir MACHOIRES COQUILLE) ; 0 = machoire du 03-04/12."""
     sg = -1 if k == 1 else 1
     ex = sg * DEMI_ENTRAXE
     zs = (-MACH_S[1], -MACH_S[0])
+    bn = BALLE_N - releve
     roue = engrenage(ex, 0.0, 0.0 if k == 1 else 6.0, *zs)
     e0, e1 = sorted((BALLE_E + sg * JEU_CENTRE_ENT, BALLE_E + sg * (D_APEX_ENT - DOS_ENT)))
-    bloc = boite(e0, e1, BALLE_N - N_BAS_ENT, BALLE_N + N_HAUT_ENT, -(BALLE_S + L_S_ENT), -(BALLE_S - L_S_ENT))
+    bloc = boite(e0, e1, bn - N_BAS_ENT, bn + N_HAUT_ENT, -(BALLE_S + L_S_ENT), -(BALLE_S - L_S_ENT))
     bloc = cq.Workplane().add(bloc).edges('>Y or ' + ('<X' if k == 1 else '>X')).fillet(R_ARRONDI_ENT).val()
     e_b0, e_b1 = sorted((ex - 4.5, ex + 4.5))
     bras_ = cq.Workplane('XY').workplane(offset=zs[0]).polyline(
-        [(e_b0, 6), (e_b1, 6), (e1, BALLE_N - N_BAS_ENT + 1), (e0, BALLE_N - N_BAS_ENT + 1)]).close().extrude(zs[1] - zs[0]).val()
+        [(e_b0, 6), (e_b1, 6), (e1, bn - N_BAS_ENT + 1), (e0, bn - N_BAS_ENT + 1)]).close().extrude(zs[1] - zs[0]).val()
     s = unir(roue, bras_, bloc)
     h = D_APEX_ENT + 3.0
     cone = cq.Solid.makeCone(0.0, h * np.tan(np.radians(DEMI_ANGLE_ENT)), h,
-                             pnt=cq.Vector(BALLE_E + sg * D_APEX_ENT, BALLE_N, -BALLE_S), dir=cq.Vector(-sg, 0, 0))
+                             pnt=cq.Vector(BALLE_E + sg * D_APEX_ENT, bn, -BALLE_S), dir=cq.Vector(-sg, 0, 0))
     trous = [cylindre(TROU_MACH_R, (ex, 0, zs[0] - 1), (ex, 0, zs[1] + 1))]
     trous += [cylindre(2.8, (ex + 9 * np.cos(np.radians(a)), 9 * np.sin(np.radians(a)), zs[0] - 1),
                        (ex + 9 * np.cos(np.radians(a)), 9 * np.sin(np.radians(a)), zs[1] + 1)) for a in (210, 270, 330)]
     return oter(s, cone, *trous)
 
 
+# =========================== MACHOIRES COQUILLE RELEVEE (04/12/2026, remplacent l'entonnoir) ===========================
+# Simulation de la prise (sim_prise.py, sim_prise_1.log et sim_prise_2.log ; balle sur son anneau, ecarts de +-10 mm en travers et
+# le long de la reglette, erreurs de hauteur) :
+#  - a la hauteur prevue, AUCUNE pince ne tolere d'ecart en travers : des 3 mm, une machoire pousse la balle contre le bord de son
+#    anneau et le servo cale avec ~4 N sur la balle seule (c'est la reglette qui part : la pince qui "chamboule") ;
+#  - si le berceau arrive 4 a 6 mm AU-DESSUS du centre de la balle, le bas des cones passe sous la balle et la souleve hors de
+#    l'anneau en se fermant : 94 % de prises sur +-10 mm (14 % pour l'entonnoir actuel), et le bout est 6 mm plus haut ;
+#  - ouvrir a 0,50 rad au lieu de 0,25 (servo.cpp, OUVERTURE_PINCE = 2) double le taux de prise (la balle passe entre les
+#    machoires ouvertes meme decalee de 10 mm) ; la CAO montre que rien ne touche jusqu'a 0,70 rad.
+# D'ou cette machoire : meme cone de centrage que l'entonnoir (demi-angle 40 deg), memes axes, engrenage, point de prise du reseau
+# (rien a reapprendre), mais
+#  - BERCEAU RELEVE de COQ_RELEVE mm vers les axes : le reseau vise toujours le centre de la balle, la pince arrive donc 6 mm plus
+#    haut, souleve la balle et la tient 6 mm plus haut ; bout a 12,3 mm du sol (6,3 avant), 7 mm au-dessus des anneaux ;
+#  - COQUILLE de COQ_EP mm qui suit le cone au lieu d'un bloc plein (6,6 cm3 par machoire au lieu de 9,5), 31 mm de long ;
+#  - bout COQ_N_HAUT mm sous le centre du berceau (assez pour passer sous la balle), haut COQ_N_BAS mm au-dessus ;
+#  - bas ROGNE en arc de cercle centre sur l'axe de la machoire : en s'ouvrant, elle ne descend pas plus bas que fermee (+1 mm).
+# Fenetre de hauteur : 89 % a 2 mm trop bas, 60 % a 4 mm trop bas (bras affaisse), 86 % a 2 mm trop haut, 0 % a 4 mm trop haut.
+# L'affaissement reel du bras n'est PAS mesure (le modele dynamique en predit ~10 mm) : a mesurer, puis a compenser dans le programme.
+COQ_EP, COQ_N_HAUT, COQ_N_BAS, COQ_L_S, COQ_RELEVE = 2.4, 8.5, 10.0, 15.5, 6.0
+
+
+def _machoire_plan_coquille(k, ep=COQ_EP, n_haut=COQ_N_HAUT, n_bas=COQ_N_BAS, l_s=COQ_L_S, releve=COQ_RELEVE, rogner=True):
+    """Machoire coquille k (1 : axe en e = -15, 2 : axe en e = +15) dans le repere plan, fermee sur la balle tenue.
+    releve : centre du berceau (axe des cones) remonte de `releve` mm vers les axes par rapport au point de prise du reseau.
+    rogner : bas de la coquille rogne en arc de cercle centre sur l'axe de la machoire (elle ne descend pas en s'ouvrant)."""
+    sg = -1 if k == 1 else 1
+    ex = sg * DEMI_ENTRAXE
+    zs = (-MACH_S[1], -MACH_S[0])
+    bn = BALLE_N - releve
+    roue = engrenage(ex, 0.0, 0.0 if k == 1 else 6.0, *zs)
+    a = np.radians(DEMI_ANGLE_ENT)
+    d_out = D_APEX_ENT + ep / np.sin(a)                       # cone exterieur : decale de ep (epaisseur constante)
+    e0, e1 = sorted((BALLE_E + sg * JEU_CENTRE_ENT, BALLE_E + sg * d_out))
+    bloc = boite(e0, e1, bn - n_bas, bn + n_haut, -(BALLE_S + l_s), -(BALLE_S - l_s))
+    cone_out = cq.Solid.makeCone(0.0, (d_out + 3.0) * np.tan(a), d_out + 3.0,
+                                 pnt=cq.Vector(BALLE_E + sg * d_out, bn, -BALLE_S), dir=cq.Vector(-sg, 0, 0))
+    coquille = bloc.intersect(cone_out)
+    if rogner:   # rayon = axe -> bord interieur du bas dans le plan median : rien ne depasse ce cercle en tournant
+        x_in = BALLE_E + sg * (D_APEX_ENT - n_haut / np.tan(a))
+        r_rog = float(np.hypot(ex - x_in, bn + n_haut))
+        coquille = coquille.intersect(cylindre(r_rog, (ex, 0, -(BALLE_S + l_s) - 1), (ex, 0, -(BALLE_S - l_s) + 1)))
+    eb0, eb1 = sorted((BALLE_E + sg * 4.0, BALLE_E + sg * (d_out - 1.5)))
+    e_b0, e_b1 = sorted((ex - 4.5, ex + 4.5))
+    n_b = bn - n_bas + 2.5
+    bras_ = cq.Workplane('XY').workplane(offset=zs[0]).polyline([(e_b0, 6), (e_b1, 6), (eb1, n_b), (eb0, n_b)]).close().extrude(zs[1] - zs[0]).val()
+    s = unir(roue, bras_, coquille)
+    h = D_APEX_ENT + 3.0
+    cone = cq.Solid.makeCone(0.0, h * np.tan(a), h, pnt=cq.Vector(BALLE_E + sg * D_APEX_ENT, bn, -BALLE_S), dir=cq.Vector(-sg, 0, 0))
+    trous = [cylindre(TROU_MACH_R, (ex, 0, zs[0] - 1), (ex, 0, zs[1] + 1))]
+    trous += [cylindre(2.8, (ex + 9 * np.cos(np.radians(a_)), 9 * np.sin(np.radians(a_)), zs[0] - 1),
+                       (ex + 9 * np.cos(np.radians(a_)), 9 * np.sin(np.radians(a_)), zs[1] + 1)) for a_ in (210, 270, 330)]
+    return oter(s, cone, *trous)
+
+
 def machoire_a():
-    """Machoire de l'axe 1 (joint 45, 'vis deux 4'), dans le repere de son joint."""
-    return _dans(_plan_vers(1), _machoire_plan(1))
+    """Machoire de l'axe 1 (joint 45, 'vis deux 4'), dans le repere de son joint. 04/12 : coquille relevee (avant : entonnoir,
+    _machoire_plan ; avant le 03/12 : berceau, _machoire_plan_berceau)."""
+    return _dans(_plan_vers(1), _machoire_plan_coquille(1))
 
 
 def machoire_b():
-    """Machoire de l'axe 2 (joint 46, 'vis trois 4'), dans le repere de son joint."""
-    return _dans(_plan_vers(2), _machoire_plan(2))
+    """Machoire de l'axe 2 (joint 46, 'vis trois 4'), dans le repere de son joint (coquille relevee, 04/12)."""
+    return _dans(_plan_vers(2), _machoire_plan_coquille(2))
 
 
 def _flasque_plan():

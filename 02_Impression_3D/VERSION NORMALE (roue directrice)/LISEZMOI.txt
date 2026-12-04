@@ -1,5 +1,8 @@
 ARCHIVE DU 29/11/2026 : version a roue directrice, remplacee par le robot KART (../KART (a imprimer)). Gardee pour pouvoir revenir en arriere.
 
+MISE A JOUR DU 04/12/2026 soir : machoire_a.STL et machoire_b.STL = machoires "COQUILLE RELEVEE" (les memes que dans le dossier KART,
+  6,6 cm3 chacune). Supports organiques. Apres montage : OUVERTURE_PINCE a 2 dans servo.cpp (voir le LISEZMOI du dossier KART).
+
 MISE A JOUR DU 23/11/2026 : corps_pince refait (le servo de pince ne rentrait pas). A REIMPRIMER : corps_pince.stl (22,6 g).
   Ce STL est DEJA ORIENTE pour l'impression : face arriere (entree du servo) sur le plateau, SANS SUPPORT. Detail : Documents/CE QUI A CHANGE.txt (23/11).
 MISE A JOUR DU 22/11/2026 : robot rabaisse de 7 mm, capteurs a 13 mm d'ecart et trous M3, bati sans trous de cables. 28 fichiers STL (les "x2" a imprimer 2 fois).
@@ -52,7 +55,7 @@ BRAS (masses estimees, 184,6 g au total hors machoires et pignon)
   avant_bras.stl      16,4 g   axe du coude, logement du servo de poignet
   bride_poignet.stl    1,7 g   bride a 4 vis
   corps_pince.stl     23,3 g   votre pince d'origine + empreinte de la broche + logement droit du servo de pince
-  machoire_a.STL, machoire_b.STL, pignon_pince.STL : pieces d'origine de la pince
+  machoire_a.STL, machoire_b.STL : machoires coquille relevee du 04/12 (voir en haut) ; pignon_pince.STL : piece d'origine de la pince
 
 Conseils : PLA, 4 perimetres, 20 % de remplissage.
 Jeux : 0,15 mm dans les empreintes et autour des SG90, 0,3 mm autour des MG996R, logement du 608 a 22,1 mm, trous M3 a 3,5 mm.
