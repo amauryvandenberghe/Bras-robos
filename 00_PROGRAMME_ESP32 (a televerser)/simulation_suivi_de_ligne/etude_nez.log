@@ -1,0 +1,22 @@
+5 distances x 3 vitesses x 36 PID, 18 trajets chacun (rayons (200.0, 230.0, 260.0), cas pessimiste)
+
+=== 0.80 m/s : meilleur reglage pour chaque longueur de nez ===
+L 146 | 18/18  temps 10.72 s  pointe RMS  10.3 max  29.5 | essieu RMS  16.6 max  46.4 | pertes  0.0 | roue int. mini 0.53 v | (0.025, 0.0, 0.002, 0.5)
+L 156 | 18/18  temps 10.66 s  pointe RMS  10.1 max  26.7 | essieu RMS  20.0 max  56.3 | pertes  0.0 | roue int. mini 0.52 v | (0.025, 0.0, 0.002, 0.5)
+L 166 | 18/18  temps 10.60 s  pointe RMS   9.8 max  24.0 | essieu RMS  23.5 max  66.3 | pertes  0.0 | roue int. mini 0.54 v | (0.025, 0.0, 0.002, 0.5)
+L 176 | 18/18  temps 10.54 s  pointe RMS   9.6 max  23.7 | essieu RMS  27.2 max  76.2 | pertes  0.0 | roue int. mini 0.51 v | (0.025, 0.0, 0.002, 0.5)
+L 186 | 18/18  temps 10.49 s  pointe RMS   9.5 max  23.4 | essieu RMS  31.0 max  86.2 | pertes  0.0 | roue int. mini 0.50 v | (0.025, 0.0, 0.002, 0.5)
+
+=== 1.00 m/s : meilleur reglage pour chaque longueur de nez ===
+L 146 | 18/18  temps  8.99 s  pointe RMS  15.1 max  62.0 | essieu RMS  13.7 max  46.4 | pertes  0.2 | roue int. mini 0.54 v | (0.018, 0.0, 0.004, 0.5)
+L 156 | 18/18  temps  8.97 s  pointe RMS  14.5 max  34.6 | essieu RMS  17.0 max  56.3 | pertes  0.0 | roue int. mini 0.55 v | (0.018, 0.0, 0.004, 0.5)
+L 166 | 18/18  temps  8.77 s  pointe RMS  17.4 max  56.5 | essieu RMS  19.1 max  66.3 | pertes  1.0 | roue int. mini 0.61 v | (0.018, 0.0, 0.002, 0.5)
+L 176 | 18/18  temps  8.74 s  pointe RMS  14.3 max  68.9 | essieu RMS  25.5 max  76.2 | pertes  0.3 | roue int. mini 0.53 v | (0.025, 0.0, 0.002, 0.5)
+L 186 | 18/18  temps  8.68 s  pointe RMS  13.5 max  52.4 | essieu RMS  29.5 max  86.2 | pertes  0.2 | roue int. mini 0.53 v | (0.025, 0.0, 0.002, 0.5)
+
+=== 1.20 m/s : meilleur reglage pour chaque longueur de nez ===
+L 146 | 18/18  temps  9.45 s  pointe RMS  13.7 max  55.7 | essieu RMS  15.9 max  46.4 | pertes  0.8 | roue int. mini 0.38 v | (0.025, 0.0, 0.002, 2.0)
+L 156 | 18/18  temps  9.32 s  pointe RMS  16.8 max  59.5 | essieu RMS  16.7 max  56.3 | pertes  0.9 | roue int. mini 0.53 v | (0.018, 0.0, 0.002, 2.0)
+L 166 | 18/18  temps  8.67 s  pointe RMS  15.8 max  56.8 | essieu RMS  20.1 max  66.3 | pertes  0.4 | roue int. mini 0.53 v | (0.018, 0.0, 0.004, 1.0)
+L 176 | 18/18  temps  8.74 s  pointe RMS  15.1 max  53.0 | essieu RMS  23.8 max  76.2 | pertes  0.3 | roue int. mini 0.54 v | (0.018, 0.0, 0.004, 1.0)
+L 186 | 18/18  temps  8.82 s  pointe RMS  12.0 max  41.5 | essieu RMS  29.8 max  86.2 | pertes  0.0 | roue int. mini 0.51 v | (0.025, 0.0, 0.004, 1.0)

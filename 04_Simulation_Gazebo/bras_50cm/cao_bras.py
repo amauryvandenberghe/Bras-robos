@@ -726,10 +726,13 @@ def _machoire_plan_berceau(k):   # avant le 03/12 (berceau spherique)
 # Simulateur rapide (ia_50cm/tolerance_pince.py) : 98 % de balles deposees avec 8 mm d'erreur de position (2 % avant).
 DEMI_ANGLE_ENT = 40.0
 D_APEX_ENT = R_BERCEAU / np.sin(np.radians(DEMI_ANGLE_ENT))    # 17,9 mm du centre de la balle
-L_S_ENT = 16.0                     # demi-largeur le long des axes (32 mm)
-N_BAS_ENT, N_HAUT_ENT = 17.0, 11.0  # vers les axes / vers le bout. 03/12 : bout a 11 (0,5 mm AU-DESSUS du bas de la
+L_S_ENT = 15.5                     # demi-largeur le long des axes (31 mm ; 04/12 : 32 avant)
+N_BAS_ENT, N_HAUT_ENT = 13.0, 8.5   # 04/12 COMPACTE : bout a 8,5 = 3 mm AU-DESSUS du bas de la balle (comme le berceau), 21,5 mm de haut
+                                    # (avant 17 / 11 : 28 mm de haut, bout a 0,5 mm du bas de la balle).
+# 03/12 avant : 17.0, 11.0  # vers les axes / vers le bout. 03/12 : bout a 11 (0,5 mm AU-DESSUS du bas de la
                                     # balle : ne touche pas le sol ; 13 avant = 1,5 mm dessous)
 JEU_CENTRE_ENT = 1.0               # faces a 1 mm du plan median quand la balle est tenue
+DOS_ENT = 4.0                      # 04/12 COMPACTE : dos a 13,9 mm du centre de la balle (2 avant : 15,9 ; trou d'air de 6,7 au fond)
 R_ARRONDI_ENT = 4.0                # 03/12 : bout et dos du bloc arrondis (rayon 4 mm) : ne frotte pas le sol
 
 
@@ -739,7 +742,7 @@ def _machoire_plan(k):
     ex = sg * DEMI_ENTRAXE
     zs = (-MACH_S[1], -MACH_S[0])
     roue = engrenage(ex, 0.0, 0.0 if k == 1 else 6.0, *zs)
-    e0, e1 = sorted((BALLE_E + sg * JEU_CENTRE_ENT, BALLE_E + sg * (D_APEX_ENT - 2.0)))
+    e0, e1 = sorted((BALLE_E + sg * JEU_CENTRE_ENT, BALLE_E + sg * (D_APEX_ENT - DOS_ENT)))
     bloc = boite(e0, e1, BALLE_N - N_BAS_ENT, BALLE_N + N_HAUT_ENT, -(BALLE_S + L_S_ENT), -(BALLE_S - L_S_ENT))
     bloc = cq.Workplane().add(bloc).edges('>Y or ' + ('<X' if k == 1 else '>X')).fillet(R_ARRONDI_ENT).val()
     e_b0, e_b1 = sorted((ex - 4.5, ex + 4.5))

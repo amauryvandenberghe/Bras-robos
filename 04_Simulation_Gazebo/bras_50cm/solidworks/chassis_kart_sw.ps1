@@ -34,7 +34,7 @@ using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 public static class Kart {
     // geometrie (mm) : voir chassis_kart.json
-    const double XA = 164.25, ZM = 512.72, XE = 154.25, YE = 479.6, W_ROUE = 68.25, W_MOT = 51.7, Y_BAT = @Y_BAT@, W_BAT = 11.0, XC_BAT = @XC_BAT@;   // remplaces depuis chassis_kart.json
+    const double XA = 164.25, ZM = 512.72, XE = 154.25, YE = 479.6, W_ROUE = @W_ROUE@, W_MOT = @W_MOT@, Y_BAT = @Y_BAT@, W_BAT = @W_BAT@, XC_BAT = @XC_BAT@;   // remplaces depuis chassis_kart.json
     const double DY_CAPT = @DY_CAPT@;
     const double X_RET = 261.75, X_L298N = @X_L298N@, Y_PLOTS = @Y_PLOTS@, X_ESP = @X_ESP@, Y_PLOTS_ESP = @Y_PLOTS_ESP@;
     class Pose { public string Fichier; public string Config = ""; public double[] Data; public double[] R; public double[] Centre; public double YMin = double.NaN; public string Nom; }
@@ -175,6 +175,7 @@ $capt = @(foreach ($c in $json.cartes) {
     elseif ($w -gt 0) { $r = 'capteur-7'; $rx = 256.25; $rw = 19.5 } else { $r = 'capteur-8'; $rx = 256.25; $rw = -19.5 }
     'Tuple.Create("' + $r + '", ' + (& $f $rx) + ', ' + (& $f $rw) + ', ' + (& $f $x) + ', ' + (& $f $w) + ')' })
 $cs = $cs.Replace('@CAPTEURS@', ($capt -join ', ')).Replace('@Y_BAT@', (& $f $json.Y_BAT)).Replace('@XC_BAT@', (& $f $json.XC_BAT))
+$cs = $cs.Replace('@W_ROUE@', (& $f $json.W_ROUE)).Replace('@W_MOT@', (& $f $json.W_MOT)).Replace('@W_BAT@', (& $f $json.W_BAT))   # 04/12 : etaient ecrits en dur (68,25 / 51,7 : voie de la v3)
 $cs = $cs.Replace('@X_L298N@', (& $f $json.X_L298N)).Replace('@Y_PLOTS@', (& $f ($json.YP1 + $json.H_PLOT))).Replace('@X_ESP@', (& $f $json.X_ESP))
 $h = 8.0; if ($json.PSObject.Properties.Name -contains 'H_ELEM') { $h = [double]$json.H_ELEM }
 $cs = $cs.Replace('@DY_CAPT@', (& $f ($h - 8.0)))

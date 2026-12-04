@@ -1,40 +1,40 @@
 ﻿L298N : centre de la boite - centre des trous = 0,01 / -0,03 mm
 vis du socle du bras reprises : 4
-  capteur-1                                (capteur 30.4) boite x 301,8..315,9 y 459,6..481,6 z 539,3..570,5
-  capteur-2                                (capteur 15.2) boite x 288,4..319,6 y 459,6..481,6 z 520,9..535,0
-  capteur-3                                (capteur 0) boite x 293,4..324,6 y 459,6..481,6 z 505,7..519,8
-  capteur-4                                (capteur -15.2) boite x 288,4..319,6 y 459,6..481,6 z 490,5..504,6
-  capteur-5                                (capteur -30.4) boite x 301,8..315,9 y 459,6..481,6 z 454,9..486,1
+  capteur-1                                (capteur 30.4) boite x 295,8..309,9 y 459,6..481,6 z 539,3..570,5
+  capteur-2                                (capteur 15.2) boite x 282,4..313,6 y 459,6..481,6 z 520,9..535,0
+  capteur-3                                (capteur 0) boite x 287,4..318,6 y 459,6..481,6 z 505,7..519,8
+  capteur-4                                (capteur -15.2) boite x 282,4..313,6 y 459,6..481,6 z 490,5..504,6
+  capteur-5                                (capteur -30.4) boite x 295,8..309,9 y 459,6..481,6 z 454,9..486,1
   L298N Motor Driver.step-1                (L298N) boite x 130,5..174,0 y 498,5..524,5 z 490,9..534,4
   esp32_dev_kit_v1_asm-1                   (ESP32 (retourne)) boite x 216,2..244,3 y 500,6..515,6 z 487,0..538,5
-  Bras 50cm-1                              (bras) boite x 124,3..475,7 y 529,7..881,4 z 454,9..564,1
+  Bras 50cm-1                              (bras) boite x 124,3..484,4 y 529,7..881,4 z 457,7..560,2
   socket head cap screw_iso-1              (vis du socle du bras) boite x 194,5..200,0 y 521,7..536,7 z 543,0..548,5
   socket head cap screw_iso-2              (vis du socle du bras) boite x 194,5..200,0 y 521,7..536,7 z 477,0..482,5
-  socket head cap screw_iso-3              (vis du socle du bras) boite x 128,5..134,0 y 521,7..536,7 z 477,0..482,5
-  socket head cap screw_iso-4              (vis du socle du bras) boite x 128,5..134,0 y 521,7..536,7 z 543,0..548,5
-  mcc-1                                    (moteur gauche) boite x 143,3..209,0 y 468,4..490,8 z 546,0..582,8
-  mcc-2                                    (moteur droit) boite x 143,3..209,0 y 468,4..490,8 z 442,6..479,4
-  roue arriere motrice-1                   (roue gauche) boite x 124,3..184,3 y 449,6..509,6 z 574,2..587,7
-  roue arriere motrice-2                   (roue droite) boite x 124,3..184,3 y 449,6..509,6 z 437,7..451,2
-  batterie 18x110-1                        (batterie) boite x 119,4..230,4 y 468,1..486,1 z 514,7..532,7
-  batterie 18x110-2                        (batterie) boite x 119,4..230,4 y 468,1..486,1 z 492,7..510,7
-  platine kart-1                           (platine kart) boite x 114,3..289,5 y 491,0..496,0 z 460,7..564,7
-  supports moteurs x2-1                    (supports moteurs x2) boite x 144,3..210,0 y 466,4..491,0 z 472,2..553,2
-  tour du bras-1                           (tour du bras) boite x 115,3..213,3 y 496,0..529,7 z 463,7..561,7
-  nez 5 capteurs en V et roulette-1        (nez 5 capteurs en V et roulette) boite x 257,5..328,2 y 460,1..491,0 z 451,4..574,0
-  supports batteries en M x2-1             (supports batteries en M x2) boite x 116,4..233,4 y 463,7..491,0 z 479,5..545,9
-  roulette a bille (encombrement)-1        (roulette a bille (encombrement)) boite x 249,5..281,5 y 449,6..469,0 z 489,2..536,2
+  socket head cap screw_iso-3              (vis du socle du bras) boite x 128,5..134,0 y 521,7..536,7 z 543,0..548,5
+  socket head cap screw_iso-4              (vis du socle du bras) boite x 128,5..134,0 y 521,7..536,7 z 477,0..482,5
+  mcc-1                                    (moteur gauche) boite x 143,3..209,0 y 468,4..490,8 z 556,0..592,8
+  mcc-2                                    (moteur droit) boite x 143,3..209,0 y 468,4..490,8 z 432,6..469,4
+  roue arriere motrice-1                   (roue gauche) boite x 124,3..184,3 y 449,6..509,6 z 584,2..597,7
+  roue arriere motrice-2                   (roue droite) boite x 124,3..184,3 y 449,6..509,6 z 427,7..441,2
+  batterie 18x110-1                        (batterie) boite x 127,4..238,4 y 468,1..486,1 z 514,7..532,7
+  batterie 18x110-2                        (batterie) boite x 127,4..238,4 y 468,1..486,1 z 492,7..510,7
+  platine kart-1                           (platine kart) boite x 124,3..283,5 y 491,0..496,0 z 450,7..574,7
+  supports moteurs x2-1                    (supports moteurs x2) boite x 144,3..210,0 y 466,4..491,0 z 462,2..563,2
+  tour du bras-1                           (tour du bras) boite x 124,3..213,3 y 496,0..529,7 z 464,7..560,7
+  nez 5 capteurs en V et roulette-1        (nez 5 capteurs en V et roulette) boite x 250,5..322,2 y 460,1..491,0 z 451,4..574,0
+  supports batteries en M x2-1             (supports batteries en M x2) boite x 124,4..241,4 y 463,7..491,0 z 479,5..545,9
+  roulette a bille (encombrement)-1        (roulette a bille (encombrement)) boite x 242,5..274,5 y 449,6..469,0 z 489,2..536,2
   support ESP32-1                          (support ESP32) boite x 214,3..246,3 y 496,0..503,5 z 479,2..546,2
   entretoises L298N-1                      (entretoises L298N) boite x 130,0..174,5 y 496,0..498,5 z 490,5..535,0
 visserie inseree : 76 pieces sur 76
   INTERFERENCE 19,63 mm3 : mcc-1 / roue arriere motrice-1
   INTERFERENCE 19,63 mm3 : mcc-2 / roue arriere motrice-2
-  INTERFERENCE 19,63 mm3 : mcc-1 / roue arriere motrice-1
   INTERFERENCE 19,63 mm3 : mcc-2 / roue arriere motrice-2
+  INTERFERENCE 19,63 mm3 : mcc-1 / roue arriere motrice-1
   INTERFERENCE 3,82 mm3 : support ESP32-1 / kart vis M2x8-2
+  INTERFERENCE 3,82 mm3 : support ESP32-1 / kart vis M2x8-3
   INTERFERENCE 3,82 mm3 : support ESP32-1 / kart vis M2x8-4
   INTERFERENCE 3,82 mm3 : support ESP32-1 / kart vis M2x8-1
-  INTERFERENCE 3,82 mm3 : support ESP32-1 / kart vis M2x8-3
   INTERFERENCE 2,29 mm3 : esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PCB.stp-1 / kart vis M2x8-2
   INTERFERENCE 2,29 mm3 : esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PCB.stp-1 / kart vis M2x8-4
   INTERFERENCE 2,23 mm3 : esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PCB.stp-1 / kart vis M2x8-1
@@ -52,8 +52,8 @@ visserie inseree : 76 pieces sur 76
   INTERFERENCE 0,34 mm3 : support ESP32-1 / esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PCB.stp-1
   INTERFERENCE 0,34 mm3 : support ESP32-1 / esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PCB.stp-1
   INTERFERENCE 0,34 mm3 : support ESP32-1 / esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PCB.stp-1
-  INTERFERENCE 0,31 mm3 : platine kart-1 / kart ecrou M3-1
-  INTERFERENCE 0,31 mm3 : platine kart-1 / kart ecrou M3-3
+  INTERFERENCE 0,26 mm3 : platine kart-1 / kart ecrou M3-3
+  INTERFERENCE 0,26 mm3 : platine kart-1 / kart ecrou M3-1
   INTERFERENCE 0,26 mm3 : support ESP32-1 / esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PIN.stp-30
   INTERFERENCE 0,26 mm3 : support ESP32-1 / esp32_dev_kit_v1_asm-1/esp32_dev_kit_v1_asm.stp-1/PIN.stp-15
   INTERFERENCE 0,13 mm3 : L298N Motor Driver.step-1 / kart vis M3x12-1
@@ -61,9 +61,9 @@ visserie inseree : 76 pieces sur 76
   INTERFERENCE 0,13 mm3 : L298N Motor Driver.step-1 / kart vis M3x12-3
   INTERFERENCE 0,13 mm3 : L298N Motor Driver.step-1 / kart vis M3x12-4
   INTERFERENCE 0,02 mm3 : capteur-1/LineSensorAssy.step-1/Part 1.step-1 / kart vis M3x8-1
+  INTERFERENCE 0,02 mm3 : capteur-3/LineSensorAssy.step-1/Part 1.step-1 / kart vis M3x8-3
   INTERFERENCE 0,02 mm3 : capteur-4/LineSensorAssy.step-1/Part 1.step-1 / kart vis M3x8-4
   INTERFERENCE 0,02 mm3 : capteur-2/LineSensorAssy.step-1/Part 1.step-1 / kart vis M3x8-2
-  INTERFERENCE 0,02 mm3 : capteur-3/LineSensorAssy.step-1/Part 1.step-1 / kart vis M3x8-3
   INTERFERENCE 0,02 mm3 : capteur-5/LineSensorAssy.step-1/Part 1.step-1 / kart vis M3x8-5
   INTERFERENCE 0,01 mm3 : socket head cap screw_iso-1 / tour du bras-1
   INTERFERENCE 0,01 mm3 : socket head cap screw_iso-2 / tour du bras-1

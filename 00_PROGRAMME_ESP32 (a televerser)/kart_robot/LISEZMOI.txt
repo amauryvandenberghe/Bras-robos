@@ -1,0 +1,34 @@
+PROGRAMME DU KART v4 (04/12/2026) - COMPILE, JAMAIS TELEVERSE, JAMAIS ESSAYE (le kart n'est pas encore monte)
+=====================================================================================================
+
+Le robot actuel (roue directrice) garde SON programme : ../bras_robot/  (ne pas confondre).
+Ce dossier-ci = meme programme pour le bras, la mission, le Bluetooth et les reglages, mais :
+  - 2 moteurs a l'arriere, direction par DIFFERENCE DE VITESSE (plus de servo de direction : broche 17 libre) ;
+  - 5 capteurs en V au bout du nez (160,6 mm devant l'essieu) ;
+  - reglages de depart tires de la simulation du 04/12 (etude_nez_v4.log, cas pessimiste, 18/18 trajets reussis).
+
+Televerser : Arduino IDE, ouvrir kart_robot.ino, carte "ESP32 Dev Module", Partition Scheme "Huge APP (3MB No OTA)", COM4.
+
+CABLAGE (different du robot actuel !)
+  L298N  moteur GAUCHE sur OUT1/OUT2 : ENA 25, IN1 33, IN2 26   (la 32 n'est plus IN2)
+         moteur DROIT  sur OUT3/OUT4 : ENB 27, IN3 18, IN4 19   (enlever les cavaliers ENA/ENB du L298N)
+  Capteurs (sortie analogique A0) : ext. gauche 36, int. gauche 39, MILIEU 32, int. droit 34, ext. droit 35
+         (tous sur l'ADC1 : l'ADC2 peut etre perturbe par le Bluetooth)
+  Bras : inchange (base 21, epaule 4, coude 13, poignet 22, pince 16). Ne pas utiliser la 23.
+
+PREMIERS ESSAIS, DANS L'ORDRE (moniteur serie 115 200 bauds)
+  1. Kart SUR CALE (roues en l'air). Taper A : la roue GAUCHE doit avancer 1 s, puis la DROITE.
+     Roue a l'envers -> MOTEUR_G_INVERSE / MOTEUR_D_INVERSE = true. Mauvaise roue en premier -> echanger les moteurs.
+  2. Taper L : 5 valeurs ; poser une bande noire sous chaque capteur : sa valeur doit monter (noir = valeur haute).
+  3. Taper M (moteurs coupes) : passer la ligne sous les 5 capteurs pendant 3 s, puis la deplacer a DROITE du nez :
+     l'affichage doit donner "roues G" plus grand que "D". Sinon SIGNE_VIRAGE = -1.
+  4. Mesurer v255 : V150A (PWM 150, sous le plafond pwm_max 170), chronometrer 1 m -> vitesse v (m/s) ;
+     v255 = v x (255 - pwm_mini) / (150 - pwm_mini) = v x 215 / 110 avec pwm_mini 40 -> {K v255} dans l'appli, puis {W}.
+  5. Sur la piste : N. Le kart pivote a gauche et a droite (etalonnage), puis part a v_max = 0,6 m/s.
+     Si un capteur exterieur est note FAIBLE : augmenter BALAYAGE_PWM (110) en tete du programme.
+  6. Monter v_max par l'appli : 0,8 puis 1,0 m/s (le plus rapide en simulation ; 1,2 est PLUS LENT : trop de ralentissement).
+
+REGLAGES DE L'APPLI (memes cases, sens pour le kart) : voir le tableau en tete de kart_robot.ino.
+  kp ki kd en cm/s de difference de vitesse par mm d'ecart ; "braq. max" = difference maximale (cm/s) ;
+  "braq. lent" = ralentissement en virage (%) ; "vit. servo" ne sert pas.
+  Les reglages memorises (W) du kart sont dans une memoire a part ("kart") : ceux du robot actuel ne sont pas melanges.

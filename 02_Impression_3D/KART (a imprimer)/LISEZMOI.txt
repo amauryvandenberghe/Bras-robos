@@ -1,5 +1,17 @@
-ROBOT KART : PIECES A IMPRIMER - VERSION 3 (29/11/2026, soir)
-=============================================================
+ROBOT KART : PIECES A IMPRIMER - VERSION 4 (04/12/2026) : DANS LES 200 MM DU REGLEMENT
+=====================================================================================
+
+04/12 : VERSION 4 (tous les fichiers "kart - ..." et le DXF ont ete REGENERES : ne pas imprimer d'anciens fichiers v3)
+- Le reglement limite la base roulante a 200 x 200 mm : la v3 faisait 213,9 mm de long. La v4 fait 197,9 x 170 mm.
+  Roues tout a l'arriere (rien ne depasse derriere elles), capteurs a 160,6 mm devant l'essieu (166,6 en v3).
+- Voie elargie de 20 mm (roues a +-85 au lieu de +-75) : meilleur equilibre avec le bras.
+- Nez renforce (mur arriere 6 mm au lieu de 5, joues 4 mm au lieu de 3) ; PLA du chassis ~111 cm3.
+- Tour : plateau +-40 (48 avant), pattes arriere rentrees ; degagement pour les tetes de vis du support de batteries arriere.
+- Support ESP32 : ses 2 vis passent a l'ARRIERE du support (elles tombaient sur le support de batteries avant).
+- Programme du kart : 00_PROGRAMME_ESP32 (a televerser)/kart_robot/ (cablage DIFFERENT, voir son LISEZMOI).
+- Machoires de la pince : version COMPACTE (9,5 cm3 chacune au lieu de 15 ; bout 3 mm au-dessus du bas de la balle,
+  comme l'ancien berceau). Les anciennes machoires BERCEAU (avant le 03/12) sont dans ce dossier :
+  "bras - machoire_a/b (ANCIENNE berceau, pour comparer).stl" : imprimer les deux paires et garder la meilleure.
 Tout ce qu'il faut imprimer est dans ce dossier. Ouvrir tout d'un coup dans PrusaSlicer.
 Les STL du chassis ("kart - ...") sont DEJA ORIENTES pour l'impression (bonne face sur le plateau) : ne pas les retourner.
 Les STL du bras ("bras - ...") sont ceux d'avant (bras inchange) : comme avant, les coucher a plat dans le slicer.

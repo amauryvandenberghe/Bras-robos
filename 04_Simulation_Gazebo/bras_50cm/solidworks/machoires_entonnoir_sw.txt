@@ -1,12 +1,12 @@
-﻿machoire_a : STEP 1 corps, 13,74 cm3
-  KART (version a utiliser) : supprime 1 (True), ajoute 1 corps, volume 15,15 -> 13,74 cm3, Axe_propre True, enregistre True
+﻿machoire_a : STEP 1 corps, 9,45 cm3
+  KART (version a utiliser) : supprime 1 (True), ajoute 1 corps, volume 13,74 -> 9,45 cm3, Axe_propre True, enregistre True
     fonctions avant : Commentaires:CommentsFolder, Favoris:FavoriteFolder, Historique:HistoryFolder, Ensembles de sélections:SelectionSetFolder, Capteurs:SensorFolder, Classeur de conception:DocsFolder, Annotations:DetailCabinet, Corps surfaciques:SurfaceBodyFolder, Corps volumiques:SolidBodyFolder, Lumières et caméras:EnvFolder, Marquages:InkMarkupFolder, Equations:EqnFolder, Matériau <non spécifié>:MaterialFolder, Plan de face:RefPlane, Plan de dessus:RefPlane, Plan de droite:RefPlane, Origine:OriginProfileFeature, Axe_propre:3DProfileFeature, Importée1:BaseBody
-  VERSION NORMALE (roue directrice) : supprime 1 (True), ajoute 1 corps, volume 15,15 -> 13,74 cm3, Axe_propre True, enregistre True
+  VERSION NORMALE (roue directrice) : supprime 1 (True), ajoute 1 corps, volume 13,74 -> 9,45 cm3, Axe_propre True, enregistre True
     fonctions avant : Commentaires:CommentsFolder, Favoris:FavoriteFolder, Historique:HistoryFolder, Ensembles de sélections:SelectionSetFolder, Capteurs:SensorFolder, Classeur de conception:DocsFolder, Annotations:DetailCabinet, Corps surfaciques:SurfaceBodyFolder, Corps volumiques:SolidBodyFolder, Lumières et caméras:EnvFolder, Marquages:InkMarkupFolder, Equations:EqnFolder, Matériau <non spécifié>:MaterialFolder, Plan de face:RefPlane, Plan de dessus:RefPlane, Plan de droite:RefPlane, Origine:OriginProfileFeature, Axe_propre:3DProfileFeature, Importée1:BaseBody
-machoire_b : STEP 1 corps, 13,77 cm3
-  KART (version a utiliser) : supprime 1 (True), ajoute 1 corps, volume 15,17 -> 13,77 cm3, Axe_propre True, enregistre True
+machoire_b : STEP 1 corps, 9,47 cm3
+  KART (version a utiliser) : supprime 1 (True), ajoute 1 corps, volume 13,77 -> 9,47 cm3, Axe_propre True, enregistre True
     fonctions avant : Commentaires:CommentsFolder, Favoris:FavoriteFolder, Historique:HistoryFolder, Ensembles de sélections:SelectionSetFolder, Capteurs:SensorFolder, Classeur de conception:DocsFolder, Annotations:DetailCabinet, Corps surfaciques:SurfaceBodyFolder, Corps volumiques:SolidBodyFolder, Lumières et caméras:EnvFolder, Marquages:InkMarkupFolder, Equations:EqnFolder, Matériau <non spécifié>:MaterialFolder, Plan de face:RefPlane, Plan de dessus:RefPlane, Plan de droite:RefPlane, Origine:OriginProfileFeature, Axe_propre:3DProfileFeature, Importée1:BaseBody
-  VERSION NORMALE (roue directrice) : supprime 1 (True), ajoute 1 corps, volume 15,17 -> 13,77 cm3, Axe_propre True, enregistre True
+  VERSION NORMALE (roue directrice) : supprime 1 (True), ajoute 1 corps, volume 13,77 -> 9,47 cm3, Axe_propre True, enregistre True
     fonctions avant : Commentaires:CommentsFolder, Favoris:FavoriteFolder, Historique:HistoryFolder, Ensembles de sélections:SelectionSetFolder, Capteurs:SensorFolder, Classeur de conception:DocsFolder, Annotations:DetailCabinet, Corps surfaciques:SurfaceBodyFolder, Corps volumiques:SolidBodyFolder, Lumières et caméras:EnvFolder, Marquages:InkMarkupFolder, Equations:EqnFolder, Matériau <non spécifié>:MaterialFolder, Plan de face:RefPlane, Plan de dessus:RefPlane, Plan de droite:RefPlane, Origine:OriginProfileFeature, Axe_propre:3DProfileFeature, Importée1:BaseBody
 KART (version a utiliser) / Bras 50cm : 102 contraintes, 0 en erreur, enregistre True
 VERSION NORMALE (roue directrice) / Bras 50cm : 102 contraintes, 0 en erreur, enregistre True

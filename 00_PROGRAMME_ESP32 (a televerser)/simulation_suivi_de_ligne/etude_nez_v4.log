@@ -1,0 +1,10 @@
+1 distances x 3 vitesses x 72 PID, 18 trajets chacun (rayons (200.0, 230.0, 260.0), cas pessimiste)
+
+=== 0.80 m/s : meilleur reglage pour chaque longueur de nez ===
+L 161 | 18/18  temps 10.70 s  pointe RMS   7.4 max  35.4 | essieu RMS  24.6 max  60.9 | pertes  0.0 | roue int. mini 0.43 v | (0.035, 0.02, 0.002, 0.5)
+
+=== 1.00 m/s : meilleur reglage pour chaque longueur de nez ===
+L 161 | 18/18  temps  9.05 s  pointe RMS  13.5 max  56.2 | essieu RMS  19.3 max  60.9 | pertes  0.1 | roue int. mini 0.47 v | (0.025, 0.0, 0.004, 0.5)
+
+=== 1.20 m/s : meilleur reglage pour chaque longueur de nez ===
+L 161 | 18/18  temps  9.54 s  pointe RMS  15.6 max  59.0 | essieu RMS  19.7 max  60.9 | pertes  1.1 | roue int. mini 0.33 v | (0.025, 0.0, 0.002, 2.0)

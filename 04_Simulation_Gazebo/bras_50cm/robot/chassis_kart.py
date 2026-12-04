@@ -26,30 +26,31 @@ XA, ZM, YS = 164.25, 512.72, 449.6
 YT = 529.69                                  # dessus de la tour = socle du bras (80,1 mm du sol, comme aujourd'hui)
 XE = XA - 10.0                               # essieu
 YE = YS + R_ROUE
-W_ROUE_EXT = 75.0
+W_ROUE_EXT = 85.0                            # 04/12 : voie elargie de 20 mm (75 avant) : equilibre du bras +4 a 5 mm ; largeur 170 <= 200
 W_ROUE = W_ROUE_EXT - L_ROUE / 2             # 68,25
 W_FACE_MOT = W_ROUE_EXT - L_MOYEU - 1.0      # 61,2
 W_MOT = W_FACE_MOT - C_MOT                   # 51,7
 W_MOT_INT = W_MOT - C_MOT                    # 42,2
 M3, M3_ECROU, H_ECROU = 3.4, 6.4, 2.6        # trou, logement d'ecrou (5,5 sur plats + jeu), profondeur
 # ---------------------------------------------------------------- platine
-EP = 5.0                                     # 01/12 : platine en BOIS (contreplaque 5 mm CONFIRME le 01/12, decoupe laser)
+EP = 5.0                                     # 01/12 : platine en BOIS (contreplaque 5 mm, decoupe laser) ; changer ici si autre epaisseur
 RHO_BOIS = 0.65                              # g/cm3 (contreplaque ; peuplier ~0,45, bouleau ~0,68)
 X_VIS_SEM = (1.0, 31.0, 40.0)                # 3 vis M3 x 10 par support moteur (x depuis l'essieu), a W_VIS_SEM du milieu
 W_VIS_SEM = 31.0                             # dans la tour (murs a 34,5) : tetes a 2,75 mm de rayon
 YP0 = YE + B_MOT + 0.25                      # dessous (pose sur les moteurs) : 41,4 mm du sol
 YP1 = YP0 + EP
-W_PL = 52.0                                  # demi-largeur a l'arriere (59 en v2)
+W_PL = 62.0                                  # demi-largeur a l'arriere (04/12 : 62 car voie elargie ; 52 avant, 59 en v2)
 # ---------------------------------------------------------------- tour du bras
-T_MUR, T_EXT, T_HAUT, EP_HAUT = 3.5, 38.0, 48.0, 4.0     # murs 3,5 mm (3 avant) ; plateau 4 mm (5 : il toucherait le L298N)
-PATTES_TOUR = ((-43.0, -43.0), (-43.0, 43.0), (43.0, -22.0), (43.0, 22.0))
+T_MUR, T_EXT, T_HAUT, EP_HAUT = 3.5, 38.0, 40.0, 4.0     # 04/12 : plateau +-40 (48 avant) : rien ne depasse derriere les roues ;     # murs 3,5 mm (3 avant) ; plateau 4 mm (5 : il toucherait le L298N)
+PATTES_TOUR = ((-31.0, -42.0), (-31.0, 42.0), (43.0, -22.0), (43.0, 22.0))   # 04/12 : pattes arriere rentrees (-43, +-43 avant)
 X_L298N, H_PLOT = XA - 12.0, 2.5             # L298N (43 x 43, trous a +-18,75) sur 4 plots de 2,5 mm ; abaisseur devant lui
 X_ABAISSEUR = XA + 22.5
 # ---------------------------------------------------------------- batteries : 2 supports en M (par dessous)
 L_BAT, R_BATT, W_BAT = 113.0, 10.4, 11.0     # longueur, rayon du siege (batterie <= 20,8 mm), demi-ecart des 2 batteries
-DX_KART = float(os.environ.get('DX_KART', 15.0))  # ALLONGEMENT (equilibre) : roulette, nez et capteurs avancent (batteries fixes) ;
+DX_KART = float(os.environ.get('DX_KART', 0.0))   # 04/12 : 0 (15 avant) : longueur totale 198 mm <= 200 (reglement) ;
+                                                  # avant 15  # ALLONGEMENT (equilibre) : roulette, nez et capteurs avancent (batteries fixes) ;
                                                   # 15 avec la vraie roulette (plus grosse) = capteurs toujours a ~167 mm de l'essieu
-X_BAT_AR = XE - 35.9                         # bout arriere des batteries
+X_BAT_AR = XE - 27.9                         # bout arriere des batteries (04/12 : avancees de 8 mm, -35,9 avant : dans les 200 mm)
 X_BAT_AV = X_BAT_AR + L_BAT
 XC_BAT = (X_BAT_AR + X_BAT_AV) / 2
 Y_BAT = YP0 - 3.5 - R_BATT                   # 3,5 mm sous la platine (bossages des ecrous du L298N et de l'abaisseur)
@@ -76,7 +77,7 @@ EP_PL, H_NERV, EP_NERV = 6.0, 3.5, 3.0       # plaque des cartes 6 mm (4 avant :
 Y_PL = (YS + H_ELEM + 10.0 - EP_PL, YS + H_ELEM + 10.0)      # plaque des cartes (la carte repose dessus) : dessous a 12 mm du sol
 CARTE_L, CARTE_AV, CARTE_AR, TROU_CARTE, PIQUES = 14.1, 3.8, 27.4, 20.3, (23.4, 26.2)
 JEU = 1.0
-EP_MUR, Z_MUR, EP_JOUE = 5.0, 22.0, 3.0      # mur arriere du nez (plaque -> platine), demi-largeur, joues laterales (caisson)
+EP_MUR, Z_MUR, EP_JOUE = 6.0, 22.0, 4.0      # 04/12 : nez renforce (mur 5 -> 6, joues 3 -> 4) ;      # mur arriere du nez (plaque -> platine), demi-largeur, joues laterales (caisson)
 X_AR_PLAQUE = X_ROUL + R_EMPRISE + 1.0 + EP_MUR    # face avant du mur = arriere des cartes qui sont au-dessus de la roulette
 X_C = X_AR_PLAQUE + CARTE_AR + JEU + (0.0 if TRAVERS1 else R1)
 L_CAPT = X_C - XE
@@ -89,11 +90,12 @@ X_SEMELLE_NEZ = X_ROUL - 8.0                  # semelle du nez sous la platine :
 X_ESP = XE + 76.0                            # juste devant le plateau de la tour (qui deborde jusqu'a l'essieu + 58)
 ESP_TROUS = (11.7, 21.95)                    # demi-entraxes (x, z)
 H_SUP, H_PLOT_ESP = 2.5, 5.0                 # semelle du support, plots (les composants de la carte pendent entre les plots)
-DX_VIS_ESP, W_VIS_ESP = 12.0, 30.0           # 2 vis M3 x 8 du support (ecrous captifs sous la platine)
+DX_VIS_ESP, W_VIS_ESP = -12.0, 30.0          # 2 vis M3 du support (04/12 : a l'ARRIERE du support, -12 ; +12 tombait sur le support de batteries avant)
 # ---------------------------------------------------------------- contour de la platine (x depuis l'essieu, demi-largeur)
 X_AV_PLATINE = X_AR_PLAQUE + 2.0 - XE
-CONTOUR = [(-40.0, W_PL), (57.0, W_PL), (95.0 + DX_KART / 2, 36.0), (X_AV_PLATINE, Z_MUR + 4.0)]
-XP0, XP1 = XE - 40.0, XE + X_AV_PLATINE
+X_AR = -R_ROUE                               # 04/12 : arriere de la platine = arriere des roues (-40 avant)
+CONTOUR = [(X_AR, W_PL), (57.0, W_PL), (95.0 + DX_KART / 2, 36.0), (X_AV_PLATINE, Z_MUR + 4.0)]
+XP0, XP1 = XE + X_AR, XE + X_AV_PLATINE
 H_ALV, PAS_ALV = 7.0, 10.5                   # alveoles hexagonales de la platine : 7 mm sur plats, parois de 3,5 mm
 
 
@@ -140,7 +142,7 @@ def trous_platine():
 
 def trous_fils():
     """(x, w, rayon) : fils des 2 moteurs, fils des batteries (les capteurs sont devant la platine : fils libres)."""
-    return [(XE - 18.0, 46.0, 4.0), (XE - 18.0, -46.0, 4.0), (XE - 17.0, -28.0, 5.0)]     # 01/12 : fils des batteries derriere le support moteur
+    return [(XE - 18.0, 54.0, 4.0), (XE - 18.0, -54.0, 4.0), (XE - 17.0, -28.0, 5.0)]     # 04/12 : fils moteurs a +-54 (46 avant ; voie elargie)     # 01/12 : fils des batteries derriere le support moteur
 
 
 def connecteurs():
@@ -266,6 +268,9 @@ def tour():
         for dw in (-33.0, 33.0):
             t = t.cut(cyl_y(XA + dx, ZM + dw, y1 - EP_HAUT - 1, y1 + 1, M3 / 2))
             t = t.cut(ecrou_y(XA + dx, ZM + dw, y1 - EP_HAUT, +1))
+    for x, w, r in trous_platine():                                           # 04/12 : tetes des vis du support de batteries arriere
+        if r == 'batteries' and abs(x - XA) < T_EXT + 4.0 and abs(w) < T_EXT + 4.0:   # (sous la paroi arriere) : degagement
+            t = t.cut(cyl_y(x, ZM + w, y0 - 1, y0 + 4.0, 3.6))
     t = t.cut(cyl_y(XA + 10.2, ZM, y1 - EP_HAUT - 1, y1 + 1, 17.0))              # passage des cables du bras
     for sx in (-1, 1):                                                            # 29/11 : plateau allege (coins, hors vis et socle)
         for sz in (-1, 1):

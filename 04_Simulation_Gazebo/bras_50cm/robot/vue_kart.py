@@ -24,7 +24,7 @@ for k, (vue, a, b) in enumerate((('dessus', 0, 2), ('cote', 0, 1))):
         for q in P['appui']:
             ax[k].plot(q[0] - XE, q[1] - ZM, 'mo', ms=9)
         for s in (-1, 1):
-            ax[k].add_patch(plt.Rectangle((-30, s * 68.25 - 6.75), 60, 13.5, color='k', alpha=0.25))
+            ax[k].add_patch(plt.Rectangle((-30, s * P['W_ROUE'] - 6.75), 60, 13.5, color='k', alpha=0.25))
     ax[k].autoscale(); ax[k].set_aspect('equal'); ax[k].grid(alpha=0.3)
     ax[k].set_title('vue de %s (mm depuis l\'essieu)%s' % (vue, ' : tour du bras cachee ; + = capteurs, o = appuis' if vue == 'dessus' else ''))
 ax[0].legend(loc='lower left', fontsize=8)
