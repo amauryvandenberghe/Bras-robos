@@ -2,6 +2,7 @@
 ==========================================
 Propositions faites APRES la version finale, rangees a part pour ne rien melanger. Rien ici n'est monte, imprime ni televerse.
 La VERSION FINALE (dossiers 00, 01, 02) n'a pas ete touchee : on peut toujours y revenir.
+06/12/2026 : la pince compacte est CHOISIE. Imprimer 1_Pince compacte/impression, puis suivre son LISEZMOI. Aucune simulation a refaire.
 
 Pourquoi : la pince de la version finale (~54 g avec son servo, 62 mm de large) est grosse pour une balle de 23 mm et 2 g,
 et le coude (le servo le plus faible du bras) porte presque tout son poids. Les tremblements des servos viennent surtout de

@@ -1,4 +1,4 @@
-PINCE COMPACTE (proposition du 05/12/2026, A TESTER) - remplace la pince de la version finale, rien d'autre ne change
+PINCE COMPACTE (proposee le 05/12/2026, CHOISIE le 06/12) - remplace la pince de la version finale, rien d'autre ne change
 ====================================================================================================================
 PRINCIPE
   - Le MG90S tourne DIRECTEMENT la machoire 1 : son palonnier "broche" est encastre dans le moyeu de la machoire et visse

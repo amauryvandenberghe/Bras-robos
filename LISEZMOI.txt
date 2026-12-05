@@ -32,7 +32,7 @@ ce qui est fait, ce qui est verifie, ce qui reste a faire, comment continuer).
 08_Annexes (simulations, ancien programme)  simulations du suivi de ligne et des vibrations (d'ou viennent les reglages),
                                             programme du 26/11 (3 capteurs, l'ancien cablage) garde pour memoire
 09_NOUVELLES IDEES (a tester)               PROPOSITIONS FAITES APRES LA VERSION FINALE (05/12 soir), rien n'est monte ni televerse :
-                                            pince compacte (34,5 g au lieu de 54, meme point de prise, reseau inchange), programme
+                                            pince compacte CHOISIE le 06/12 (34,5 g au lieu de 54, meme point de prise, reseau inchange), programme
                                             avec serrage doux et positions apprises, idees contre les tremblements des servos
 
 Recapitulatif_bras_robotise.pdf             le document recapitulatif (chapitre 0 = etat final au 05/12/2026)
