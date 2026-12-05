@@ -1,6 +1,0 @@
-IMPRESSION 3D (29/11/2026)
-==========================
-KART (a imprimer)                   : VERSION RETENUE. Tout ce qu il faut imprimer pour le robot kart + le bras (22 STL). Lire son LISEZMOI.
-VERSION NORMALE (roue directrice)   : ancien robot (roue directrice + servo), garde au cas ou on revient en arriere.
-
-03/12/2026 : machoire_a / machoire_b remplacees (les 2 dossiers) par les machoires "entonnoir" validees : supports organiques.

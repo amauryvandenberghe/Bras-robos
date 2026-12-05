@@ -8,8 +8,8 @@
 # Usage : SolidWorks FERME, powershell -ExecutionPolicy Bypass -File machoires_entonnoir_sw.ps1 <dossier des STEP>
 param([string]$steps)
 if (Get-Process SLDWORKS -ErrorAction SilentlyContinue) { 'SolidWorks ouvert : abandon'; exit 1 }
-$racine = (Resolve-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '*\01_SolidWorks')).Path
-$dossiers = @((Join-Path $racine 'KART (version a utiliser)'), (Join-Path $racine 'VERSION NORMALE (roue directrice)'))
+$racine = (Resolve-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '*\01_SolidWorks VERSION FINALE')).Path   # 05/12 : dossiers renommes
+$dossiers = @((Join-Path $racine 'KART'), (Join-Path $racine 'VERSION NORMALE (roue directrice)'))
 $dll = 'C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\'
 [void][Reflection.Assembly]::LoadFrom($dll + 'SolidWorks.Interop.sldworks.dll')
 [void][Reflection.Assembly]::LoadFrom($dll + 'SolidWorks.Interop.swconst.dll')

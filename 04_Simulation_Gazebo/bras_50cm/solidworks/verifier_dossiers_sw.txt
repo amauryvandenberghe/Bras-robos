@@ -1,0 +1,5 @@
+﻿VERSION NORMALE (roue directrice) / Bras 50cm.SLDASM : 96 composants, 0 hors du dossier (dont 0 vis Toolbox et 0 internes), 0 fichiers absents, 0 supprimes ; 102 contraintes, 0 en erreur ; avertissements ouverture 32 ; enregistre False
+VERSION NORMALE (roue directrice) / Assemblage1v2.SLDASM : 308 composants, 171 hors du dossier (dont 73 vis Toolbox et 98 internes), 0 fichiers absents, 0 supprimes ; 138 contraintes, 0 en erreur ; avertissements ouverture 34 ; enregistre False
+KART / Bras 50cm.SLDASM : 96 composants, 0 hors du dossier (dont 0 vis Toolbox et 0 internes), 0 fichiers absents, 0 supprimes ; 102 contraintes, 0 en erreur ; avertissements ouverture 32 ; enregistre False
+KART / Robot kart compact.SLDASM : 302 composants, 112 hors du dossier (dont 4 vis Toolbox et 108 internes), 0 fichiers absents, 0 supprimes ; 0 contraintes, 0 en erreur ; avertissements ouverture 34 ; enregistre False
+

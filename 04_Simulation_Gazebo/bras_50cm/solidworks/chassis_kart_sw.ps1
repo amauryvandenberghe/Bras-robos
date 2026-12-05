@@ -7,16 +7,18 @@
 # Pieces reprises : moteurs mcc, roues motrices, batteries, 5 capteurs, L298N, bras, 4 vis du socle du bras (fichiers non modifies).
 for ($i = 0; $i -lt 12 -and (Get-Process SLDWORKS -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 10 }
 if (Get-Process SLDWORKS -ErrorAction SilentlyContinue) { 'SolidWorks ouvert : abandon'; exit 1 }
-$racine = (Resolve-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '*\01_SolidWorks')).Path
+# 05/12/2026 : dossiers renommes (01_SolidWorks VERSION FINALE\KART) ; ESP32 pose sur ses plots (plus de vis M2 : la carte n'a
+# pas de trous) ; les pieces reprises d'Assemblage1v2 sont prises dans le dossier KART quand il en a une copie (dossier autonome).
+$racine = (Resolve-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) '*\01_SolidWorks VERSION FINALE')).Path
 $fin = Join-Path $racine 'VERSION NORMALE (roue directrice)'   # 29/11 : rangement, les dossiers de travail 1_ et 5_ sont supprimes (historique git)
-$prop = Join-Path $racine 'KART (version a utiliser)'
+$prop = Join-Path $racine 'KART'
 $visd = $prop   # dossier KART a plat (Pack and Go) : la visserie est a la racine
 New-Item -ItemType Directory -Force $prop, $visd | Out-Null
 $src = '\\wsl.localhost\Ubuntu-22.04\home\amaury\kart_out3\'
 $json = Get-Content -Raw ($src + 'chassis_kart.json') | ConvertFrom-Json
 $noms = @('platine kart', $json.NOM_MOT, 'tour du bras', $json.NOM_NEZ, $json.NOM_BAT, 'roulette a bille (encombrement)', 'support ESP32', 'entretoises L298N')
 foreach ($n in $noms) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $prop ($n + '.step')) -Force; Copy-Item -LiteralPath ($src + $n + '.stl') (Join-Path $prop ($n + '.stl')) -Force }
-$types = @('kart vis M3x8', 'kart vis M3x10', 'kart vis M3x12', 'kart vis M3x30', 'kart vis M2x8', 'kart ecrou M3')   # noms propres : 'Vis M3x12' existe deja dans 1_VERSION_FINALE\Visserie
+$types = @('kart vis M3x8', 'kart vis M3x10', 'kart vis M3x12', 'kart vis M3x30', 'kart ecrou M3')   # noms propres : 'Vis M3x12' existe deja dans 1_VERSION_FINALE\Visserie
 foreach ($n in $types) { Copy-Item -LiteralPath ($src + $n + '.step') (Join-Path $visd ($n + '.step')) -Force }
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $lignes = @(foreach ($v in $json.visserie) { $v[0] + '|' + ((($v[1] + $v[2]) | ForEach-Object { ([double]$_).ToString($inv) }) -join ';') })
@@ -59,6 +61,8 @@ public static class Kart {
             var refd = (ModelDoc2)sw.OpenDoc6(asmRef, 2, 1 | 256, "", ref e, ref w);
             var enf = ((object[])((Configuration)refd.GetActiveConfiguration()).GetRootComponent3(true).GetChildren()).Cast<Component2>().ToArray();
             Func<string, Component2> C = n => enf.First(c => c.Name2 == n);
+            // 05/12 : piece reprise d'Assemblage1v2 -> sa copie du dossier KART si elle existe (dossier KART autonome)
+            Func<string, string> Loc = f => { var g = Path.Combine(dossier, Path.GetFileName(f)); return File.Exists(g) ? g : f; };
             var poses = new List<Pose>();
             // capteurs : pose de la version 1 (fleche retournee : x -> X_RET - x, z -> 2 ZM - z), puis decalage vers les 5 elements
             Func<string, double[]> V1 = n => {
@@ -70,32 +74,33 @@ public static class Kart {
             var cap = new[] { @CAPTEURS@ };     // depuis chassis_kart.json : carte le long -> capteur-9/12, en travers -> capteur-7/8
             foreach (var c in cap) {
                 var d = V1(c.Item1); d[9] += (c.Item4 - c.Item2) / 1000; d[10] += DY_CAPT / 1000; d[11] += (c.Item5 - c.Item3) / 1000;   // DY_CAPT : capteurs releves (H_ELEM - 8)
-                poses.Add(new Pose { Fichier = C(c.Item1).GetPathName(), Data = d, Nom = "capteur " + c.Item5.ToString(CultureInfo.InvariantCulture) });
+                poses.Add(new Pose { Fichier = Loc(C(c.Item1).GetPathName()), Data = d, Nom = "capteur " + c.Item5.ToString(CultureInfo.InvariantCulture) });
             }
             var l298 = C("L298N Motor Driver.step-1");     // dans la tour, sur ses 4 plots ; trous centres sur (X_L298N, ZM)
             var bl = (double[])l298.GetBox(false, false);  // dans Assemblage1v2, centre des 4 trous du bati : x 100, z ZM - 56,22
             double ox = (bl[0] + bl[3]) * 500 - 100.0, oz = (bl[2] + bl[5]) * 500 - (ZM - 56.22);
             j.AppendFormat("L298N : centre de la boite - centre des trous = {0:F2} / {1:F2} mm" + System.Environment.NewLine, ox, oz);
-            poses.Add(new Pose { Fichier = l298.GetPathName(), R = RDe((double[])l298.Transform2.ArrayData), Centre = new[] { X_L298N + ox, double.NaN, ZM + oz }, YMin = Y_PLOTS, Nom = "L298N" });
+            poses.Add(new Pose { Fichier = Loc(l298.GetPathName()), R = RDe((double[])l298.Transform2.ArrayData), Centre = new[] { X_L298N + ox, double.NaN, ZM + oz }, YMin = Y_PLOTS, Nom = "L298N" });
             // ESP32 seul (sans PCB), RETOURNE (broches en haut) sur les 4 plots du support, longueur en travers, USB vers -z
             var esp = C("esp32_dev_kit_v1_asm-1"); var Re = RDe((double[])esp.Transform2.ArrayData);
             double[] Rf = { 1, 0, 0, 0, -1, 0, 0, 0, -1 }, Ry = { 0, 0, 1, 0, 1, 0, -1, 0, 0 };
             Func<double[], double[], double[]> Mul = (A, B) => { var M = new double[9]; for (int i = 0; i < 3; i++) for (int k = 0; k < 3; k++) for (int m = 0; m < 3; m++) M[3 * i + k] += A[3 * i + m] * B[3 * m + k]; return M; };
-            poses.Add(new Pose { Fichier = esp.GetPathName(), R = Mul(Ry, Mul(Rf, Re)), Centre = new[] { X_ESP, double.NaN, ZM }, YMin = Y_PLOTS_ESP - 2.9, Nom = "ESP32 (retourne)" });
-            poses.Add(new Pose { Fichier = C("Bras 50cm-2").GetPathName(), Data = (double[])C("Bras 50cm-2").Transform2.ArrayData, Nom = "bras" });
+            poses.Add(new Pose { Fichier = Loc(esp.GetPathName()), R = Mul(Ry, Mul(Rf, Re)), Centre = new[] { X_ESP, double.NaN, ZM }, YMin = Y_PLOTS_ESP - 2.9, Nom = "ESP32 (retourne)" });
+            poses.Add(new Pose { Fichier = Loc(C("Bras 50cm-2").GetPathName()), Data = (double[])C("Bras 50cm-2").Transform2.ArrayData, Nom = "bras" });
             // vis du socle du bras : reprises d'Assemblage1v2 (meme socle, meme hauteur), a +-33 mm de l'axe du bras
             int nb = 0;
             foreach (var c in enf.Where(c => c.Name2.StartsWith("socket head cap screw_iso"))) {
                 var b = (double[])c.GetBox(false, false);
                 double cx = (b[0] + b[3]) * 500, cy = (b[1] + b[4]) * 500, cz = (b[2] + b[5]) * 500;
                 if (Math.Abs(Math.Abs(cx - XA) - 33) < 3 && Math.Abs(Math.Abs(cz - ZM) - 33) < 3 && cy > 515 && cy < 560) {
-                    poses.Add(new Pose { Fichier = c.GetPathName(), Config = c.ReferencedConfiguration, Data = (double[])c.Transform2.ArrayData, Nom = "vis du socle du bras" });
+                    poses.Add(new Pose { Fichier = Loc(c.GetPathName()), Config = c.ReferencedConfiguration, Data = (double[])c.Transform2.ArrayData, Nom = "vis du socle du bras" });
                     nb++;
                 }
             }
             j.Append("vis du socle du bras reprises : " + nb + "\n");
-            string mcc = C("mcc-1").GetPathName(), roue = C("roue arriere motrice-1").GetPathName(), bat = C("batterie 18x110-3").GetPathName();
+            string mcc = Loc(C("mcc-1").GetPathName()), roue = Loc(C("roue arriere motrice-1").GetPathName()), bat = Loc(C("batterie 18x110-3").GetPathName());
             sw.CloseDoc(refd.GetTitle());
+            sw.CloseAllDocuments(true);   // 05/12 : plus rien de VERSION NORMALE en memoire (memes noms de fichiers que dans KART)
             poses.Add(new Pose { Fichier = mcc, R = new double[] { 0, 0, 1, 1, 0, 0, 0, 1, 0 }, Centre = new[] { XE - 10.92 + 65.65 / 2, YE, ZM + W_MOT }, Nom = "moteur gauche" });
             poses.Add(new Pose { Fichier = mcc, R = new double[] { 0, 0, 1, -1, 0, 0, 0, -1, 0 }, Centre = new[] { XE - 10.92 + 65.65 / 2, YE, ZM - W_MOT }, Nom = "moteur droit" });
             poses.Add(new Pose { Fichier = roue, R = new double[] { 1, 0, 0, 0, -1, 0, 0, 0, -1 }, Centre = new[] { XE, YE, ZM + W_ROUE }, Nom = "roue gauche" });

@@ -1,0 +1,14 @@
+ANNEXES (05/12/2026) - D'OU VIENNENT LES REGLAGES, ET L'ANCIEN PROGRAMME
+=========================================================================
+Rien ici n'est a televerser ni a imprimer. Programmes : ../00_CODE VERSION FINALE (ESP32).
+
+simulation_suivi_de_ligne/     simulateurs Python du suivi de ligne (robot a roue directrice et kart) : nombre et position des
+                               capteurs, PID, vitesse, hauteur des capteurs, forme du nez, lissage adaptatif.
+                               A lire d'abord : "SYNTHESE kart vs actuel (28-11).txt". Chaque etude_*.py ecrit son etude_*.log.
+                               Lancer avec python3 (numpy) : python3 etude_xxx.py (certaines durent plusieurs minutes).
+simulation_vibrations_bras/    modele dynamique du kart + bras pendant une mission (sim_vibrations.py, .log, vibrations_mission.png) :
+                               a donne OMEGA_LISSAGE 8 (30 % de vibrations en moins). Masses NON pesees.
+bras_robot_QUI_MARCHE_26-11/   programme du 26/11 (commit 4839dab), ANCIEN CABLAGE : 3 capteurs en ligne 27 / 15 / 34. C'est
+                               le premier qui a suivi la ligne sur le vrai robot. Garde pour memoire, ne pas televerser sur le
+                               cablage actuel (4 capteurs 36 / 39 / 34 / 35).
+Simulation de la prise de balle par la pince : 04_Simulation_Gazebo/bras_50cm/sim_prise.py (resultats sim_prise_1.log et sim_prise_2.log, images .png).

@@ -1,7 +1,7 @@
 RESEAU DE NEURONES DU BRAS - lequel utiliser ?
 ==============================================
 1_RESEAU_FINAL (a utiliser)/reseau_final.pt : LE SEUL RESEAU (depuis le 30/10/2026).
-    C'est lui qui est dans l'ESP32 (00_PROGRAMME_ESP32 (a televerser)/bras_robot/reseau.h) et dans les demos Gazebo.
+    C'est lui qui est dans l'ESP32 (00_CODE VERSION FINALE (ESP32)/bras_robot/reseau.h) et dans les demos Gazebo.
     = "reseau du parcours, affine" : sait prendre les balles sur les cotes ET devant le robot.
     Tests Gazebo : scene d'origine 18/20 sequences (54/60 balles) ; reglette devant 17/20 (36/40).
     Dans Ubuntu : ~/ros2_ws/src/mon_bras_robot/ia_50cm/modeles/politique_finale.pt (meme fichier).

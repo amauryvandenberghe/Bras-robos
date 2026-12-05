@@ -1,0 +1,41 @@
+CODE VERSION FINALE (05/12/2026) - LES PROGRAMMES DE L'ESP32
+============================================================
+On ouvre et on televerse DIRECTEMENT depuis ce dossier (il n'y a pas de copie ailleurs).
+
+bras_robot/    robot "VERSION NORMALE" (celui qui existe) : roue avant directrice (servo, broche 17), 1 moteur (L298N 25/33/32),
+               4 capteurs en V (36 / 39 / 34 / 35), bras 5 axes, Bluetooth. Ouvrir bras_robot.ino : en tete, le mode d'emploi
+               complet (cablage, commandes) puis TOUS les reglages, expliques un par un.
+kart_robot/    robot "KART" (a imprimer) : 2 moteurs (direction par difference de vitesse), 5 capteurs en V au bout du nez,
+               meme bras, meme application. CABLAGE DIFFERENT : voir kart_robot/LISEZMOI.txt. Jamais essaye (kart pas monte).
+
+TELEVERSER (Arduino IDE)
+  1. Brancher l'ESP32 en USB. Ouvrir bras_robot/bras_robot.ino (ou kart_robot/kart_robot.ino).
+  2. Outils > Carte : "ESP32 Dev Module" ; Outils > Partition Scheme : "Huge APP (3MB No OTA)" (OBLIGATOIRE : le reseau du
+     bras pese 1,1 Mo, sinon "text section exceeds available space") ; Port : COM4. Bibliotheque necessaire : ESP32Servo.
+  3. Televerser (fleche). Les reglages memorises dans l'ESP32 depuis l'application (bouton Memoriser = {W}) sont GARDES ;
+     {Z} (ou Z au moniteur serie) revient aux valeurs ecrites en tete du programme.
+
+CE QUE CONTIENT LA VERSION FINALE (les deux programmes, sauf mention)
+  - Suivi de ligne : position de la ligne = barycentre des capteurs, direction par PID, vitesse qui baisse en virage,
+    etalonnage automatique au depart (N), arret si la ligne est perdue 1,5 s.
+  - bras_robot : LISSAGE ADAPTATIF de la direction (04/12) : doux en ligne droite, vif en entree de virage. En simulation,
+    2 fois moins d'ecart a la ligne et 2 fois moins de pertes de ligne avec les reglages des essais du 03/12.
+  - kart_robot : direction differentielle (gauche = v + dv/2, droite = v - dv/2), reglages de la simulation du 04/12.
+  - Bras : mission par le reseau de neurones (bouton 1), Home (H), mouvements lisses (OMEGA_LISSAGE 8 dans servo.cpp :
+    30 % de vibrations en moins en simulation), tous les servos bornes a 10-170 degres.
+  - Pince : OUVERTURE_PINCE dans servo.cpp. Laisser 1 avec les anciennes machoires. Avec les NOUVELLES machoires "coquille
+    relevee" (STL du 04/12), une fois montees et verifiees A LA MAIN (servo debranche, ~30 degres d'ouverture par machoire
+    sans rien toucher) : mettre 2 -> pince ouverte a 143 degres au lieu de 110, 94 % de balles prises en simulation.
+  - Application Bluetooth MAVE (07_APP_BLUETOOTH) : conduite, boutons N / H / 1 / S, panneau Reglages (memes cases pour les
+    deux robots). Que changer selon ce que fait le robot : 07_APP_BLUETOOTH/GUIDE_REGLAGES.md.
+
+PREMIERS ESSAIS (moniteur serie 115 200 bauds, une chose a la fois)
+  1. L : valeurs des capteurs (passer la ligne sous chacun : la valeur doit monter sur le noir).
+  2. bras_robot : M = test de la direction moteur coupe (la roue doit suivre une bande noire ; sinon SIGNE_BRAQUAGE = -1).
+     kart_robot : A = test des moteurs (kart sur cale), puis M (voir kart_robot/LISEZMOI.txt).
+  3. Robot pose sur la ligne : N (ou bouton N de l'appli). S = stop. Ajuster en direct dans l'appli, puis Memoriser.
+  4. Bras : H (Home). Le bouton 1 (mission) seulement une fois le coude verifie (il ne bougeait plus le 14/11).
+
+ETAT (05/12) : les deux programmes COMPILENT. Sur le robot (COM4) tourne encore le programme du 03/12 : la version finale
+(lissage adaptatif, OMEGA_LISSAGE 8, OUVERTURE_PINCE) n'a PAS encore ete televersee ni essayee.
+Simulations qui ont donne les reglages et ancien programme du 26/11 : ../08_Annexes (simulations, ancien programme).

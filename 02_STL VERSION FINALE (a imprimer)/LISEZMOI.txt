@@ -1,0 +1,13 @@
+STL VERSION FINALE (05/12/2026) - LES PIECES A IMPRIMER
+======================================================
+KART/                               ROBOT RETENU. Tout le kart + le bras : 23 STL + le DXF de la platine en bois (decoupe laser).
+                                    Les STL "kart - ..." sont deja orientes pour l'impression. Lire KART/LISEZMOI.txt (quantites,
+                                    supports, reglages Prusa CORE One, vis a acheter : 34 vis M3 + 38 ecrous + 2 rondelles).
+VERSION NORMALE (roue directrice)/  le robot deja construit (roue directrice) + le bras, pour reimprimer une piece.
+
+Communs aux deux : les pieces du BRAS sont identiques (memes fichiers ; dans KART ils commencent par "bras - ").
+A IMPRIMER EN PRIORITE (les deux robots) : machoire_a et machoire_b "coquille relevee" (04/12), supports organiques.
+  Apres montage et verification a la main : OUVERTURE_PINCE = 2 dans servo.cpp (00_CODE VERSION FINALE (ESP32)).
+05/12 : support ESP32 du kart sans trous de vis (la carte n'en a pas) : carte posee sur 4 plots, a tenir par adhesif double
+  face, collier ou colle chaude.
+Modeles SolidWorks correspondants : ../01_SolidWorks VERSION FINALE (un dossier par robot).

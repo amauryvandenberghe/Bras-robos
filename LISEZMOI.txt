@@ -1,33 +1,36 @@
-BRAS ROBOTISE 50 cm + ROBOT SUIVEUR DE LIGNE - PLAN DU DOSSIER (range le 29/11/2026)
-=====================================================================================
-Tout le projet est dans CE dossier (plus de copie a cote sur le Bureau). Chaque sous-dossier a son LISEZMOI.
-Les anciennes versions ont ete supprimees le 29/11 : elles restent recuperables dans l'historique git (GitHub Bras-robos).
+BRAS ROBOTISE 50 cm + ROBOT SUIVEUR DE LIGNE (challenge TIPe ICAM 2026-2027) - VERSION FINALE DU 05/12/2026
+============================================================================================================
+Tout le projet est dans CE dossier. Il existe deux robots, qui portent le MEME bras :
+  - KART                 : le robot retenu le 29/11 (2 moteurs a l'arriere, 5 capteurs en V devant, roulette a bille). A imprimer.
+  - VERSION NORMALE      : le robot actuel, deja construit (roue avant directrice + servo, 1 moteur, 4 capteurs en V).
+Chaque sous-dossier a son LISEZMOI. Les anciennes versions ne sont plus sur le disque : elles restent dans l'historique git
+(depot GitHub "Bras-robos").
 
-00_PROGRAMME_ESP32 (a televerser)       CE QUI VA SUR LE ROBOT
-    bras_robot/                          LE programme a televerser (bras_robot.ino : reglages du suivi de ligne en tete)
-    bras_robot_QUI_MARCHE_26-11/         la version qui a marche sur la piste le 26/11 (secours, gardee telle quelle)
-    (application Bluetooth : voir 07_APP_BLUETOOTH)
-    simulation_suivi_de_ligne/           simulateur et etudes qui ont donne les reglages
+A LIRE EN PREMIER : Recapitulatif_bras_robotise.pdf, chapitre 0 "Etat final du projet" (tout le projet sur quelques pages :
+ce qui est fait, ce qui est verifie, ce qui reste a faire, comment continuer).
 
-01_SolidWorks
-    KART (version a utiliser)/           robot kart : ouvrir "Robot kart compact.SLDASM"
-    VERSION NORMALE (roue directrice)/   robot actuel : ouvrir "Assemblage1v2.SLDASM" (bras seul : "Bras 50cm.SLDASM")
+00_CODE VERSION FINALE (ESP32)              LES PROGRAMMES A TELEVERSER DANS L'ESP32 (Arduino IDE)
+    bras_robot/                              robot VERSION NORMALE (roue directrice)
+    kart_robot/                              robot KART (jamais essaye : le kart n'est pas encore monte)
 
-02_Impression_3D
-    KART (a imprimer)/                   22 STL du kart + bras, deja orientes (lire son LISEZMOI)
-    VERSION NORMALE (roue directrice)/   STL du robot actuel
+01_SolidWorks VERSION FINALE                LES MODELES SOLIDWORKS
+    KART/                                    ouvrir "Robot kart compact.SLDASM" (bras seul : "Bras 50cm.SLDASM")
+    VERSION NORMALE (roue directrice)/       ouvrir "Assemblage1v2.SLDASM" (bras seul : "Bras 50cm.SLDASM")
+    Chaque dossier est autonome : toutes les pieces de ses assemblages sont dedans.
 
-03_Reseau_de_neurones
-    modele/1_RESEAU_FINAL (a utiliser)/  le reseau du bras (le seul)
-    code_python/                         entrainement, tests Gazebo (copie ; le code de reference est dans Ubuntu ~/ros2_ws)
-    export_esp32/                        conversion du reseau en C pour l'ESP32 (reseau.h)
+02_STL VERSION FINALE (a imprimer)          LES FICHIERS A IMPRIMER (et le DXF de la platine en bois du kart)
+    KART/                                    kart + bras, STL deja orientes pour l'impression (lire son LISEZMOI)
+    VERSION NORMALE (roue directrice)/       robot a roue directrice + bras
 
-04_Simulation_Gazebo                    modele du bras pour Gazebo, scene, parcours
-    bras_50cm/                           scripts de CAO (robot/ = CadQuery, solidworks/ = scripts SolidWorks)
+03_Reseau_de_neurones                       le reseau de neurones du bras (modele/1_RESEAU_FINAL), entrainement, export vers l'ESP32
+04_Simulation_Gazebo                        modele du bras pour Gazebo, scripts de CAO (bras_50cm : CadQuery, scripts SolidWorks),
+                                            simulation de la prise de balle (sim_prise.py)
+05_Documentation                            images et source du PDF recapitulatif
+06_PCB                                      carte electronique (pcb_mave.py, fichiers de fabrication JLCPCB)
+07_APP_BLUETOOTH                            L'APPLICATION DU TELEPHONE : MAVE.apk (a installer), projet App Inventor (.aia),
+                                            GUIDE_REGLAGES.md (que changer selon ce que fait le robot)
+08_Annexes (simulations, ancien programme)  simulations du suivi de ligne et des vibrations (d'ou viennent les reglages),
+                                            programme du 26/11 (3 capteurs, l'ancien cablage) garde pour memoire
 
-05_Documentation                        images et source du PDF (le PDF se regenere avec finaliser_document.py)
-06_PCB                                  carte electronique (pcb_mave.py, fichiers de fabrication JLCPCB dans fabrication/)
-07_APP_BLUETOOTH                        L APPLICATION DU TELEPHONE : MAVE.apk (a installer) + MAVE3.aia (projet App Inventor)
-
-Recapitulatif_bras_robotise.pdf         le document recapitulatif
-CLAUDE.md, HISTORIQUE.md                memoire du projet pour Claude - ne pas supprimer
+Recapitulatif_bras_robotise.pdf             le document recapitulatif (chapitre 0 = etat final au 05/12/2026)
+CLAUDE.md, HISTORIQUE.md                    memoire detaillee du projet (toutes les decisions, essais, mesures, pieges) - ne pas supprimer

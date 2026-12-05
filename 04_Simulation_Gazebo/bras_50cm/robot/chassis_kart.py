@@ -86,9 +86,10 @@ ELEMENTS = [(X_C - R2, B2), (X_C - R1, B1), (X_C, 0.0), (X_C - R1, -B1), (X_C - 
 NEZ_VIS = ((X_ROUL + 5.0, 0.0), (X_AR_PLAQUE - EP_MUR - 3.5, 13.0), (X_AR_PLAQUE - EP_MUR - 3.5, -13.0))
 X_SEMELLE_NEZ = X_ROUL - 8.0                  # semelle du nez sous la platine : de la roulette au mur
 # ---------------------------------------------------------------- ESP32 DevKit V1 30 broches (sans PCB), RETOURNE : broches en haut
-# carte 51,8 x 28,2 (mesures publiees, a verifier), 4 trous ~2,8 dans les coins : 43,9 x 23,4 (a verifier) -> vis M2 x 8
+# carte 51,8 x 28,2 (mesures publiees, a verifier). 05/12 : la carte de l'utilisateur N'A PAS DE TROUS -> plus de vis M2 :
+# elle est simplement posee sur les 4 plots (pas d'attache prevue pour l'instant : adhesif double face, collier ou colle chaude).
 X_ESP = XE + 76.0                            # juste devant le plateau de la tour (qui deborde jusqu'a l'essieu + 58)
-ESP_TROUS = (11.7, 21.95)                    # demi-entraxes (x, z)
+ESP_TROUS = (11.7, 21.95)                    # demi-entraxes (x, z) des 4 plots d'appui (pres des coins de la carte)
 H_SUP, H_PLOT_ESP = 2.5, 5.0                 # semelle du support, plots (les composants de la carte pendent entre les plots)
 DX_VIS_ESP, W_VIS_ESP = -12.0, 30.0          # 2 vis M3 du support (04/12 : a l'ARRIERE du support, -12 ; +12 tombait sur le support de batteries avant)
 # ---------------------------------------------------------------- contour de la platine (x depuis l'essieu, demi-largeur)
@@ -355,7 +356,7 @@ def entretoises_l298n():
 
 
 def support_esp32():
-    """Semelle + 4 plots (trous de 1,8 pour vis M2 x 8 autotaraudeuses) ; l'ESP32 est pose retourne sur les plots."""
+    """Semelle + 4 plots PLEINS (05/12 : plus de trous de vis M2, la carte n'a pas de trous) ; l'ESP32 est pose retourne sur les plots."""
     y0 = YP1
     s = boite(X_ESP - 16.0, X_ESP + 16.0, y0, y0 + H_SUP, ZM - 33.5, ZM + 33.5).edges('|Y').fillet(4.0)
     s = s.cut(boite(X_ESP - 8.0, X_ESP + 8.0, y0 - 1, y0 + H_SUP + 1, ZM - 15.0, ZM + 15.0).edges('|Y').fillet(3.0))   # allegement
@@ -363,7 +364,6 @@ def support_esp32():
         for sz in (-1, 1):
             x, z = X_ESP + sx * ESP_TROUS[0], ZM + sz * ESP_TROUS[1]
             s = s.union(cyl_y(x, z, y0 + H_SUP - 0.1, y0 + H_SUP + H_PLOT_ESP, 2.5))
-            s = s.cut(cyl_y(x, z, y0 + 1.0, y0 + H_SUP + H_PLOT_ESP + 1, 0.9))
     for sg in (-1, 1):
         s = s.cut(cyl_y(X_ESP + DX_VIS_ESP, wz(sg, W_VIS_ESP), y0 - 1, y0 + H_SUP + 1, M3 / 2))
     for x, w, r in trous_platine():                                         # degagement des tetes de vis du support de batteries avant
@@ -476,9 +476,7 @@ def visserie():
         vis(8, p[0], Y_PL[1] + 1.6, p[1], 'capteur'); ecr(p[0], Y_PL[0] + 0.05, p[1], 'capteur')     # ecrou dans la plaque
     for sg in (-1, 1):                           # support de l'ESP32 : M3 x 12, ecrou sous la platine (bois)
         vis(12, X_ESP + DX_VIS_ESP, YP1 + H_SUP, wz(sg, W_VIS_ESP), 'ESP32'); ecr(X_ESP + DX_VIS_ESP, YP0 - 2.4, wz(sg, W_VIS_ESP), 'ESP32')
-    for sx in (-1, 1):                           # ESP32 : 4 vis M2 x 8 dans les plots (carte 1,6 mm)
-        for sz in (-1, 1):
-            v.append(('kart vis M2x8', R_BAS, (X_ESP + sx * ESP_TROUS[0], YP1 + H_SUP + H_PLOT_ESP + 1.6, ZM + sz * ESP_TROUS[1]), 'ESP32'))
+    # (05/12 : plus de vis M2 x 8 pour l'ESP32 : la carte n'a pas de trous, elle est posee sur les plots)
     for sg in (-1, 1):
         vis(10, X_ROUL, Y_ROUL - R_PLAT_EP, wz(sg, R_ENTRAXE / 2), 'roulette', R_HAUT)
         ecr(X_ROUL, Y_ROUL + 4.7, wz(sg, R_ENTRAXE / 2), 'roulette')

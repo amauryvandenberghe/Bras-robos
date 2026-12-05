@@ -1,0 +1,79 @@
+ROBOT KART : PIECES A IMPRIMER - VERSION FINALE (05/12/2026) = VERSION 4 (197,9 x 170 mm, dans les 200 mm du reglement)
+=====================================================================================================================
+05/12 : support ESP32 SANS TROUS DE VIS (la carte ESP32 n'a pas de trous) : elle est simplement posee sur les 4 plots du
+  support. Pas d'attache prevue pour l'instant : un morceau d'adhesif double face mousse, un collier rilsan autour du support,
+  ou un point de colle chaude suffisent. Plus de vis M2 dans la liste. Tous les autres fichiers sont ceux du 04/12.
+
+04/12 : VERSION 4 (tous les fichiers "kart - ..." et le DXF ont ete REGENERES : ne pas imprimer d'anciens fichiers v3)
+- Le reglement limite la base roulante a 200 x 200 mm : la v3 faisait 213,9 mm de long. La v4 fait 197,9 x 170 mm.
+  Roues tout a l'arriere (rien ne depasse derriere elles), capteurs a 160,6 mm devant l'essieu (166,6 en v3).
+- Voie elargie de 20 mm (roues a +-85 au lieu de +-75) : meilleur equilibre avec le bras.
+- Nez renforce (mur arriere 6 mm au lieu de 5, joues 4 mm au lieu de 3) ; PLA du chassis ~111 cm3.
+- Tour : plateau +-40 (48 avant), pattes arriere rentrees ; degagement pour les tetes de vis du support de batteries arriere.
+- Support ESP32 : ses 2 vis M3 (qui le fixent a la platine) passent a l'ARRIERE du support (elles tombaient sur le support de batteries avant).
+- Programme du kart : 00_CODE VERSION FINALE (ESP32)/kart_robot/ (cablage DIFFERENT, voir son LISEZMOI).
+- 04/12 soir : Machoires de la pince = NOUVELLES machoires "COQUILLE RELEVEE" ("bras - machoire_a/b.stl", 6,6 cm3 chacune ;
+  bout a 12,3 mm du sol au lieu de 6,3). Simulation de la prise (04_Simulation_Gazebo/bras_50cm/sim_prise_2.log) : 94 % des
+  balles prises jusqu'a 10 mm d'ecart, au lieu de 14 % avec la pince compacte du matin (elle poussait la balle et la reglette).
+  A imprimer avec supports organiques (la coquille est en surplomb), PLA ou PETG.
+  APRES MONTAGE : dans servo.cpp (bras_robot ET kart_robot), mettre OUVERTURE_PINCE a 2 (pince ouverte a 143 deg au lieu de
+  110), apres avoir verifie A LA MAIN, servo debranche, que les machoires s'ouvrent d'environ 30 deg chacune sans rien toucher.
+  Les paires precedentes (berceau, entonnoir compact) sont retirees du dossier (historique git) : elles prennent nettement moins
+  bien la balle en simulation (14 a 21 %).
+Tout ce qu'il faut imprimer est dans ce dossier. Ouvrir tout d'un coup dans PrusaSlicer.
+Les STL du chassis ("kart - ...") sont DEJA ORIENTES pour l'impression (bonne face sur le plateau) : ne pas les retourner.
+Les STL du bras ("bras - ...") sont ceux d'avant (bras inchange) : comme avant, les coucher a plat dans le slicer.
+L'ancien robot (roue directrice) est dans "../VERSION NORMALE (roue directrice)".
+Modele SolidWorks : 01_SolidWorks VERSION FINALE/KART/Robot kart compact.SLDASM (montage, vis, equilibre : LISEZMOI de ce dossier).
+
+01/12 SOIR : LA PLATINE EST EN BOIS (decoupe laser), PLUS IMPRIMEE
+  Fichier de decoupe : "kart - platine BOIS (decoupe laser, 5 mm).dxf" (175,2 x 104 mm, contreplaque 5 mm ; contour, trous de
+  3,4 mm, 3 trous de fils, 31 alveoles hexagonales ; origine = milieu de l'essieu, x vers l'avant). Epaisseur 5 mm CONFIRMEE.
+  (Si un jour le bois change : EP dans chassis_kart.py, les vis et les pieces en dependent.)
+  Tout ce qui tenait SOUDE a la platine est maintenant une piece imprimee VISSEE : "kart - 2 supports moteurs" (flasque + semelle,
+  3 vis M3 x 10 chacun, ecrous loges dans la semelle). Les ecrous qui etaient captifs dans la platine (tour, L298N, ESP32) sont
+  simplement poses sous la planche.
+
+CE QUI A CHANGE LE 29/11 (vos demandes)
+- batteries tenues par 2 petits supports en M au lieu du grand berceau ;
+- capteurs en V et TOUT DEVANT (la roulette est passee derriere eux) ;
+- platine plus etroite (104 mm au lieu de 118) et ajouree ;
+- robot ALLONGE de 25 mm (nez et roulette plus en avant) pour l'equilibre : longueur 210 mm ;
+- 01/12 : capteurs releves a 10 mm du sol (8 avant) ; vraie roulette (CY-15A) dans le nez ;
+- pieces PLUS SOLIDES : platine 5 mm (4), murs de la tour 3,5 mm (3), nez des capteurs : plaque 6 mm (4) avec nervures dessous,
+  mur arriere 5 mm et joues laterales (un caisson), ecrous des capteurs loges dans la plaque ; supports en M 3 mm.
+Plastique du chassis : ~115 cm3 (la platine est en bois : 72 cm3, ~47 g).
+
+QUANTITES : 1 de chaque, SAUF "kart - roue motrice x2" (2 roues). Les fichiers des supports en M et des supports moteurs
+contiennent chacun les 2 pieces.
+
+CHASSIS DU KART
+  kart - platine BOIS (decoupe laser, 5 mm).dxf             A DECOUPER (pas a imprimer)
+  kart - 2 supports moteurs (semelle sur le plateau)        2 pieces, 17 cm3      supports seulement sous les bossages si le slicer
+                                                            le demande ; 5 perimetres (ils portent le robot)
+  kart - tour du bras (plateau sur le plateau)              98 x 98 x 34, 49 cm3  supports sous les 4 pattes (petits debords)
+  kart - nez 5 capteurs en V et roulette (a l envers)       64 x 123, 33 cm3      supports sous la plaque des capteurs (OBLIGATOIRES)
+  kart - 2 supports de batteries en M (debout)              2 pieces de 11 mm de haut, 10 cm3, SANS support
+  kart - support ESP32                                       67 x 32, 4 cm3        sans support (4 plots pleins, carte posee)
+  kart - 4 entretoises L298N (2,5 mm)                       4 petites rondelles  sans support
+  kart - roue motrice x2                                    2 roues (les memes que sur le robot actuel : reprendre les votres si deja imprimees)
+
+BRAS (inchange : reimprimer seulement ce qui ne l'est pas encore ; voir le LISEZMOI de la version normale pour le detail)
+  bras - socle, plateau, bras, palier_coude, axe_epaule, patin_a/b/c, bride_coude, avant_bras, bride_poignet,
+         corps_pince, flasque_pince, machoire_a, machoire_b, pignon_pince
+  04/12 soir : machoire_a et machoire_b = machoires "coquille relevee" (6,6 cm3 chacune, voir en haut) : a imprimer avec
+         supports organiques (la coquille est en surplomb). Le reste de la pince ne change pas.
+
+REGLAGES CONSEILLES (Prusa CORE One)
+  Toutes les pieces : PLA, 4 perimetres, 20 % de gyroide, couche 0,2 mm. Supports moteurs et tour : 5 perimetres.
+  NEZ DES CAPTEURS (la piece qui prend les chocs) : en PETG si possible (le PLA casse net, le PETG plie), 6 perimetres,
+  40 % de remplissage. Meme conseil pour la piece des capteurs du robot actuel si elle recasse.
+  Trous M3 a 3,4 mm et logements d'ecrous a 6,4 mm sur plats : si les ecrous rentrent trop durement, les enfoncer au fer a souder.
+
+PIECES DU COMMERCE (pas a imprimer)
+  2 moteurs jaunes MCC (ceux du robot), 1 roulette a bille type CY-15A (trous de 5 a 36,5 mm ; hauteur MESUREE 19,35 mm du sol
+  au dessus de sa platine), ESP32, L298N, abaisseur, 2 batteries (diametre 20,8 mm au plus), 5 capteurs TCRT5000.
+  Visserie : 34 vis M3 (4 x M3x30 a travers les moteurs, 10 x M3x12, 15 x M3x10, 5 x M3x8) + 38 ecrous M3 + 2 rondelles M3 (roulette).
+  Le challenge fournit surtout du M3 x 8 et x 10 : il ne faut demander que les 4 M3 x 30 et les 10 M3 x 12.
+
+01/12 : hauteur de la roulette mesuree (19,35 mm) et nez regenere : TOUTES les pieces peuvent partir.
