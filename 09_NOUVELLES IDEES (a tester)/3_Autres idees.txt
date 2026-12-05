@@ -43,3 +43,41 @@ Classees de la plus utile a la moins utile. Rien n'est essaye sur le vrai robot.
    Un SG90 a presque la meme taille et le meme palonnier broche (4,4 g de moins, mais pignons plastique). La pince compacte
    est dessinee sur le modele du MG90S : avant d'en mettre un, comparer au pied a coulisse la hauteur des pattes et la position
    de l'axe (NON verifie), puis refaire le calage (CENTRE_DEG[4]).
+
+6. SI LA PRISE RATE SUR LE VRAI ROBOT (06/12/2026) : ce qui la rend sure, du plus utile au moins utile
+   ERREURS (estimations, balle a ~25 cm de l'axe du bras) :
+   - angle du robot a l'arret : 2 deg -> 9 mm sur la balle, 0,5 deg -> 2 mm. C'EST LE PLUS GROS RISQUE.
+   - arret le long de la ligne : +-2 mm en arrivant lentement sur le bord d'un repere, jusqu'a ~1 cm en arrivant vite.
+   - ecart a la ligne +-2 a 3 mm ; servos avec positions apprises +-2 mm (+-1 a 2 mm en hauteur).
+   - la pince compacte pardonne +-8 a 10 mm a plat, mais seulement +-3 mm en HAUTEUR (0 % a 4 mm trop haut, 31 % a 4 mm
+     trop bas : sim_prise_compacte.log).
+   - simulations du 30/10 (reseau) : arret soigne (+-2 mm, +-0,5 deg) 83 a 92 % ; sans correction de l'angle 50 a 57 %.
+   - 3 balles d'affilee : 85 % par balle -> 61 % ; avec un nouvel essai decale si rate (~98 % par balle) -> ~94 %.
+   a. ARRET SOIGNE (0 unite) : 2 bandes de scotch (reperes autorises par la FAQ, poses au gabarit en moins de 30 s) : la 1re
+      = ralentir, la 2e = s'arreter sur son bord. Les 10 derniers cm lents et en ligne droite si possible (l'angle du robot
+      se stabilise). Placer l'arret pour que la balle soit le plus pres possible de l'axe du bras : l'erreur d'angle est
+      multipliee par la distance.
+   b. POSITIONS APPRISES (dossier 2) : suppriment les erreurs fixes (calage des servos, flexion). Descente finale lente,
+      toujours dans le meme sens (jeu des engrenages), pause de 0,3 s avant de fermer.
+   c. PALPAGE AU BOUT DU BRAS (1 capteur infrarouge comme ceux de la ligne, sous la pince : 2 unites) : avant de prendre, le
+      lacet balaie +-6 deg au-dessus de la balle (ou d'un bout de scotch pose au gabarit pres de la reglette) ; le milieu
+      des 2 bords donne la vraie direction de la balle et on corrige le lacet. ~1 s. Rattrape l'erreur de direction (angle
+      du robot ; arret le long de la ligne si la balle est sur le cote) sans calcul de cinematique ; l'erreur en distance
+      reste (+-2 a 3 mm, la pince la pardonne). A essayer sur le banc (contraste balle / reglette inconnu). Broche libre
+      de l'ESP32 a trouver.
+   d. VERIFIER ET RECOMMENCER : le meme capteur, ou un fil soude sur le potentiometre du MG90S de la pince (+ 2 resistances,
+      0 unite), dit si la balle est tenue. Sinon : rouvrir, remonter, decaler de 4 mm, reprendre (2 fois au plus). Voit
+      aussi une balle tombee pendant le transport.
+   e. PINCE PLUS TOLERANTE EN HAUTEUR : bouts de machoires souples (TPU) et viser 2 a 3 mm trop bas expres. A essayer
+      d'abord dans sim_prise_compacte.py, avant d'imprimer.
+   f. BALLES DE SECOURS : 10 balles sur les reglettes pour 3 a prendre : apprendre une 2e balle par arret (si le reglement
+      n'impose pas laquelle).
+   g. DERNIER FILET (reglement a verifier) : si on a le droit de commander le bras a distance, mode semi-automatique
+      (l'appli decale le bras par pas de 2 mm, puis "prendre").
+   VITESSE : positions apprises ~6 a 8 s par balle (estime) au lieu de 16 a 21 s avec le reseau. Lent seulement dans les
+   derniers cm. Palpage (~1 s) et verification (~0,2 s) coutent moins qu'une balle perdue ; un nouvel essai ~3 a 4 s,
+   seulement s'il le faut.
+   ORDRE CONSEILLE : coude -> pince compacte -> BANC D'ESSAI d'un apres-midi : copie de la reglette AUX VRAIES COTES (plan
+   cote toujours manquant), positions apprises, 10 prises par cas en decalant la reglette de 5 et 10 mm et en la calant
+   2 et 4 mm plus haut ou plus bas. On connait alors la vraie tolerance et on sait lesquelles de c, d, e sont
+   indispensables. Puis a et d (pas chers), puis c si les arrets ne suffisent pas.

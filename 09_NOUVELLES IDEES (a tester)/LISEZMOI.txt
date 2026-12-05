@@ -16,7 +16,8 @@ l'alimentation et de la charge, pas du programme (PWM materiel 16 bits + lissage
                          programme final + 3 changements : calage de la pince compacte, serrage doux (le servo de pince ne
                          force plus a fond sur la balle), positions apprises (on montre les gestes au bras, il les rejoue).
                          A televerser SEULEMENT avec la pince compacte montee. Lire son LISEZMOI.
-3_Autres idees.txt       le reste : alimentation des servos, servo du coude, gain de temps pendant la mission.
+3_Autres idees.txt       le reste : alimentation des servos, servo du coude, gain de temps pendant la mission, et SI LA
+                         PRISE RATE (section 6 : arret soigne, palpage, verification + nouvel essai, banc d'essai).
 
 Ordre conseille : 3_Autres idees (alimentation, gratuit) -> imprimer et monter la pince compacte -> programme du dossier 2
--> caler la pince -> apprendre les 3 sequences -> essai du bouton 1.
+-> caler la pince -> banc d'essai de la prise (3_Autres idees, section 6) -> apprendre les 3 sequences -> essai du bouton 1.
