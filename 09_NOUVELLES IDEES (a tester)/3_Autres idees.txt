@@ -1,0 +1,45 @@
+AUTRES IDEES POUR UN BRAS PLUS RAPIDE ET QUI NE TREMBLE PAS (05/12/2026)
+=======================================================================
+Classees de la plus utile a la moins utile. Rien n'est essaye sur le vrai robot.
+
+1. ALIMENTATION DES SERVOS (gratuit ou presque, a faire en premier)
+   Un servo qui tremble vient presque toujours de son alimentation ou d'une charge trop proche de son couple maximal, rarement
+   du programme : le signal est produit par le materiel de l'ESP32 (LEDC, 16 bits, 50 Hz, pas de 0,03 deg) et lisse.
+   - Abaisseur de tension des servos : au moins 5 A (2 MG996R qui demarrent ensemble tirent chacun 1 a 2,5 A), regle entre
+     5,0 et 6,0 V.
+   - Condensateur de 1000 a 2200 uF (10 V ou plus, attention au sens : bande = moins) entre + et - des servos, au plus pres
+     des servos. Il fournit les pics de courant que l'abaisseur ne suit pas.
+   - Masse commune : le - de l'abaisseur relie au GND de l'ESP32 (sinon le signal flotte et les servos tremblent).
+   - Fils d'alimentation courts et gros (0,5 mm2), pas par la platine d'essai.
+   TESTS SIMPLES (moniteur serie) :
+   - Un servo tremble SEULEMENT quand un autre bouge -> alimentation (chute de tension). Multimetre sur l'alimentation des
+     servos pendant un mouvement : sous 4,8 V, l'abaisseur ou les fils ne suivent pas.
+   - Un servo tremble seul, bras immobile -> il force (charge trop lourde ou butee) ou son fil de signal / sa masse est mauvais.
+     Le relacher (X), le soutenir a la main : s'il arrete de trembler, c'est la charge.
+   - Le servo de pince qui gresille balle tenue = il force a fond sur la balle : regle par le SERRAGE DOUX du dossier 2.
+
+2. SERVO DU COUDE : MG90S au lieu du SG90
+   Le coude tient 55 % de son couple de blocage avec l'ancienne pince (65 % avec une balle de 10 g) : c'est le point faible.
+   Un MG90S (pignons metal, plus de couple, meme taille, meme palonnier) se monte a la place sans rien changer : +1 unite au
+   budget (MG90 4, SG90 3). Avec la pince compacte le couple de la pince sur le coude baisse deja de 30 % (89 -> 62 N.mm).
+   Si le coude actuel ne bouge toujours pas (HISTORIQUE.md : essai sur la broche 16 a faire), c'est l'occasion de le changer.
+
+3. GAGNER DU TEMPS PENDANT LA MISSION
+   - Positions apprises (dossier 2) : le bras rejoue des gestes verifies a la main, sans calcul ni hesitation du reseau.
+     Il suffit d'une sequence par balle (3 balles, 3 receptacles, places fixes sur le plateau).
+   - Ne pas revenir en Home entre 2 balles si le robot ne roule pas entre les deux : finir une sequence au-dessus du receptacle
+     et commencer la suivante de la. (Le programme du dossier 2 revient en Home apres chaque sequence : c'est le plus sur pour
+     rouler ; a changer dans rejouer() seulement si le robot reste sur place.)
+   - Arrets precis du robot devant chaque balle : les positions apprises supposent que la balle est toujours au meme endroit
+     par rapport au robot. Plus l'arret est repetable (repere sur la ligne, vitesse lente a l'approche), plus la prise est sure.
+   - Vitesse : VITESSE_APPRISE (1,5 rad/s) en tete du bloc POSITIONS APPRISES de bras_robot.ino. Monter par pas de 0,5 en
+     regardant : si la balle tombe pendant le transport, redescendre.
+
+4. POIGNET : garde tel quel
+   Il marche (cale le 13/11), il porte la pince par une plaque qui ne change pas, et le changer obligerait a refaire la
+   cinematique et l'entrainement du reseau. La pince compacte garde exactement la meme plaque et le meme point de prise.
+
+5. SI LE MG90S DE LA PINCE MANQUE UN JOUR
+   Un SG90 a presque la meme taille et le meme palonnier broche (4,4 g de moins, mais pignons plastique). La pince compacte
+   est dessinee sur le modele du MG90S : avant d'en mettre un, comparer au pied a coulisse la hauteur des pattes et la position
+   de l'axe (NON verifie), puis refaire le calage (CENTRE_DEG[4]).

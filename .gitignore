@@ -5,3 +5,4 @@ graphify-out/
 *.tmp
 *.bak
 _envoi_github_temp.tgz
+__pycache__/

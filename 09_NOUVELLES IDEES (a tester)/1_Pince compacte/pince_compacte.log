@@ -1,0 +1,48 @@
+pince_compacte_corps {'volume_cm3': 9.63, 'masse_g': 9.5, 'centre_plan_mm': [5.6, -20.5, -5.7], 'valide': True, 'boite_plan_mm': [-21.0, 12.2, -68.0, 26.0, -22.0, 11.4]}
+pince_compacte_machoire_servo {'volume_cm3': 4.05, 'masse_g': 4.0, 'centre_plan_mm': [-13.7, 29.3, 1.1], 'valide': True, 'boite_plan_mm': [-25.4, -2.8, 3.0, 47.3, -21.7, 11.2]}
+pince_compacte_machoire_libre {'volume_cm3': 4.28, 'masse_g': 4.2, 'centre_plan_mm': [6.1, 29.2, 1.5], 'valide': True, 'boite_plan_mm': [-4.7, 17.8, 3.1, 47.3, -21.7, 11.2]}
+collisions (mm3) {'ouverture': -0.13, 'm1_corps': 0.0, 'm2_corps': 0.0, 'm1_servo': 0.0, 'm2_servo': 0.0, 'm1_m2': 225.22, 'm1_vis': 0.0, 'm2_vis': 0.0, 'palonnier_corps': 0.0}
+collisions (mm3) {'ouverture': -0.039, 'm1_corps': 0.0, 'm2_corps': 0.0, 'm1_servo': 0.0, 'm2_servo': 0.0, 'm1_m2': 7.86, 'm1_vis': 0.0, 'm2_vis': 0.0, 'palonnier_corps': 0.0}
+collisions (mm3) {'ouverture': 0.0, 'm1_corps': 0.0, 'm2_corps': 0.0, 'm1_servo': 0.0, 'm2_servo': 0.0, 'm1_m2': 0.0, 'm1_vis': 0.0, 'm2_vis': 0.0, 'palonnier_corps': 0.0}
+collisions (mm3) {'ouverture': 0.25, 'm1_corps': 0.0, 'm2_corps': 0.0, 'm1_servo': 0.0, 'm2_servo': 0.0, 'm1_m2': 0.0, 'm1_vis': 0.0, 'm2_vis': 0.0, 'palonnier_corps': 0.0}
+collisions (mm3) {'ouverture': 0.5, 'm1_corps': 0.0, 'm2_corps': 0.0, 'm1_servo': 0.0, 'm2_servo': 0.0, 'm1_m2': 0.0, 'm1_vis': 0.0, 'm2_vis': 0.0, 'palonnier_corps': 0.0}
+collisions (mm3) {'ouverture': 0.75, 'm1_corps': 0.0, 'm2_corps': 0.0, 'm1_servo': 0.0, 'm2_servo': 0.0, 'm1_m2': 0.0, 'm1_vis': 0.0, 'm2_vis': 0.0, 'palonnier_corps': 0.0}
+collisions (mm3) {'ouverture': 1.0, 'm1_corps': 0.0, 'm2_corps': 0.0, 'm1_servo': 0.0, 'm2_servo': 0.0, 'm1_m2': 0.0, 'm1_vis': 0.0, 'm2_vis': 0.0, 'palonnier_corps': 0.0}
+{
+ "ancienne": {
+  "masse_g": 54.3,
+  "cdg_plan": [
+   -1.6,
+   -9.9,
+   -13.8
+  ],
+  "boite_plan": [
+   -31.0,
+   30.9,
+   -68.0,
+   47.3,
+   -36.5,
+   9.3
+  ],
+  "couple_coude_max_Nmm": 89.2,
+  "levier_mm": 167.5
+ },
+ "compacte": {
+  "masse_g": 34.5,
+  "cdg_plan": [
+   -6.0,
+   5.7,
+   -6.4
+  ],
+  "boite_plan": [
+   -25.4,
+   17.8,
+   -68.0,
+   47.3,
+   -24.1,
+   11.4
+  ],
+  "couple_coude_max_Nmm": 62.1,
+  "levier_mm": 183.5
+ }
+}

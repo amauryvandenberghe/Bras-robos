@@ -1,0 +1,13 @@
+Pinces : VERSION FINALE (coquilles 31 mm, pivots a 45 mm) 13.2 cm3 (les 2 machoires) ; COMPACTE (coquilles 25 mm, pivots a 25 mm) 7.9 cm3 (les 2 machoires) ; COMPACTE, coquilles 31 mm 8.4 cm3 (les 2 machoires)
+  VERSION FINALE (coquilles 31 mm, pivots a 45 mm) bout : 12.3 mm du sol fermee, au plus bas 11.0 en s'ouvrant jusqu'a 1 rad ; largeur fermee 61.9 x 31.0 mm
+  COMPACTE (coquilles 25 mm, pivots a 25 mm)       bout : 12.3 mm du sol fermee, au plus bas 12.2 en s'ouvrant jusqu'a 1 rad ; largeur fermee 43.2 x 29.9 mm
+  COMPACTE, coquilles 31 mm                        bout : 12.3 mm du sol fermee, au plus bas 12.2 en s'ouvrant jusqu'a 1 rad ; largeur fermee 43.2 x 32.9 mm
+1400 essais...
+
+Reussite selon l erreur de hauteur h de la pince (h < 0 : trop BASSE ; ecarts -10 a +10 mm en travers et le long) :
+  VERSION FINALE (coquilles 31 mm, pivots a 45 mm) ouverture 0.50 rad | h-8:  9% h-6: 20% h-4: 60% h-2: 89% h+0: 94% h+2: 86% h+4:  0% | moyenne  51 % | reglette tournee 15 deg (h 0)  94 % | touche reglette   5 %, sol   0 %, se pose sur la balle   7 %, coince  22 %
+  COMPACTE (coquilles 25 mm, pivots a 25 mm)       ouverture 0.50 rad | h-8:  3% h-6:  3% h-4: 20% h-2: 49% h+0: 77% h+2: 63% h+4:  0% | moyenne  31 % | reglette tournee 15 deg (h 0)  77 % | touche reglette   3 %, sol   0 %, se pose sur la balle  43 %, coince  21 %
+  COMPACTE (coquilles 25 mm, pivots a 25 mm)       ouverture 0.75 rad | h-8: 14% h-6:  3% h-4: 20% h-2: 60% h+0: 89% h+2: 86% h+4:  0% | moyenne  39 % | reglette tournee 15 deg (h 0)  89 % | touche reglette   3 %, sol   0 %, se pose sur la balle  11 %, coince  29 %
+  COMPACTE (coquilles 25 mm, pivots a 25 mm)       ouverture 1.00 rad | h-8: 14% h-6:  3% h-4: 20% h-2: 60% h+0: 89% h+2: 86% h+4:  0% | moyenne  39 % | reglette tournee 15 deg (h 0)  89 % | touche reglette   0 %, sol   0 %, se pose sur la balle   1 %, coince  35 %
+  COMPACTE, coquilles 31 mm                        ouverture 0.75 rad | h-8: 14% h-6:  3% h-4: 31% h-2: 71% h+0: 89% h+2: 86% h+4:  0% | moyenne  42 % | reglette tournee 15 deg (h 0)  89 % | touche reglette   3 %, sol   0 %, se pose sur la balle  11 %, coince  25 %
+Images : sim_prise_compacte.png, profil_0.png (version finale), profil_1.png (compacte), profil_2.png

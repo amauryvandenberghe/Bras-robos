@@ -1,0 +1,53 @@
+PROGRAMME A TESTER : PINCE COMPACTE + SERRAGE DOUX + POSITIONS APPRISES (05/12/2026)
+=====================================================================================
+bras_robot/ = programme final du robot "VERSION NORMALE" (00_CODE VERSION FINALE (ESP32)/bras_robot) + 3 changements, rien
+d'autre (meme suivi de ligne, memes reglages, meme reseau). Compile (Arduino IDE, "ESP32 Dev Module", Partition Scheme
+"Huge APP (3MB No OTA)" : 70 % de la memoire). JAMAIS televerse, JAMAIS essaye.
+
+!! A TELEVERSER SEULEMENT QUAND LA PINCE COMPACTE EST MONTEE. Avec l'ancienne pince, garder le programme final : le calage de
+!! la pince (CENTRE_DEG[4], GAIN[4]) n'est pas le meme et l'ancienne pince forcerait en butee.
+
+LES 3 CHANGEMENTS
+1. Pince compacte (servo.cpp) : le MG90S tourne directement une machoire. 1 rad de machoire = 1 rad de servo (GAIN 57,3).
+   OUVERTURE_PINCE 3 : le reseau ouvre de 0,25 rad, la pince compacte s'ouvre de 0,75 rad par machoire (servo +43 deg).
+2. Serrage doux (servo.cpp, SERRAGE_PINCE 0,3) : le reseau ferme 7,4 deg AU-DELA du contact avec la balle ; le servo calait
+   alors a pleine force (courant fort, gresillement, chute de tension qui fait trembler les autres servos). On ne commande
+   plus que 2,2 deg au-dela du contact : la balle de 2 g est tenue, le servo ne force presque plus. 1 = comme avant.
+3. Positions apprises (bras_robot.ino) : on amene le bras a la main (commandes J), on enregistre les positions (A), il les
+   rejoue (R ou bouton 1). Une sequence par balle, 3 sequences de 12 positions au plus, gardees dans l'ESP32 (meme apres un
+   televersement ou une coupure). Bouton 1 : sequence de la balle suivante si elle existe, sinon le reseau comme avant.
+   + Home avec la pince fermee (plus compact pour rouler). RELACHER_EN_HOME (false) : true couperait les servos en Home.
+
+CALAGE DE LA PINCE (une fois, au moniteur serie 115 200 bauds, USB)
+  1. Pince compacte montee, mais la machoire 1 (palonnier deja visse dedans) PAS encore enfoncee sur l'axe du servo.
+     Taper : D 4 90  (servo de pince a 90 degres).
+  2. Mettre une balle entre les machoires, les fermer a la main sur la balle, enfoncer la machoire 1 (palonnier) sur
+     l'axe du servo dans cette position, vis centrale.
+  3. Retirer la balle. D 4 95 : les machoires doivent S'ECARTER. Si elles se serrent : dans servo.cpp mettre le GAIN de la
+     pince (dernier nombre de GAIN[]) a -57.29578, televerser, recommencer en 1.
+  4. Remettre la balle. J 4 1 ou J 4 -1 (1 degre a la fois) jusqu'a ce que les 2 machoires touchent JUSTE la balle.
+     Ecrire l'angle affiche dans CENTRE_DEG[4] (servo.cpp, dernier nombre, 90 aujourd'hui), televerser.
+  5. Verifier : H (Home, pince fermee) puis {J 4 40} : la pince s'ouvre grand, sans toucher le corps. Si une machoire touche
+     ou force (bruit), redescendre et le noter.
+  Ne jamais commander un servo hors 10..170 degres (le programme le borne) ni le laisser forcer en butee.
+
+APPRENDRE UNE SEQUENCE (balle 1 ; pareil pour 2 et 3)
+  Robot arrete a sa place de prise, devant la balle 1. Bras en Home (H).
+  Moniteur serie (USB) : commandes sans accolades (J i d, D i d) ou entre accolades ; par Bluetooth : avec un terminal serie
+  Bluetooth sur le telephone (l'application MAVE n'a pas ces boutons), toujours entre accolades : {J 1 -5}.
+    {C 1}          efface la sequence 1
+    {J i d}        tourne le servo i de d degres (0 base, 1 epaule, 2 coude, 3 poignet, 4 pince), par petits pas (2 a 5 deg)
+    {A 1}          enregistre la position du bras comme position suivante de la sequence 1
+  Exemple de sequence : 1 au-dessus de la balle, pince ouverte ({J 4 30}) ; 2 descendu autour de la balle ; 3 pince fermee
+  ({J 4 -30}) ; 4 remonte ; 5 au-dessus du receptacle ; 6 pince ouverte (la balle tombe) ; 7 bras degage. Puis Home tout seul.
+    {R 1}          rejoue la sequence 1 (S arrete tout). {L} liste les sequences. {B 1} : prochaine balle du bouton 1 = 1.
+  Vitesse : VITESSE_APPRISE (1,5 rad/s) en tete du bloc POSITIONS APPRISES de bras_robot.ino. Monter par pas de 0,5.
+  Le bras passe en ligne droite (en angles) d'une position a l'autre : ajouter une position intermediaire si un passage
+  frotte le robot ou le plateau.
+
+NON VERIFIE
+  - Rien n'a tourne sur l'ESP32 : sauvegarde des sequences (memoire NVS "poses"), rejeu, bouton 1, serrage doux.
+  - OUVERTURE_PINCE 3 (0,75 rad) vient de la simulation de prise (../1_Pince compacte/sim_prise_compacte.log), pas d'un essai.
+  - Le coude : tant qu'il n'a pas ete verifie, ne pas lancer le bouton 1 ni R (voir HISTORIQUE.md).
+Pour revenir en arriere : televerser 00_CODE VERSION FINALE (ESP32)/bras_robot (les sequences apprises restent dans
+l'ESP32 sans gener : le programme final ne les lit pas).

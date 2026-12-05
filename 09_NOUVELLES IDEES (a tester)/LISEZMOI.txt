@@ -1,0 +1,21 @@
+09_NOUVELLES IDEES (A TESTER) - 05/12/2026
+==========================================
+Propositions faites APRES la version finale, rangees a part pour ne rien melanger. Rien ici n'est monte, imprime ni televerse.
+La VERSION FINALE (dossiers 00, 01, 02) n'a pas ete touchee : on peut toujours y revenir.
+
+Pourquoi : la pince de la version finale (~54 g avec son servo, 62 mm de large) est grosse pour une balle de 23 mm et 2 g,
+et le coude (le servo le plus faible du bras) porte presque tout son poids. Les tremblements des servos viennent surtout de
+l'alimentation et de la charge, pas du programme (PWM materiel 16 bits + lissage) : voir 3_Autres idees.txt.
+
+1_Pince compacte/        nouvelle pince, refaite de A a Z : le MG90S entraine directement une machoire, la 2e suit par 2 roues
+                         identiques de 20 dents. 34,5 g au lieu de 54, 43 mm de large au lieu de 62, couple sur le coude -30 %.
+                         MEME point de prise et MEME fixation sur le poignet : le reseau de neurones n'est PAS a reentrainer.
+                         STL a imprimer, CAO (CadQuery), sous-assemblage SolidWorks, simulation de prise. Lire son LISEZMOI.
+2_Programme (pince compacte, positions apprises)/
+                         programme final + 3 changements : calage de la pince compacte, serrage doux (le servo de pince ne
+                         force plus a fond sur la balle), positions apprises (on montre les gestes au bras, il les rejoue).
+                         A televerser SEULEMENT avec la pince compacte montee. Lire son LISEZMOI.
+3_Autres idees.txt       le reste : alimentation des servos, servo du coude, gain de temps pendant la mission.
+
+Ordre conseille : 3_Autres idees (alimentation, gratuit) -> imprimer et monter la pince compacte -> programme du dossier 2
+-> caler la pince -> apprendre les 3 sequences -> essai du bouton 1.

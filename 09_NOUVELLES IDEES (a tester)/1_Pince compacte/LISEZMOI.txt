@@ -1,0 +1,85 @@
+PINCE COMPACTE (proposition du 05/12/2026, A TESTER) - remplace la pince de la version finale, rien d'autre ne change
+====================================================================================================================
+PRINCIPE
+  - Le MG90S tourne DIRECTEMENT la machoire 1 : son palonnier "broche" est encastre dans le moyeu de la machoire et visse
+    (comme au coude). La machoire 2 suit par 2 roues IDENTIQUES de 20 dents (module 1) : rapport 1:1, plus de pignon
+    intermediaire, plus de flasque, un seul engrenement (moins de jeu).
+  - Pivots 2 fois plus pres de la balle (24,8 mm au-dessus de la balle tenue au lieu de 44,8) : machoires courtes et legeres.
+  - Les COQUILLES qui touchent la balle sont celles de la version finale (cone de centrage, coquille relevee de 6 mm, 31 mm
+    le long de la reglette).
+  - La plaque qui se visse sur le palonnier du POIGNET est EXACTEMENT celle de l'ancien corps : meme poignet, memes vis.
+  - Le point de prise (centre de la balle visee par le reseau) ne bouge pas : RIEN A REENTRAINER.
+
+CHIFFRES (pince_compacte.json ; masses avec le servo, PLA, remplissage du modele)
+                              version finale     compacte
+  masse pince + MG90S              54 g            34,5 g    (-36 %)
+  largeur en travers (fermee)      62 mm           43 mm
+  couple sur le coude (pire cas)   89 N.mm         62 N.mm   (-30 %)
+  pieces imprimees                 4               3         (corps 9,5 g, machoires 4,0 et 4,2 g)
+  Collisions calculees sur toute la course (fermee a ouverte de 1 rad) : aucune entre corps, machoires, servo, palonnier et
+  vis. Fermee SANS balle (consigne du serrage doux, -0,039 rad), les bouts des 2 coquilles se touchent un peu avant la
+  consigne : le servo appuie alors doucement machoire contre machoire, comme sur une balle. Normal.
+  Bout des machoires : 12,2 mm du sol au plus bas en s'ouvrant (11,0 avec l'ancienne).
+  Simulation de prise (sim_prise_compacte.log, sim_prise_compacte.png) : voir la fin de ce fichier.
+
+FICHIERS
+  impression/            les 3 STL A IMPRIMER, deja orientes (machoires posees sur leur face plane, corps sur la face exterieure
+                         de la plaque du poignet)
+  pieces/                STEP et STL dans le repere du lien "bras quatre" (celui de l'ancien corps de pince), + modeles du
+                         MG90S, du palonnier et de la visserie (pour SolidWorks)
+  SolidWorks/            "Pince compacte.SLDASM" (toutes les pieces en place, fixees) + 3 vues PNG ; genere par
+                         pince_compacte_sw.ps1 (FERMER SolidWorks avant ; compte-rendu pince_compacte_sw.txt)
+  pince_compacte.py      CAO CadQuery (WSL : wsl bash cao.sh ; utilise ~/ros2_ws/src/mon_bras_robot/bras_50cm/cao_bras.py)
+  sim_prise_compacte.py  simulation de prise (comme 04_Simulation_Gazebo/bras_50cm/sim_prise.py) ; lancer.sh = CAO + simulation
+  vues_pince_compacte.png  ancienne (gris) et compacte (couleurs) superposees, balle tenue, axe du poignet
+
+IMPRESSION
+  PLA ou PETG, buse 0,4, couches 0,12 a 0,15 mm (les dents de module 1 sont petites), 4 perimetres, remplissage 40 %.
+  Supports : verifier l'apercu du trancheur (supports "seulement depuis le plateau" si une partie flotte). Non tranche ici.
+  Apres impression : passer un foret de 3 mm dans l'axe de la machoire libre si elle frotte sur la douille (jeu 0,2 mm).
+
+PIECES A PREVOIR
+  - le MG90S de l'ancienne pince, son palonnier "broche" (simple bras) et sa vis centrale
+  - 2 vis de 2 mm, longueur 6 mm AU PLUS (palonnier -> machoire 1, par-dessus) : plus longues, elles touchent la tour du
+    servo quand la machoire s'ouvre
+  - 2 vis 2 x 8 (celles fournies avec le servo) : pattes du servo, par en dessous, dans la semelle
+  - 1 vis M3 x 16, 1 rondelle M3, 1 ecrou M3 : axe de la machoire libre
+  - pour le poignet : les vis d'aujourd'hui (la plaque est la meme)
+
+MONTAGE
+  1. Ecrou M3 dans l'empreinte hexagonale sous la semelle (cote servo), une goutte de colle s'il tombe.
+  2. MG90S passe dans la fenetre du corps, pattes sous la semelle, 2 vis 2 x 8 par en dessous.
+  3. Palonnier enfonce dans l'empreinte du moyeu de la machoire 1, 2 vis de 2 x 6 au plus par-dessus.
+  4. Machoire libre (2) posee sur la douille, rondelle, vis M3 x 16 dans l'ecrou. Serrer : la vis appuie sur la douille, qui
+     depasse de 0,2 mm, pas sur la machoire : la machoire doit tourner librement. Sinon, poncer le dessous de la machoire.
+  5. CALAGE (programme du dossier 2, voir son LISEZMOI) : servo a 90 deg (D 4 90), balle entre les machoires, enfoncer la
+     machoire 1 sur l'axe du servo avec les 2 machoires engrenees et fermees sur la balle, vis centrale. Puis affiner CENTRE_DEG[4].
+  6. Demonter l'ancienne pince du poignet, visser la plaque du corps compact au meme endroit, avec les memes vis.
+  7. Televerser le programme du dossier 2 (pas celui de la version finale : l'ouverture et le calage de la pince different).
+
+DANS L'ASSEMBLAGE DU BRAS (SolidWorks, facultatif)
+  Toutes les pieces sont dans le repere du lien "bras quatre", comme l'ancien corps de pince : inserer "Pince compacte.SLDASM"
+  dans l'assemblage du bras, faire coincider ses 3 plans d'origine avec ceux de l'ancien corps de pince, puis supprimer
+  l'ancienne pince (corps, flasque, 2 machoires, pignon). Pas fait ici : la VERSION FINALE n'est pas touchee.
+
+NON VERIFIE
+  - Rien n'est imprime ni monte. Engrenement des roues de 20 dents imprimees, jeu de la douille, tenue du palonnier encastre :
+    a voir sur les pieces.
+  - Masses calculees (pas pesees). Modele du MG90S = celui de l'ancienne pince (mesure de l'utilisateur).
+  - La prise n'est que simulee (statique, sans frottement fin ni vibrations).
+
+SIMULATION DE PRISE (sim_prise_compacte.log : 1400 essais, balle decalee de -10 a +10 mm en travers et le long,
+pince trop basse (h < 0) ou trop haute (h > 0))
+                                         h -4   h -2   h 0    h +2   moyenne   reglette tournee 15 deg
+  version finale, ouverte 0,50 rad       60 %   89 %   94 %   86 %   51 %      94 %
+  compacte 25 mm, ouverte 0,50 rad       20 %   49 %   77 %   63 %   31 %      77 %   (43 % : se pose sur la balle)
+  compacte 25 mm, ouverte 0,75 rad       20 %   60 %   89 %   86 %   39 %      89 %
+  compacte 25 mm, ouverte 1,00 rad       20 %   60 %   89 %   86 %   39 %      89 %   (coince plus souvent : 35 %)
+  compacte 31 mm, ouverte 0,75 rad       31 %   71 %   89 %   86 %   42 %      89 %   <- RETENUE
+  Conclusion honnete : a la bonne hauteur la compacte prend presque autant de balles (89 % contre 94 %), mais elle pardonne
+  moins une pince trop BASSE (ses machoires, plus courtes, tournent plus vite vers le bas). D'ou :
+  - ouverture 0,75 rad (OUVERTURE_PINCE 3 dans le programme du dossier 2), coquilles de 31 mm comme la version finale ;
+  - avec les POSITIONS APPRISES (dossier 2), la hauteur de prise est reglee a la main sur la vraie balle : viser la balle au
+    milieu des coquilles, plutot un peu haut que trop bas ;
+  - si la pince compacte rate trop de balles sur le vrai robot : remonter l'ancienne pince (VERSION FINALE), rien d'autre ne
+    change.
