@@ -31,6 +31,7 @@ FICHIERS
                          pince_compacte_sw.ps1 (FERMER SolidWorks avant ; compte-rendu pince_compacte_sw.txt)
   pince_compacte.py      CAO CadQuery (WSL : wsl bash cao.sh ; utilise ~/ros2_ws/src/mon_bras_robot/bras_50cm/cao_bras.py)
   sim_prise_compacte.py  simulation de prise (comme 04_Simulation_Gazebo/bras_50cm/sim_prise.py) ; lancer.sh = CAO + simulation
+  pince_compacte_explication.png  LA PINCE SEULE, ANNOTEE (principe + vue 3D) : a regarder en premier (explication_pince.py)
   vues_pince_compacte.png  ancienne (gris) et compacte (couleurs) superposees, balle tenue, axe du poignet
 
 IMPRESSION
