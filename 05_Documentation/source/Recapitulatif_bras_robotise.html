@@ -50,10 +50,89 @@
 
 <!-- ============================== PAGE 1 ============================== -->
 <h1>Bras robotisé 50 cm – récapitulatif du projet</h1>
-<p class="sous">Challenge TIPe (ICAM) · bras 5 axes piloté par un réseau de neurones · document mis à jour le 08/11/2026</p>
+<p class="sous">Challenge TIPe (ICAM) · bras 5 axes piloté par un réseau de neurones + robot suiveur de ligne · <b>version finale du 05/12/2026</b>
+(chapitre 0 = état final ; chapitres 1 à 11 = le dossier tel qu'il était le 08/11, gardé comme historique)</p>
 
+<!-- ============================== CHAPITRE 0 : ETAT FINAL (05/12) ============================== -->
+<h2>0. État final du projet (05/12/2026)</h2>
 <div class="encart vert">
-<b>En bref</b>
+<b>Où est tout ?</b> Dans le dossier « Bras robotisé » du Bureau (et sur GitHub, dépôt <code>Bras-robos</code>). Chaque dossier a son <code>LISEZMOI.txt</code>.
+<table>
+<tr><th>Dossier</th><th>Contenu</th></tr>
+<tr><td><code>00_CODE VERSION FINALE (ESP32)</code></td><td><code>bras_robot</code> (robot à roue directrice, celui qui existe) et <code>kart_robot</code> (le kart). À ouvrir et téléverser avec l'Arduino IDE.</td></tr>
+<tr><td><code>01_SolidWorks VERSION FINALE</code></td><td><code>KART</code> (ouvrir <i>Robot kart compact.SLDASM</i>) et <code>VERSION NORMALE (roue directrice)</code> (ouvrir <i>Assemblage1v2.SLDASM</i>). Deux dossiers <b>autonomes</b> : ne pas ouvrir les deux en même temps (pièces du bras de même nom).</td></tr>
+<tr><td><code>02_STL VERSION FINALE (a imprimer)</code></td><td><code>KART</code> : 23 STL déjà orientés + le DXF de la platine en bois ; <code>VERSION NORMALE</code> : le robot actuel + le bras.</td></tr>
+<tr><td><code>07_APP_BLUETOOTH</code></td><td><code>MAVE.apk</code> (application du téléphone), projet App Inventor, <code>GUIDE_REGLAGES.md</code> (que changer selon ce que fait le robot).</td></tr>
+<tr><td><code>03</code> à <code>06</code>, <code>08_Annexes</code></td><td>réseau de neurones, simulation Gazebo et scripts de CAO, documentation, carte électronique, simulations qui ont donné les réglages, ancien programme du 26/11.</td></tr>
+</table>
+</div>
+
+<h3>0.1 Les deux robots (ils portent le même bras)</h3>
+<table>
+<tr><th></th><th>VERSION NORMALE (roue directrice)</th><th>KART (robot retenu le 29/11)</th></tr>
+<tr><td>État</td><td class="ok">Construit, roule et suit la ligne sur piste (essais du 03/12)</td><td class="ko">Dessiné, pas imprimé, pas monté, programme jamais essayé</td></tr>
+<tr><td>Base roulante</td><td>roue avant directrice (servo MG996R, broche 17) + 1 moteur (L298N 25 / 33 / 32)</td><td>197,9 × 170 mm (règlement ≤ 200 × 200) ; 2 moteurs à l'arrière, direction par différence de vitesse ; roulette à bille CY-15A ; platine en bois 5 mm (découpe laser)</td></tr>
+<tr><td>Capteurs de ligne</td><td>4 en V : 36, 39, 34, 35</td><td>5 en V au bout du nez, à 160,6 mm de l'essieu : 36, 39, 32, 34, 35</td></tr>
+<tr><td>Programme</td><td><code>bras_robot</code></td><td><code>kart_robot</code> (câblage différent : voir son LISEZMOI)</td></tr>
+<tr><td>Équilibre (calcul, masses non pesées)</td><td>–</td><td>aucune bascule pendant la mission (marge 6,7 mm balle, 9,3 mm panier ; 13,1 mm si le kart se tourne vers la balle) ; le nez se lève au-delà de 2,4 m/s² d'accélération</td></tr>
+<tr><td>ESP32</td><td>en place</td><td>posé (retourné, broches en haut) sur les 4 plots du support : la carte n'a pas de trous, pas d'attache prévue (adhésif double face, collier ou colle chaude)</td></tr>
+</table>
+
+<h3>0.2 Le bras, la pince et le réseau de neurones</h3>
+<ul>
+  <li><b>Bras 5 axes</b> : lacet et épaule MG996R, coude, poignet, pince. Tous les servos sont bornés à 10–170° dans le programme (<code>servo.cpp</code> : degrés = CENTRE + GAIN·q).</li>
+  <li><b>Réseau de neurones</b> (27 entrées → 512 → 512 → 5) appris par imitation puis DAgger : 100 % des balles déposées dans le simulateur rapide, <b>54/60 balles</b> (18/20 séquences complètes) et, balles devant le robot, <b>36/40</b> dans Gazebo.
+      Il tourne sur l'ESP32 (53,5 ms par décision). Un réentraînement « balle mal localisée » (03/12) n'a rien apporté : le réseau final est gardé.</li>
+  <li><b>Mouvements lissés</b> : <code>OMEGA_LISSAGE</code> 8 rad/s (04/12) : en simulation, 30 % de vibrations en moins au bout de la pince (0,21 mm au lieu de 0,31), au prix d'un retard de 0,25 s, le même pour tous les servos.</li>
+  <li><b>Pince « coquille relevée »</b> (04/12, STL dans les deux dossiers d'impression) : en simulation de la prise, <b>94 % des balles prises</b> jusqu'à ±10 mm d'écart, contre 14 % pour la pince compacte précédente.
+      Après montage et vérification <b>à la main</b> (servo débranché, ~30° d'ouverture par mâchoire sans rien toucher) : <code>OUVERTURE_PINCE</code> = 2 dans <code>servo.cpp</code> (pince ouverte à 143° au lieu de 110).</li>
+</ul>
+
+<h3>0.3 Le programme de l'ESP32</h3>
+<ul>
+  <li><b>Téléverser</b> : Arduino IDE, carte « ESP32 Dev Module », <b>Partition Scheme « Huge APP (3MB No OTA) »</b> (obligatoire : le réseau pèse 1,1 Mo), port COM4, bibliothèque ESP32Servo.
+      Les réglages mémorisés depuis l'application (bouton Mémoriser = <code>{W}</code>) <b>restent après un téléversement</b> ; <code>{Z}</code> revient aux valeurs écrites en tête du programme.</li>
+  <li><b>Suivi de ligne</b> (<code>bras_robot</code>) : position de la ligne = barycentre des 4 capteurs, direction par PID, vitesse qui baisse dans les virages, étalonnage au départ, arrêt si la ligne est perdue 1,5 s.
+      <b>Lissage adaptatif de la direction</b> (04/12) : doux en ligne droite, vif en entrée de virage. En simulation (48 trajets) : 48/48 trajets finis au lieu de 33, écart à la ligne 7,4 mm au lieu de 14,3, 2,5 pertes de ligne par trajet au lieu de 5,1.</li>
+  <li><b>Tous les réglages sont en tête de <code>bras_robot.ino</code></b>, expliqués un par un. Valeurs du code = celles qui ont marché sur piste le 03/12 : Kp 1,2, Ki 1,4, Kd 0, lissage 0,15, vitesse du servo 100, braquage max 50°, V max 0,8, V min 0,5.</li>
+  <li><b>Kart</b> (<code>kart_robot</code>) : même bras, même application, mêmes cases de réglage ; direction différentielle (gauche = v + dv/2, droite = v − dv/2). La simulation du kart (cas pessimiste) finit 18/18 trajets à 1 m/s en 9,05 s ; le programme démarre plus prudemment (V max 0,6 m/s), à monter par pas.</li>
+</ul>
+
+<h3>0.4 L'application Bluetooth (MAVE)</h3>
+<p>Installer <code>07_APP_BLUETOOTH/MAVE.apk</code>. Conduite au joystick, boutons <b>N</b> (suivi de ligne), <b>H</b> (bras replié), <b>1</b> (mission du bras), <b>S</b> (stop), et un panneau <b>Réglages</b> (18 cases, modifiables en roulant, puis Mémoriser).
+   Si le robot zigzague en ligne droite, essayer d'abord : vitesse du servo 257, lissage 0,05, Kd 0,05 (meilleur réglage de la simulation). Le tableau « symptôme → case à changer » est dans <code>GUIDE_REGLAGES.md</code>.</p>
+
+<h3>0.5 Ce qui est vérifié, ce qui ne l'est pas</h3>
+<table>
+<tr><th>Vérifié</th><th>Pas vérifié</th></tr>
+<tr><td class="ok">Suivi de ligne du robot à roue directrice sur piste (03/12) : virages bons, zigzag en ligne droite (d'où le lissage adaptatif)</td><td class="ko">La version finale du programme (lissage adaptatif, <code>OMEGA_LISSAGE</code> 8) : compilée, <b>pas encore téléversée</b> (le robot a celui du 03/12)</td></tr>
+<tr><td class="ok">Programme du 03/12 téléversé, répond à l'application ; réglages en direct et mémorisés</td><td class="ko">Bras : le <b>coude</b> ne bougeait plus (14/11) ; <b>aucune prise réelle</b> ; sens de la base et de l'épaule ; affaissement du bras sous son poids (~10 mm prévus, la prise ne tolère que −2 à −4 mm)</td></tr>
+<tr><td class="ok">Les 2 programmes (et la variante 3 capteurs) compilent ; les 4 assemblages SolidWorks : 0 fichier absent, 0 contrainte en erreur (05/12)</td><td class="ko">Kart : rien d'imprimé ni de monté ; masses non pesées ; programme jamais essayé</td></tr>
+<tr><td class="ok">Réseau sur l'ESP32 : 53,5 ms par décision</td><td class="ko">Nouvelles mâchoires : pas imprimées ; prise simulée sans frottement</td></tr>
+</table>
+
+<h3>0.6 Ce qui reste à faire, dans l'ordre</h3>
+<ol class="etapes">
+  <li><b>Téléverser</b> <code>00_CODE VERSION FINALE (ESP32)/bras_robot</code> (les réglages de l'application sont gardés) et refaire un tour de piste. Si ça zigzague : réglages du 0.4.</li>
+  <li><b>Coude</b> : le brancher sur la broche 16 pour savoir si c'est le servo ou le fil ; réparer ou remplacer. <b>Ne pas lancer le bouton 1 avant.</b></li>
+  <li><b>Pince</b> : imprimer <code>machoire_a</code> / <code>machoire_b</code> (supports organiques), monter, vérifier à la main, puis <code>OUVERTURE_PINCE</code> = 2 et téléverser.</li>
+  <li><b>Bras</b> : bouton H, puis descente progressive par USB (<code>J i d</code>) en regardant ; mesurer l'affaissement au niveau de la balle ; seulement ensuite, le bouton 1.</li>
+  <li><b>Kart</b> : découper la platine (DXF), imprimer (2 plateaux de CORE One), acheter 4 vis M3×30 et 10 M3×12, monter dans l'ordre du LISEZMOI SolidWorks KART, câbler selon <code>kart_robot</code>, puis au moniteur série : L (capteurs), A (moteurs, kart sur cale), M, N. Peser les pièces pour refaire le calcul d'équilibre.</li>
+  <li><b>Règlement</b> : budget dépassé (≈ 78 unités pour 60 au 08/11, à recompter pour le kart) ; accord du professeur pour l'ESP32 (le règlement prévoit une Arduino Uno) ; plan coté du plateau.</li>
+</ol>
+
+<h3>0.7 Continuer seul</h3>
+<ul>
+  <li><b>Changer un réglage</b> : dans l'application (puis Mémoriser), ou en tête de <code>bras_robot.ino</code> / <code>kart_robot.ino</code> puis téléverser et envoyer <code>{Z}</code>.</li>
+  <li><b>Changer une pièce du kart</b> : cotes en tête de <code>04_Simulation_Gazebo/bras_50cm/robot/chassis_kart.py</code> (CadQuery, dans Ubuntu : <code>~/venv_cao/bin/python chassis_kart.py ~/kart_out3</code>),
+      puis <code>kart_impression.py ~/kart_out3 ~/kart_impr4</code> (STL orientés) et, SolidWorks fermé, <code>solidworks/chassis_kart_sw.ps1</code> (assemblage) ; <code>verifier_dossiers_sw.ps1</code> contrôle les dossiers SolidWorks.</li>
+  <li><b>Refaire ce PDF</b> : modifier <code>05_Documentation/source/Recapitulatif_bras_robotise.modele.html</code>, puis dans Ubuntu <code>python3 ~/ros2_ws/src/mon_bras_robot/ia_50cm/finaliser_document.py</code>.</li>
+  <li><b>Retrouver une décision, un essai, une mesure</b> : <code>HISTORIQUE.md</code> (chercher un mot-clé) ; toutes les anciennes versions sont dans l'historique git (GitHub <code>Bras-robos</code>).</li>
+</ul>
+
+<div class="page"></div>
+<div class="encart vert">
+<b>En bref (au 08/11/2026 : historique, voir le chapitre 0 pour l'état final)</b>
 <ul>
   <li><b>Le bras</b> : 5 axes (lacet, épaule, coude, poignet, pince), posé sur le robot roulant. 2 MG996R à la base, 3 SG90/MG90S ensuite.
       Il prend 3 balles de Ø23 mm sur la réglette et les dépose dans deux réceptacles à 15 cm, puis dans le grand réceptacle à <b>50 cm</b>.</li>
@@ -99,6 +178,7 @@ bash ~/ros2_ws/src/mon_bras_robot/ia_50cm/arreter_gazebo.sh     # après Ctrl+C 
 <div class="page"></div>
 <h2>Sommaire</h2>
 <ol>
+  <li value="0"><b>État final du projet (05/12/2026)</b> : à lire en premier. Les chapitres suivants datent du 08/11 (historique).</li>
   <li>Ce que nous avons fait, étape par étape</li>
   <li>Le bras : axes, servos, pièces</li>
   <li>La version allégée, les servos, les palonniers et l'assemblage SolidWorks</li>
